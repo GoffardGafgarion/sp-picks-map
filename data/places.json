@@ -4032,12 +4032,15 @@
 "rating": 4,
 "price": null,
 "review": "Good food options, specially the tapioca cubes with pepper jam. A little expensive.",
-"category": "Parks",
-"cuisine": [],
+"category": "Restaurants",
+"cuisine": [
+"Brazilian"
+],
 "dishes": [],
 "sources": [
 "review",
-"Restaurantes que Fui"
+"Restaurantes que Fui",
+"sheet"
 ],
 "cid": "0xefc0601f8b864781",
 "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xefc0601f8b864781"
@@ -5886,25 +5889,6 @@
 "lng": -46.6373,
 "visited": true,
 "rating": 3,
-"price": null,
-"review": "",
-"category": "Restaurants",
-"sources": [
-"sheet"
-],
-"cid": null,
-"url": null,
-"cuisine": [
-"Brazilian"
-],
-"dishes": []
-},
-{
-"name": "Pé no Parque",
-"lat": -23.5977751,
-"lng": -46.6654267,
-"visited": true,
-"rating": 4,
 "price": null,
 "review": "",
 "category": "Restaurants",
