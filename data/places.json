@@ -489,11 +489,16 @@
 "price": "R$ 160–180",
 "review": "The dim light in the ambiance doesn't allow my poor phone to deliver you the beauty of the food. Everything we ordered here was great, but the lasagna was on another level. I also loved the gnocchi. The price is very steep, but worth at least one go. Waiting time can get ridiculous, so be mindful of that and align your expectations.",
 "category": "Restaurants",
-"cuisine": [],
-"dishes": [],
+"cuisine": [
+"Italian"
+],
+"dishes": [
+"Pasta"
+],
 "sources": [
 "review",
-"Restaurantes que Fui"
+"Restaurantes que Fui",
+"sheet"
 ],
 "cid": "0xa34bbc0a02ebe71c",
 "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xa34bbc0a02ebe71c"
@@ -2092,12 +2097,19 @@
 "price": null,
 "review": "Food was good, but nothing out of the usual. Service took too long to arrive and was clunky when it did. Price was high for the amount of food, but the concept is more of a full course, so if you don't mind eating less, that's not a problem.",
 "category": "Restaurants",
-"cuisine": [],
-"dishes": [],
+"cuisine": [
+"Indian"
+],
+"dishes": [
+"Curry",
+"Samosa",
+"Dips"
+],
 "sources": [
 "review",
 "Restaurantes que Fui",
-"Restaurantes que Fui"
+"Restaurantes que Fui",
+"sheet"
 ],
 "cid": "0xfdea91146db19f55",
 "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xfdea91146db19f55"
@@ -3143,11 +3155,16 @@
 "price": null,
 "review": "The falafel here is very good. All the ingredients were fresh and I could eat a lot. The letdown is the price, but then again, it's common in the region.",
 "category": "Restaurants",
-"cuisine": [],
-"dishes": [],
+"cuisine": [
+"Middle Eastern"
+],
+"dishes": [
+"Veggie"
+],
 "sources": [
 "review",
-"Restaurantes que Fui"
+"Restaurantes que Fui",
+"sheet"
 ],
 "cid": "0x668438b5e513fdc8",
 "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x668438b5e513fdc8"
@@ -4581,10 +4598,15 @@
 "price": null,
 "review": "",
 "category": "Restaurants",
-"cuisine": [],
-"dishes": [],
+"cuisine": [
+"Brazilian"
+],
+"dishes": [
+"Brunch"
+],
 "sources": [
-"Restaurantes que Fui"
+"Restaurantes que Fui",
+"sheet"
 ],
 "cid": "0x813f0ccfba6bd7cf",
 "url": "https://www.google.com/maps/place/Casa+das+Rosas/data=!4m2!3m1!1s0x94ce59192c03bd0f:0x813f0ccfba6bd7cf"
