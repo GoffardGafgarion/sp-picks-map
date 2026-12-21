@@ -88,6 +88,28 @@
   "url": "https://maps.app.goo.gl/gB36kBxw9Z74EG8h7"
  },
  {
+  "name": "Cabana Burger",
+  "address": "Rua dos Pinheiros, 877, São Paulo",
+  "lat": -23.5671778,
+  "lng": -46.6862693,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://www.google.com/maps/place/Cabana+Burger/data=!4m2!3m1!19sChIJd1FCN0NXzpQR-I8OCE_Nuss"
+ },
+ {
   "name": "Holy Burger",
   "address": "Rua Doutor Cesário Mota Júnior, 527, São Paulo",
   "lat": -23.5465269,
@@ -178,6 +200,28 @@
   "url": "https://www.google.com/maps/place/Bar+Centen%C3%A1rio+do+Bel%C3%A9m/data=!4m2!3m1!19sChIJCSwUaQBfzpQRkym7TE-E16E"
  },
  {
+  "name": "Bar e Lanches Luxo Bogotá",
+  "address": "Rua Líbero Badaró, 86, São Paulo",
+  "lat": -23.5491731,
+  "lng": -46.6375411,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian"
+  ],
+  "dishes": [
+   "Rice & Beans"
+  ],
+  "url": "https://www.google.com/maps/place/Bar+e+Lanches+-+Luxo+Bogot%C3%A1/data=!4m2!3m1!19sChIJfxGvT1NYzpQROcJJkszM14w"
+ },
+ {
   "name": "Bar e Lanches Valquiria",
   "address": "Rua do Hipódromo, 1641, São Paulo",
   "lat": -23.552396,
@@ -261,6 +305,51 @@
    "Meat"
   ],
   "url": "https://www.google.com/maps/place/deBetti+-+Ibirapuera/data=!4m2!3m1!19sChIJy2EAESNZzpQRnSv4uCCx_5Q"
+ },
+ {
+  "name": "Deck Cantareira",
+  "address": "Avenida Luiz Felippe França Ramos, 3000, Mairiporã, São Paulo",
+  "lat": -23.354393842687173,
+  "lng": -46.59396347875412,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian",
+   "Barbecue"
+  ],
+  "dishes": [
+   "Meat"
+  ],
+  "url": "https://www.google.com/maps/place/DECK+CANTAREIRA+-+STEAKHOUSE/data=!4m2!3m1!19sChIJuRSuwvfxzpQRJLoCceiYuMk"
+ },
+ {
+  "name": "Dines Sensação",
+  "address": "Rua Manuel da Nóbrega, 129, São Paulo",
+  "lat": -23.5689836,
+  "lng": -46.649122,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian"
+  ],
+  "dishes": [
+   "Brazilian - Kilo"
+  ],
+  "url": "https://www.google.com/maps/place/Restaurante+Dines+Sensa%C3%A7%C3%A3o/data=!4m2!3m1!19sChIJMbO8Hr9ZzpQRQzZ-QpSYc0w"
  },
  {
   "name": "Fogo de Chão (Jardins)",
@@ -373,6 +462,28 @@
   "url": "https://maps.app.goo.gl/dxmG7doRwqehRANB7"
  },
  {
+  "name": "Varal Bar",
+  "address": "Rua Artur de Azevedo, 636, São Paulo",
+  "lat": -23.5605,
+  "lng": -46.6782951,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Bar"
+  ],
+  "dishes": [
+   "Snacks"
+  ],
+  "url": "https://www.google.com/maps/place/Varal+Bar/data=!4m2!3m1!19sChIJQ9vUB7hXzpQRim5DITiBeqE"
+ },
+ {
   "name": "Vista",
   "address": "Avenida Pedro Álvares Cabral, 1301, São Paulo",
   "lat": -23.588955,
@@ -413,6 +524,28 @@
    "Ice Cream"
   ],
   "url": "https://www.google.com/maps/place/Al+Kaseem+Gelato+-+Sorveteria+Libanesa/data=!4m2!3m1!19sChIJD1VqSHlbzpQR7NqlUfFxa_0"
+ },
+ {
+  "name": "La Penisola do Cabral",
+  "address": "Rua Santo Antônio, 870, São Paulo",
+  "lat": -23.5525694,
+  "lng": -46.6465616,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Italian"
+  ],
+  "dishes": [
+   "Pasta"
+  ],
+  "url": "https://www.google.com/maps/place/La+Penisola+Do+Cabral/data=!4m2!3m1!19sChIJxc1IqrRZzpQRKceiKD_GzvI"
  },
  {
   "name": "Pecorino (Ibirapuera)",
@@ -636,6 +769,28 @@
   "url": "https://www.google.com/maps/place/Da+Mooca+Pizza+Shop/data=!4m2!3m1!19sChIJpWPR6pdXzpQRtQCsZshs9Ek"
  },
  {
+  "name": "Famiglia Mancini Pizza",
+  "address": "Rua Avanhandava, 37, São Paulo",
+  "lat": -23.5523351,
+  "lng": -46.6481431,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Pizza"
+  ],
+  "dishes": [
+   "Pizza"
+  ],
+  "url": "https://www.google.com/maps/place/Famiglia+Mancini+Pizza,+Pasta+%26+M%C3%BAsica/data=!4m2!3m1!19sChIJV9gwEQBZzpQRcRoZzRAu2sQ"
+ },
+ {
   "name": "Biyou’Z Gastronomia Africana",
   "address": "Alameda Barão de Limeira, 19, São Paulo",
   "lat": -23.5401909,
@@ -656,6 +811,26 @@
    "Fish"
   ],
   "url": "https://www.google.com/maps/place/Biyou'Z+Gastronomia+Africana/data=!4m2!3m1!19sChIJ40CGE0VYzpQRe_eVWgng4MU"
+ },
+ {
+  "name": "El Mercado Ibérico",
+  "address": "Rua Pamplona, 310, São Paulo",
+  "lat": -23.561534,
+  "lng": -46.6519165,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Spanish"
+  ],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/El+Mercado+Ib%C3%A9rico/data=!4m2!3m1!19sChIJybrdbVZZzpQREIC6U89b0ao"
  },
  {
   "name": "Escandinavo",
