@@ -1473,24 +1473,6 @@
   "url": "https://maps.google.com/?cid=15494421435312791528"
  },
  {
-  "name": "Casa Hario Cafeteria & Restaurante",
-  "address": "Rua Manuel Guedes, 426, São Paulo",
-  "lat": -23.581878,
-  "lng": -46.6797333,
-  "visited": false,
-  "rating": null,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=13340847144461848401"
- },
- {
   "name": "Casarìa SP",
   "address": "",
   "lat": -23.5616538,
