@@ -242,6 +242,28 @@
   "url": "https://www.google.com/maps/place/Lanchonete+da+Cidade+-+Jardins/data=!4m2!3m1!1s0x94ce59d3eed2bfd9:0x3fd7bb66d618edcb"
  },
  {
+  "name": "Madero (Paulista 1230)",
+  "address": "Av. Paulista, 1230 - Bela Vista, São Paulo - SP, 01310-100, Brasil",
+  "lat": -23.563732,
+  "lng": -46.6526559,
+  "visited": true,
+  "rating": 2,
+  "price": "",
+  "price_usd": "",
+  "review": "Average food - we ordered sausage, coxinhas and burgers. Nothing stood out. The service was terrible, as they were slow and brought wrong items. For that price, you can eat way better elsewhere.",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x897394584daa5d15"
+ },
+ {
   "name": "Osnir",
   "address": "Av. Jabaquara, 550 - Mirandópolis, São Paulo - SP, 04046-000, Brasil",
   "lat": -23.6088993,
@@ -396,6 +418,28 @@
    "Burger"
   ],
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x75d07778f1f9e9bb"
+ },
+ {
+  "name": "Tradi (Ibirapuera)",
+  "address": "R. Diogo Jácome, 391 - Vila Nova Conceição, São Paulo - SP, 04512-001, Brasil",
+  "lat": -23.5954757,
+  "lng": -46.6665528,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Onde of the greatest burgers in town; the Game of Thrones' are especially great.",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x4f2487067b5ba60a"
  },
  {
   "name": "Tradi Paulista",
@@ -2491,6 +2535,30 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x8050378e3b6c0eb1"
  },
  {
+  "name": "Eat Asia Hello Kitty",
+  "address": "R. Thomaz Gonzaga, 61 - Liberdade, São Paulo - SP, 01506-020, Brasil",
+  "lat": -23.5576784,
+  "lng": -46.6358029,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "Nice place, cheap food that gets ready quickly, has some cool wals to take photos on. As a fast food, it could get better food overall though.",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Japanese"
+  ],
+  "dishes": [
+   "Sides",
+   "Skewers",
+   "Noodles"
+  ],
+  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x793586d8a676591d"
+ },
+ {
   "name": "Hirá",
   "address": "R. Fradique Coutinho, 1240 - Pinheiros, São Paulo - SP, 05416-001, Brasil",
   "lat": -23.5567178,
@@ -3270,6 +3338,28 @@
    "Esfiha"
   ],
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x9a9281c1107a748c"
+ },
+ {
+  "name": "Maoz (Augusta)",
+  "address": "R. Augusta, 1523 - Consolação, São Paulo - SP, 01305-100, Brasil",
+  "lat": -23.5568715,
+  "lng": -46.658705,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "The falafel here is very good. All the ingredients were fresh and I could eat a lot. The letdown is the price, but then again, it's common in the region.",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Middle Eastern"
+  ],
+  "dishes": [
+   "Veggie"
+  ],
+  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x668438b5e513fdc8"
  },
  {
   "name": "Zaytun",
