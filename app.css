@@ -76,7 +76,7 @@ h1:focus{outline:none}
 .link{min-height:44px;padding:0 8px;border:0;background:none;font-weight:600;text-decoration:underline}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tiles button{display:flex;align-items:center;gap:10px;min-height:clamp(48px,8dvh,64px);padding:4px 14px;text-align:left;font-weight:600;line-height:1.2;border:1px solid var(--line);border-radius:14px;background:#fff}
-.tiles svg{flex:none}
+.tiles .icon{flex:none;width:38px;height:38px}
 .tiles button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:0 16px;font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:999px;background:#fff}
@@ -131,5 +131,5 @@ legend{padding:0;font-weight:700}
   #ask .main{min-height:44px}
 }
 /* Narrow phones: keep long category names inside their buttons */
-@media (max-width:360px){.tiles button{padding:4px 6px;gap:4px;font-size:15px}}
+@media (max-width:360px){.tiles button{padding:4px 6px;gap:4px;font-size:15px}.tiles .icon{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.pin button{transition:none}}

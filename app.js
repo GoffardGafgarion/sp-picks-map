@@ -213,7 +213,7 @@
     $("ask-back").hidden=step===0;$("ask-skip").hidden=step===0;
     if(step===0){
       const box=$("ask-types");
-      box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${PINS.pin(t,true,32)}<span>${esc(t)}</span></button>`).join("");
+      box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${PINS.icon(t)}<span>${esc(t)}</span></button>`).join("");
       box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintNext()};
     }
     if(step===1){paintCal();budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])}
