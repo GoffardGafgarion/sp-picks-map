@@ -1,5 +1,774 @@
 [
  {
+  "name": "Bark & Crust",
+  "address": "Rua Artur de Azevedo, 657, São Paulo",
+  "lat": -23.5606999,
+  "lng": -46.6783479,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Other"
+  ],
+  "dishes": [
+   "Meat"
+  ],
+  "url": "https://www.google.com/maps/place/Bark+%26+Crust/data=!4m2!3m1!19sChIJz6MXGQ1XzpQRNbSNW5ML2mg"
+ },
+ {
+  "name": "Bom Beef (Jardins)",
+  "address": "Alameda Santos, 1105, São Paulo",
+  "lat": -23.5656973,
+  "lng": -46.6535338,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://www.google.com/maps/place/Bom+Beef+Burgers+Jardins/data=!4m2!3m1!19sChIJk_3vTORZzpQR5hysashEgao"
+ },
+ {
+  "name": "Borger Burger",
+  "address": "Rua Doutor Vila Nova, 321, São Paulo",
+  "lat": -23.546646,
+  "lng": -46.6502749,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://www.google.com/maps/place/Borger+Burger+Mackenzie/data=!4m2!3m1!19sChIJV7TyGghZzpQRVdDQ3spMaGI"
+ },
+ {
+  "name": "Burger Happens",
+  "address": "",
+  "lat": -23.5810784,
+  "lng": -46.6246536,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://maps.app.goo.gl/gB36kBxw9Z74EG8h7"
+ },
+ {
+  "name": "Holy Burger",
+  "address": "Rua Doutor Cesário Mota Júnior, 527, São Paulo",
+  "lat": -23.5465269,
+  "lng": -46.6489076,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://www.google.com/maps/place/Holy+Burger/data=!4m2!3m1!19sChIJiSdIqElYzpQR0yotufRMcY0"
+ },
+ {
+  "name": "Chimichurri Parrilla",
+  "address": "Avenida Professor Alfonso Bovero, 730, São Paulo",
+  "lat": -23.539408,
+  "lng": -46.6831758,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Argentinian",
+   "Barbecue"
+  ],
+  "dishes": [
+   "Meat"
+  ],
+  "url": "https://maps.app.goo.gl/o7Jf98YSsGoTRexJ8"
+ },
+ {
+  "name": "La Caballeriza",
+  "address": "Alameda Campinas, 530, São Paulo",
+  "lat": -23.5660082,
+  "lng": -46.6535446,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Argentinian",
+   "Barbecue"
+  ],
+  "dishes": [
+   "Meat"
+  ],
+  "url": "https://www.google.com/maps/place/La+Caballeriza/data=!4m2!3m1!19sChIJp9IGssdZzpQREw6CKDzAjHM"
+ },
+ {
+  "name": "Bar Centenário do Belém",
+  "address": "Avenida Álvaro Ramos, 833, São Paulo",
+  "lat": -23.5445399,
+  "lng": -46.5858321,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian"
+  ],
+  "dishes": [
+   "Rice & Beans"
+  ],
+  "url": "https://www.google.com/maps/place/Bar+Centen%C3%A1rio+do+Bel%C3%A9m/data=!4m2!3m1!19sChIJCSwUaQBfzpQRkym7TE-E16E"
+ },
+ {
+  "name": "Bar e Lanches Valquiria",
+  "address": "Rua do Hipódromo, 1641, São Paulo",
+  "lat": -23.552396,
+  "lng": -46.6030333,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Bar"
+  ],
+  "dishes": [
+   "Rice & Beans"
+  ],
+  "url": "https://www.google.com/maps/place/Bar+e+Lanches+Valquiria/data=!4m2!3m1!19sChIJsa6G4jlZzpQRHf9rTw_Zrtc"
+ },
+ {
+  "name": "Cepa",
+  "address": "Praça dos Omaguás, 110, São Paulo",
+  "lat": -23.561962,
+  "lng": -46.6922855,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Fancy"
+  ],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Restaurante+Cepa/data=!4m2!3m1!19sChIJ8zTHnSpfzpQR0BJjy4zmMkM"
+ },
+ {
+  "name": "Corrutela",
+  "address": "Rua Medeiros de Albuquerque, 256, São Paulo",
+  "lat": -23.5568771,
+  "lng": -46.6861444,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Fancy"
+  ],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Corrutela/data=!4m2!3m1!19sChIJ256aR5dXzpQRTno4WLvpAos"
+ },
+ {
+  "name": "deBetti - Ibirapuera",
+  "address": "Avenida Brigadeiro Luís Antônio, 3935, São Paulo",
+  "lat": -23.5783418,
+  "lng": -46.6603865,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian",
+   "Barbecue"
+  ],
+  "dishes": [
+   "Meat"
+  ],
+  "url": "https://www.google.com/maps/place/deBetti+-+Ibirapuera/data=!4m2!3m1!19sChIJy2EAESNZzpQRnSv4uCCx_5Q"
+ },
+ {
+  "name": "Fogo de Chão (Jardins)",
+  "address": "Rua Augusta, 2077, São Paulo",
+  "lat": -23.560522,
+  "lng": -46.6626204,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian",
+   "Barbecue"
+  ],
+  "dishes": [
+   "Meat"
+  ],
+  "url": "https://www.google.com/maps/place/Fogo+de+Ch%C3%A3o+Jardins/data=!4m2!3m1!19sChIJb7_IWdJZzpQRdlE6ZrdeB94"
+ },
+ {
+  "name": "Jesuino Brilhante",
+  "address": "Rua Arruda Alvim, 187, São Paulo",
+  "lat": -23.5540322,
+  "lng": -46.6749692,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian",
+   "Northeastern"
+  ],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Jesu%C3%ADno+Brilhante/data=!4m2!3m1!19sChIJFz_Lc4ZXzpQRZxbN0UEhM0s"
+ },
+ {
+  "name": "Lanchonete Pamplona",
+  "address": "Rua Pamplona, 735, São Paulo",
+  "lat": -23.5645737,
+  "lng": -46.6545009,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian",
+   "Bar"
+  ],
+  "dishes": [
+   "Rice & Beans"
+  ],
+  "url": "https://maps.app.goo.gl/MdDmYr6aSRsR4mn6A"
+ },
+ {
+  "name": "Milló",
+  "address": "Alameda Santos, 831, São Paulo",
+  "lat": -23.5673395,
+  "lng": -46.6515644,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian"
+  ],
+  "dishes": [
+   "Kilo"
+  ],
+  "url": "https://www.google.com/maps/place/Mill%C3%B3+Churrasco+na+Brasa/data=!4m2!3m1!19sChIJueHW1dNZzpQR_fcukFJMSkw"
+ },
+ {
+  "name": "Restaurante Azulejo",
+  "address": "Rua Caraíbas, 871, São Paulo",
+  "lat": -23.5351056,
+  "lng": -46.6841,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian",
+   "Northeastern"
+  ],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/dxmG7doRwqehRANB7"
+ },
+ {
+  "name": "Vista",
+  "address": "Avenida Pedro Álvares Cabral, 1301, São Paulo",
+  "lat": -23.588955,
+  "lng": -46.6511763,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Fancy"
+  ],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/e4ZJMKVVp5eprFJ7A"
+ },
+ {
+  "name": "Al Kaseeem Gelato",
+  "address": "Alameda dos Nhambiquaras, 1657, São Paulo",
+  "lat": -23.6122565,
+  "lng": -46.6641248,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Ice Cream"
+  ],
+  "dishes": [
+   "Ice Cream"
+  ],
+  "url": "https://www.google.com/maps/place/Al+Kaseem+Gelato+-+Sorveteria+Libanesa/data=!4m2!3m1!19sChIJD1VqSHlbzpQR7NqlUfFxa_0"
+ },
+ {
+  "name": "Pecorino (Ibirapuera)",
+  "address": "Avenida Ibirapuera, 3103, São Paulo",
+  "lat": -23.6101927,
+  "lng": -46.6668742,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Italian"
+  ],
+  "dishes": [
+   "Pasta"
+  ],
+  "url": "https://www.google.com/maps/place/Pecorino+Bar+%26+Trattoria+Shopping+Ibirapuera:+Massas,+Risoto,+Pizza,+Vinho,+SP/data=!4m2!3m1!19sChIJb-6PZxFbzpQRlTXio3jcAMA"
+ },
+ {
+  "name": "Shihoma Pasta Fresca",
+  "address": "Rua Medeiros de Albuquerque, 431, São Paulo",
+  "lat": -23.5545302,
+  "lng": -46.6857478,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Italian"
+  ],
+  "dishes": [
+   "Pasta"
+  ],
+  "url": "https://www.google.com/maps/place/Shihoma+Pasta+Fresca/data=!4m2!3m1!19sChIJ-8XflpdXzpQROQZmrseOnZk"
+ },
+ {
+  "name": "Imakay",
+  "address": "Rua Urussuí, 330, São Paulo",
+  "lat": -23.5860767,
+  "lng": -46.6763476,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Japanese"
+  ],
+  "dishes": [
+   "Sushi"
+  ],
+  "url": "https://www.google.com/maps/place/Imakay:+Temaki,+Sashimis,+Parrilla,+Sak%C3%AA,+Drinks,+Sobremesas,+Delivery+S%C3%A3o+Paulo/data=!4m2!3m1!19sChIJdZagD59XzpQRJoNKPdYVGmA"
+ },
+ {
+  "name": "Izakaya Omoide Sakaba",
+  "address": "Rua Luís Góis, 1574, São Paulo",
+  "lat": -23.6038796,
+  "lng": -46.6430557,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Japanese",
+   "Bar"
+  ],
+  "dishes": [
+   "Sides",
+   "Skewers"
+  ],
+  "url": "https://www.google.com/maps/place/Izakaya+Omoide+Sakaba/data=!4m2!3m1!19sChIJG3sKjDlazpQRbdwM0WwjNm8"
+ },
+ {
+  "name": "Izakaya Toki",
+  "address": "Rua Artur de Azevedo, 986, São Paulo",
+  "lat": -23.5622057,
+  "lng": -46.6811541,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Japanese",
+   "Bar"
+  ],
+  "dishes": [
+   "Sides",
+   "Skewers"
+  ],
+  "url": "https://www.google.com/maps/place/Izakaya+Toki/data=!4m2!3m1!19sChIJcfJDIZ1XzpQRyv8Uu1JRZiI"
+ },
+ {
+  "name": "Kakurega Izakaya",
+  "address": "Rua Manuel da Nóbrega, 76, São Paulo",
+  "lat": -23.5685365,
+  "lng": -46.6491836,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Japanese"
+  ],
+  "dishes": [
+   "Sides",
+   "Skewers"
+  ],
+  "url": "https://www.google.com/maps/place/Kakurega+Izakaya/data=!4m2!3m1!19sChIJtVvqUhpZzpQR2beFt547PdY"
+ },
+ {
+  "name": "Osaka Nikkei São Paulo",
+  "address": "Rua Amauri, 234, São Paulo",
+  "lat": -23.5800118,
+  "lng": -46.6815317,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Japanese"
+  ],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Osaka+Nikkei+S%C3%A3o+Paulo/data=!4m2!3m1!19sChIJpanwHGlXzpQRplb2pDf6YJo"
+ },
+ {
+  "name": "Alibabar",
+  "address": "Rua Doutor César, 131, São Paulo",
+  "lat": -23.5026357,
+  "lng": -46.6276256,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Middle Eastern"
+  ],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Alibabar/data=!4m2!3m1!19sChIJE1P1Dyz2zpQRls-_FxPwurQ"
+ },
+ {
+  "name": "Bráz Quintal",
+  "address": "Rua Gandavo, 447, São Paulo",
+  "lat": -23.5917644,
+  "lng": -46.6438293,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Pizza"
+  ],
+  "dishes": [
+   "Pizza"
+  ],
+  "url": "https://www.google.com/maps/place/Br%C3%A1z+Quintal/data=!4m2!3m1!19sChIJO-3dqidazpQR8grH25DryHA"
+ },
+ {
+  "name": "Da Mooca Pizza Shop",
+  "address": "Rua Fradique Coutinho, 154, São Paulo",
+  "lat": -23.5650457,
+  "lng": -46.6850802,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Pizza"
+  ],
+  "dishes": [
+   "Pizza"
+  ],
+  "url": "https://www.google.com/maps/place/Da+Mooca+Pizza+Shop/data=!4m2!3m1!19sChIJpWPR6pdXzpQRtQCsZshs9Ek"
+ },
+ {
+  "name": "Biyou’Z Gastronomia Africana",
+  "address": "Alameda Barão de Limeira, 19, São Paulo",
+  "lat": -23.5401909,
+  "lng": -46.6431015,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "African"
+  ],
+  "dishes": [
+   "Fish"
+  ],
+  "url": "https://www.google.com/maps/place/Biyou'Z+Gastronomia+Africana/data=!4m2!3m1!19sChIJ40CGE0VYzpQRe_eVWgng4MU"
+ },
+ {
+  "name": "Escandinavo",
+  "address": "Rua Mourato Coelho, 1365, São Paulo",
+  "lat": -23.5564139,
+  "lng": -46.6926766,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Fancy"
+  ],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Escandinavo/data=!4m2!3m1!19sChIJyT2w10tXzpQR7Dot3wu85sw"
+ },
+ {
+  "name": "Fotopoulos",
+  "address": "Rua Alexandre Dumas, 488, São Paulo",
+  "lat": -23.6363098,
+  "lng": -46.6970772,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Greek"
+  ],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Fotopoulos/data=!4m2!3m1!19sChIJNa8Q5LBRzpQRNeX_ZF_m3Og"
+ },
+ {
+  "name": "Sancho Bar y Tapas",
+  "address": "Rua Augusta, 1415, São Paulo",
+  "lat": -23.5561787,
+  "lng": -46.65804,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Spanish",
+   "Bar"
+  ],
+  "dishes": [
+   "Meat",
+   "Sides"
+  ],
+  "url": "https://www.google.com/maps/place/Sancho+Bar+Y+Tapas/data=!4m2!3m1!19sChIJ4ahTLDNYzpQR0j0i_usaQ84"
+ },
+ {
+  "name": "Shimeji com Banana",
+  "address": "Alameda Jaú, 1142, São Paulo",
+  "lat": -23.5624651,
+  "lng": -46.6590431,
+  "visited": true,
+  "rating": 2,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Vegan"
+  ],
+  "dishes": [
+   "Kilo"
+  ],
+  "url": "https://www.google.com/maps/place/Shimeji+com+Banana+-+Restaurante+Vegano+%26+Vegetariano/data=!4m2!3m1!19sChIJZ2qFZ85ZzpQR7eYxj4ZYCOQ"
+ },
+ {
+  "name": "Si Señor",
+  "address": "Alameda Santos, 1203, São Paulo",
+  "lat": -23.5650564,
+  "lng": -46.6543058,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Mexican"
+  ],
+  "dishes": [
+   "Sides",
+   "Kilo",
+   "Tacos & Burritos",
+   "Dips"
+  ],
+  "url": "https://www.google.com/maps/place/S%C3%AD+Se%C3%B1or!/data=!4m2!3m1!19sChIJTx1DJcZZzpQRE7aLdW8UZp4"
+ },
+ {
   "name": "Big Kahuna",
   "address": "",
   "lat": -23.5734829,
@@ -19,29 +788,7 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://www.google.com/maps/place/Big+Kahuna/data=!4m2!3m1!1s0x94ce59c18aebfca1:0x47f692334c3bc8aa"
- },
- {
-  "name": "Brabus Hamburgueria",
-  "address": "R. Heitor Penteado, 1326 - Sumarezinho, São Paulo - SP, 05438-100, Brasil",
-  "lat": -23.5460484,
-  "lng": -46.6908078,
-  "visited": true,
-  "rating": 5,
-  "price": "",
-  "price_usd": "",
-  "review": "Very good burgers for a decent pricing. Good ambiance in the area outside. Inside, it's a bit too hot. The way you ask for the food is also innovative and I liked it.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Burger"
-  ],
-  "dishes": [
-   "Burger"
-  ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x802d02694f81f42"
+  "url": "https://maps.app.goo.gl/ef1VZfqjtwGbA65g9"
  },
  {
   "name": "Burger do Planalto",
@@ -63,7 +810,7 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x20ed2bda272fa938"
+  "url": "https://maps.app.goo.gl/7R2hWeFnXG3Jsd4N7"
  },
  {
   "name": "Cadillac BBQ",
@@ -80,12 +827,13 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Burger"
+   "Barbecue"
   ],
   "dishes": [
-   "Burger"
+   "Meat",
+   "Sides"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x4369b9cfa7fac6d7"
+  "url": "https://maps.app.goo.gl/1UiJ8LAsyD8jd62U8"
  },
  {
   "name": "Come on Burger",
@@ -107,7 +855,7 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x20bf8f220e1a835f"
+  "url": "https://maps.app.goo.gl/AzNuwJ1rZCBEUi7Q7"
  },
  {
   "name": "Fôrno",
@@ -124,12 +872,15 @@
    "Restaurants"
   ],
   "cuisine": [
+   "Bar",
    "Burger"
   ],
   "dishes": [
-   "Burger"
+   "Burger",
+   "Meat",
+   "Sides"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x56d5ff497b96936f"
+  "url": "https://maps.app.goo.gl/YQvsncVgUkTkNBFt7"
  },
  {
   "name": "Good Game E-Sports Bar",
@@ -146,12 +897,14 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Burger"
+   "Burger",
+   "Bar"
   ],
   "dishes": [
-   "Burger"
+   "Burger",
+   "Sides"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x34d62d4ee8d723d5"
+  "url": "https://maps.app.goo.gl/n31wNPg3QyL5P9Tj8"
  },
  {
   "name": "Hamburguinho",
@@ -173,7 +926,7 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://www.google.com/maps/place/Hamburguinho/data=!4m2!3m1!1s0x94ce57fb6c367d65:0x986130cf9b7f09e0"
+  "url": "https://maps.app.goo.gl/MnCNYsMG1KvZNi6t8"
  },
  {
   "name": "Jazz",
@@ -190,12 +943,16 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Burger"
+   "Burger",
+   "Brazilian"
   ],
   "dishes": [
-   "Burger"
+   "Burger",
+   "Sides",
+   "Kilo",
+   "Veggie"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xa7dca6d4c0d3b9c4"
+  "url": "https://maps.app.goo.gl/g4xjSeczQJucsToF7"
  },
  {
   "name": "Justissimo",
@@ -217,29 +974,7 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x7b1987967fb6b5b1"
- },
- {
-  "name": "Lanchonete da Cidade",
-  "address": "",
-  "lat": -23.5628827,
-  "lng": -46.6646724,
-  "visited": true,
-  "rating": 5,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Burger"
-  ],
-  "dishes": [
-   "Burger"
-  ],
-  "url": "https://www.google.com/maps/place/Lanchonete+da+Cidade+-+Jardins/data=!4m2!3m1!1s0x94ce59d3eed2bfd9:0x3fd7bb66d618edcb"
+  "url": "https://maps.app.goo.gl/6F4bQ4ah5zz5H6Zh6"
  },
  {
   "name": "Madero (Paulista 1230)",
@@ -259,9 +994,10 @@
    "Burger"
   ],
   "dishes": [
-   "Burger"
+   "Burger",
+   "Sides"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x897394584daa5d15"
+  "url": "https://maps.app.goo.gl/gZv1paehWyv7qW6C9"
  },
  {
   "name": "Osnir",
@@ -281,12 +1017,13 @@
    "Burger"
   ],
   "dishes": [
-   "Burger"
+   "Burger",
+   "Sides"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x9cac7e22a2061cab"
+  "url": "https://maps.app.goo.gl/84K9XVXqYTySNQvL8"
  },
  {
-  "name": "Outback (Shopping Mooca)",
+  "name": "Outback",
   "address": "R. Cap. Pacheco e Chaves, 313 - Mooca, São Paulo - SP, 03126-000, Brasil",
   "lat": -23.5787644,
   "lng": -46.5952184,
@@ -307,7 +1044,7 @@
    "Sides",
    "Veggie"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x15d28e0ed2a7ef1b"
+  "url": "https://maps.app.goo.gl/9mq38fp5hgW2d7yk9"
  },
  {
   "name": "Paulista Burger",
@@ -329,7 +1066,7 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x62bced8dd25cd1b7"
+  "url": "https://maps.app.goo.gl/pGx5aDJASu6btGjDA"
  },
  {
   "name": "Prime Dog (Ana Rosa)",
@@ -351,7 +1088,7 @@
   "dishes": [
    "Hot Dog"
   ],
-  "url": "https://www.google.com/maps/place/Prime+Dog/data=!4m2!3m1!1s0x94ce59853bc235a1:0xaf0b9a55928a6f6c"
+  "url": "https://maps.app.goo.gl/s1zLGkzkopguoSNQ8"
  },
  {
   "name": "Rap Burger",
@@ -373,7 +1110,7 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xda3ca4bbc7168134"
+  "url": "https://maps.app.goo.gl/DfAMu62xLtDBwuUJ9"
  },
  {
   "name": "Seven Kings (Moema)",
@@ -958,7 +1695,7 @@
    "Burger",
    "Rice & Beans"
   ],
-  "url": null
+  "url": ""
  },
  {
   "name": "BH Lanches",
@@ -1550,7 +2287,7 @@
   "dishes": [
    "Meat"
   ],
-  "url": null
+  "url": ""
  },
  {
   "name": "Padaria Porta do Sol",
@@ -2696,7 +3433,7 @@
   "dishes": [
    "Noodles"
   ],
-  "url": null
+  "url": ""
  },
  {
   "name": "Kazu",
@@ -3405,7 +4142,7 @@
   "dishes": [
    "Pizza"
   ],
-  "url": null
+  "url": ""
  },
  {
   "name": "Bacio del Nonno Pizzaria Rodízio",
@@ -4085,7 +4822,7 @@
    "Peruvian"
   ],
   "dishes": [],
-  "url": null
+  "url": ""
  },
  {
   "name": "Riconcito Peruano (Pinheiros)",
@@ -4524,7 +5261,7 @@
    "Rice & Beans",
    "Feijoada"
   ],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x502d9102b836cb79"
+  "url": "https://maps.app.goo.gl/B7fR6pLpL8Yos4xq9"
  },
  {
   "name": "Momu",
@@ -4615,7 +5352,7 @@
   "dishes": [
    "Noodles"
   ],
-  "url": "https://www.google.com/maps/place/Rong+He/data=!4m2!3m1!1s0x94ce59954d280073:0x3494f61bb36eae46"
+  "url": "https://maps.app.goo.gl/ZAD4UpUvgR5f3aM39"
  },
  {
   "name": "Santo Grão - Morumbi",
@@ -4704,7 +5441,7 @@
    "Bar"
   ],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Soul+Botequim/data=!4m2!3m1!1s0x94ce50b6db6c52bb:0x506c11a0154c490e"
+  "url": "https://maps.app.goo.gl/bsfyakoDGNs3uAPg9"
  },
  {
   "name": "Tantin Pinheiros",
