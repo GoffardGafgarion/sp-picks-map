@@ -75,10 +75,12 @@ button:focus-visible{outline:3px solid #4c8bf5;outline-offset:2px}
     :`<svg width="28" height="35" viewBox="0 0 34 42"><path d="M17 41C17 41 2 25 2 16a15 15 0 0 1 30 0c0 9-15 25-15 25z" fill="#fff" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="17" cy="16" r="5" fill="${c}"/></svg>`;
   let markers=[];
   fetch("data/places.json").then(r=>r.json()).then(P=>{
-    const cats=Object.keys(CAT).filter(c=>P.some(p=>p.category===c));
+    P.forEach(p=>p.categories=p.categories||[p.category]);
+    const all=[...new Set(P.flatMap(p=>p.categories))];
+    const cats=[...Object.keys(CAT).filter(c=>all.includes(c)),...all.filter(c=>!CAT[c]).sort()];
     const cuis=[...new Set(P.flatMap(p=>p.cuisine||[]))].sort();
     $("seen").innerHTML=[["all","All"],["went","I went"],["want","Want to go"]].map(([k,l])=>`<button class="chip" data-seen="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
-    $("cats").innerHTML=cats.map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="false"><span style="color:${CAT[c]}">●</span> ${esc(c)}</button>`).join("");
+    $("cats").innerHTML=cats.map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="false"><span style="color:${CAT[c]||"#555"}">●</span> ${esc(c)}</button>`).join("");
     $("types").innerHTML=cuis.map(c=>`<button class="chip" data-cui="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join("");
     markers=P.filter(p=>p.lat!=null).map(p=>{
       const el=document.createElement("div");el.className="pin";el.innerHTML=pinSvg(CAT[p.category]||"#555",p.visited);
@@ -93,8 +95,8 @@ button:focus-visible{outline:3px solid #4c8bf5;outline-offset:2px}
     let n=0;
     $("types").hidden=!state.cats.has("Restaurants");
     for(const {p,m} of markers){
-      const ok=(state.seen==="all"||(state.seen==="went")===!!p.visited)&&(!state.cats.size||state.cats.has(p.category))
-        &&(!state.cuis.size||p.category!=="Restaurants"||(p.cuisine||[]).some(c=>state.cuis.has(c)));
+      const ok=(state.seen==="all"||(state.seen==="went")===!!p.visited)&&(!state.cats.size||p.categories.some(c=>state.cats.has(c)))
+        &&(!state.cuis.size||!p.categories.includes("Restaurants")||(p.cuisine||[]).some(c=>state.cuis.has(c)));
       if(ok){m.addTo(map);n++}else m.remove();
     }
     $("count").textContent=`${n} places shown · prototype, placeholder pins`;
@@ -102,8 +104,8 @@ button:focus-visible{outline:3px solid #4c8bf5;outline-offset:2px}
   function show(p){
     $("s-name").textContent=p.name;
     const stars=p.rating?` · ${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}`:"";
-    $("s-meta").innerHTML=`<span class="badge ${p.visited?"went":"want"}">${p.visited?"I went":"Not visited yet"}</span>${esc(p.category)}${stars}`;
-    $("s-tags").textContent=[(p.cuisine||[]).join(", "),(p.dishes||[]).join(", "),p.price?`${p.price} per person`:""].filter(Boolean).join(" · ");
+    $("s-meta").innerHTML=`<span class="badge ${p.visited?"went":"want"}">${p.visited?"I went":"Not visited yet"}</span>${esc(p.categories.join(", "))}${stars}`;
+    $("s-tags").textContent=[(p.cuisine||[]).join(", "),(p.dishes||[]).join(", "),p.price?`${p.price}${p.price_usd?` (${p.price_usd})`:""} per person`:""].filter(Boolean).join(" · ");
     $("s-take").textContent=p.review||"";
     $("s-maps").href=p.url||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", São Paulo"));
     $("s-uber").href="https://m.uber.com/ul/?action=setPickup&pickup=my_location"+
