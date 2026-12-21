@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SP picks map: newest draft</title>
+<meta name="robots" content="noindex">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font:16px/1.45 system-ui,sans-serif;color:#1d1f22;background:#fff}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+p{padding:24px}
+</style>
+</head>
+<body>
+<p id="note" role="status">Loading the newest draft…</p>
+<script>
+// Always shows the newest draft: the open pull request with the latest commit, or main when none is open.
+// Files are loaded by commit id, so an old copy can't be served.
+(async()=>{
+  const REPO="GoffardGafgarion/sp-picks-map";
+  const api=async path=>{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/${path}`,{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);
+    return r.json();
+  };
+  try{
+    // Only branches of this repository: a pull request from a stranger's copy is never shown.
+    const own=(await api("pulls?state=open&per_page=30")).filter(p=>p.head.repo?.full_name===REPO);
+    const heads=await Promise.all((own.length?own.map(p=>p.head.sha):["main"]).map(ref=>api(`commits/${ref}`)));
+    const newest=heads.sort((a,b)=>b.commit.committer.date.localeCompare(a.commit.committer.date))[0];
+    const frame=document.createElement("iframe");
+    frame.title="Newest draft of the map";
+    frame.src=`https://raw.githack.com/${REPO}/${newest.sha}/index.html`;
+    document.body.append(frame);
+    document.getElementById("note").remove();
+  }catch(e){
+    console.error(e);
+    document.getElementById("note").textContent="The newest draft couldn't load. Wait a minute and reload.";
+  }
+})();
+</script>
+</body>
+</html>

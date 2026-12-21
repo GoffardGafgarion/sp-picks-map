@@ -2,6 +2,8 @@
   // Tags in the data that aren't a category of their own on the site.
   const ALIAS={"Bookstore":"Shopping"};
   const BUDGETS=[["0-10","US$ 0–10",0,10],["10-50","US$ 10–50",10,50],["50-100","US$ 50–100",50,100],["100+","US$ 100+",100,Infinity]];
+  // [pin width, dot width] in px by star rating. Places without stars get the 3-star size.
+  const SIZE={5:[54,16],4:[46,14],3:[38,12],2:[32,10],1:[28,9]};
   const RIDES={metro:"metro and train",car:"Uber or taxi",walk:"on foot"};
   const STORE="sp-picks.search.v1";
   const SP_BOX="-47.0,-23.3,-46.3,-23.85";
@@ -80,6 +82,9 @@
   function addPin(p){
     const el=document.createElement("div"),b=document.createElement("button"),c=p.types[0];
     el.className="pin mini";b.type="button";b.setAttribute("aria-label",p.name);
+    const [w,dot]=SIZE[p.rating]||SIZE[3];
+    p.w=w;p.h=w*54/44;
+    for(const [k,v] of [["--w",p.w],["--h",p.h],["--dot",dot]])el.style.setProperty(k,v+"px");
     b.innerHTML=PINS.pin(c,p.visited)+PINS.dot(c,p.visited);
     b.addEventListener("click",e=>{e.stopPropagation();openPopup(p)});
     el.append(b);p.el=el;p.button=b;
@@ -104,12 +109,12 @@
   // Full pins where there's room, dots elsewhere, best-ranked first.
   function layoutPins(){
     const taken=[],W=innerWidth,H=innerHeight;
-    if(search.stay){const s=map.project([search.stay.lng,search.stay.lat]);taken.push([s.x,s.y+20])}
+    if(search.stay){const s=map.project([search.stay.lng,search.stay.lat]);taken.push({x:s.x,y:s.y+20,w:44,h:54})}
     shown.forEach((p,i)=>{
       const {x,y}=map.project([p.lng,p.lat]);
       const open=p===popup?.place;
-      const room=open||(x>-20&&x<W+20&&y>0&&y<H+40&&!taken.some(([a,b])=>Math.abs(a-x)<46&&Math.abs(b-y)<56));
-      if(room)taken.push([x,y]);
+      const room=open||(x>-20&&x<W+20&&y>0&&y<H+40&&!taken.some(t=>Math.abs(t.x-x)<(t.w+p.w)/2+2&&y-p.h<t.y+2&&t.y-t.h<y+2));
+      if(room)taken.push({x,y,w:p.w,h:p.h});
       p.el.classList.toggle("mini",!room);
       p.el.classList.toggle("on",open);
       p.el.style.zIndex=open?4:room?3:1;
@@ -139,12 +144,12 @@
     const near=[search.stay&&`${dist(km(search.stay,p))} from your stay`,search.rides.includes("metro")&&`${dist(p.station.d)} from ${p.station.name} station`].filter(Boolean);
     const box=document.createElement("div");box.className="pop";
     box.innerHTML=`<h2>${esc(p.name)}</h2>
-      <p><span class="badge ${p.visited?"went":"want"}">${p.visited?"I went":"Not visited yet"}</span>${p.rating?`<span role="img" aria-label="${p.rating} of 5 stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}</span>`:""}</p>
+      <p><span class="badge ${p.visited?"went":"want"}">${p.visited?"I went":"Not visited yet"}</span>${p.rating?`${p.visited?"":"Expected "}<span role="img" aria-label="${p.rating} of 5 stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}</span>`:""}</p>
       <p class="dim">${esc([p.categories.join(", "),(p.cuisine||[]).join(", ")].filter(Boolean).join(" · "))}<br>${esc(price)}</p>
       ${near.length?`<p>${esc(near.join(" · "))} <span class="dim">(straight line)</span></p>`:""}
       ${p.review?`<p class="take">${esc(p.review)}</p><button type="button" class="more" hidden>Read more</button>`:""}
       <div class="acts">${links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>`;
-    popup=new maplibregl.Popup({anchor:"bottom",offset:66,maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
+    popup=new maplibregl.Popup({anchor:"bottom",offset:p.h*1.2+1,maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
     popup.place=p;
     document.body.classList.add("has-popup");
     const mine=popup;
@@ -160,7 +165,7 @@
   // Slide the map just enough that the whole pop-up fits under the search bar.
   function keepInView(){
     if(!popup)return;
-    const r=popup.getElement().getBoundingClientRect(),top=$("bar").getBoundingClientRect().bottom+10,pin=84;
+    const r=popup.getElement().getBoundingClientRect(),top=$("bar").getBoundingClientRect().bottom+10,pin=98;
     const dx=r.left<12?r.left-12:r.right>innerWidth-12?r.right-innerWidth+12:0;
     const dy=r.top<top?r.top-top:r.bottom+pin>innerHeight?r.bottom+pin-innerHeight:0;
     if(dx||dy)map.panBy([dx,dy],{animate:!calm,duration:300});
@@ -213,7 +218,7 @@
     $("ask-back").hidden=step===0;$("ask-skip").hidden=step===0;
     if(step===0){
       const box=$("ask-types");
-      box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${PINS.pin(t,true,32)}<span>${esc(t)}</span></button>`).join("");
+      box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${PINS.icon(t)}<span>${esc(t)}</span></button>`).join("");
       box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintNext()};
     }
     if(step===1){paintCal();budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])}
