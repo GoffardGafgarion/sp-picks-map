@@ -63,7 +63,7 @@
     return list.sort((a,b)=>tier(a)-tier(b)||a.score-b.score);
   }
 
-  Promise.all([fetch("data/places.json"),fetch("data/stations.json")].map(r=>r.then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}))).then(([P,S])=>{
+  Promise.all(["data/places.json","data/stations.json"].map(u=>fetch(u,{cache:"no-cache"})).map(r=>r.then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}))).then(([P,S])=>{
     stations=S.map(([name,lat,lng])=>({name,lat,lng}));
     places=P.filter(p=>p.lat!=null);
     for(const p of places){
@@ -75,6 +75,7 @@
     }
     types=Object.keys(CAT).filter(c=>places.some(p=>p.types.includes(c)));
     search.types=search.types.filter(t=>types.includes(t));
+    repairStay();
     if(saved&&search.types.length)show();
     else{show(false);openAsk(true)}
   }).catch(e=>{console.error(e);$("count").textContent="The places couldn't load. Reload to try again."});
@@ -190,7 +191,7 @@
     box.innerHTML=items.map(([k,l])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${isOn(k)}">${esc(l)}</button>`).join("");
     box.onclick=e=>{const b=e.target.closest("button");if(!b)return;pick(b.dataset.k);for(const x of box.children)x.setAttribute("aria-pressed",isOn(x.dataset.k))};
   };
-  const budgetChips=(box,after=()=>{})=>chips(box,[["","Any budget"],...BUDGETS],k=>(draft.budget||"")===k,k=>{draft.budget=k||null;after()});
+  const budgetChips=(box,after=()=>{},items=[["","Any budget"],...BUDGETS])=>chips(box,items,k=>(draft.budget||"")===k,k=>{draft.budget=k||null;after()});
   // Clicking the dimmed map closes a screen, except on the first visit.
   const closeOnBackdrop=(dlg,ok)=>dlg.addEventListener("click",e=>{if(e.target===dlg&&ok())dlg.close()});
 
@@ -198,7 +199,7 @@
 
   const STEPS=[
     ["What are you looking for?","Pick one or more."],
-    ["When are you coming, and what's your budget?","Both are optional."],
+    ["When are you coming?","Dates and budget are optional."],
     ["Where will you stay?","Optional. Places nearby or easy to reach come first."]
   ];
   let step=0,first=false,month=0;
@@ -220,7 +221,7 @@
       box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${pinSvg(CAT[t],true,24)}<span>${esc(t)}</span></button>`).join("");
       box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintNext()};
     }
-    if(step===1){paintCal();budgetChips($("ask-budget"))}
+    if(step===1){paintCal();budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])}
     if(step===2){paintStay();for(const c of ask.querySelectorAll("[data-ride]"))c.checked=draft.rides.includes(c.dataset.ride)}
     paintNext();
     ask.querySelector(".body").scrollTop=0;
@@ -274,8 +275,11 @@
   $("no-dates").addEventListener("change",e=>{Object.assign(draft,{noDates:e.target.checked,from:null,to:null});paintCal()});
 
   // Stay
+  // While search results are listed, they take the place of the fields below, so the screen never scrolls.
+  const listing=on=>{for(const id of ["stay-map","rides","stay-note"])$(id).hidden=on};
   function paintStay(){
     const out=$("stay-out");
+    listing(false);
     if(!draft.stay){out.textContent="";return}
     out.innerHTML=`<div class="set">${stayText(draft.stay)}<button type="button" class="link">Remove</button></div>`;
     out.querySelector("button").addEventListener("click",()=>{draft.stay=null;paintStay();$("stay-q").focus()});
@@ -283,10 +287,23 @@
   // OpenStreetMap leaves the name empty for plain street addresses, so build it from the parts.
   function readHit(h){
     const a=h.address||{},street=[a.road,a.house_number].filter(Boolean).join(", ");
-    const label=h.name||street||h.display_name.split(",")[0];
+    const label=(/\D/.test(h.name||"")&&h.name)||street||h.display_name.split(",")[0];
     const area=[a.suburb||a.neighbourhood||a.city_district,a.city||a.town||a.municipality,a.postcode];
     const address=[...new Set([street,...area])].filter(x=>x&&x!==label).join(", ");
     return {lat:+h.lat,lng:+h.lon,label,address:h.category==="railway"?`Station, ${address}`:address};
+  }
+  // Stays saved by the first draft kept only the house number. Look the address up again from the saved point.
+  async function repairStay(){
+    const s=search.stay,neutral="your saved address";
+    if(!s||(/\D/.test(s.label)&&s.label!==neutral))return;
+    s.label=neutral;
+    try{
+      const r=await fetch("https://nominatim.openstreetmap.org/reverse?"+new URLSearchParams({lat:s.lat,lon:s.lng,format:"jsonv2",addressdetails:1,"accept-language":"en"}),{signal:AbortSignal.timeout(10000)});
+      if(!r.ok)throw new Error(r.status);
+      const {label,address}=readHit(await r.json());
+      Object.assign(s,{label,address});
+      if(search.stay===s){save();paintBar()}
+    }catch{/* keep the neutral label; the next visit tries again */}
   }
   const stayText=s=>`<span><b>${esc(s.label)}</b>${s.address?`<small>${esc(s.address)}</small>`:""}</span>`;
   // One request per press of Search: OpenStreetMap's free service doesn't allow search-as-you-type.
@@ -294,13 +311,14 @@
   async function findStay(){
     const q=$("stay-q").value.trim(),out=$("stay-out");
     if(!q||busy)return;
-    busy=true;out.textContent="Searching…";
+    busy=true;listing(false);out.textContent="Searching…";
     try{
-      const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q,format:"jsonv2",limit:5,addressdetails:1,bounded:1,viewbox:SP_BOX,countrycodes:"br","accept-language":"en"}),{signal:AbortSignal.timeout(10000)});
+      const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q,format:"jsonv2",limit:4,addressdetails:1,bounded:1,viewbox:SP_BOX,countrycodes:"br","accept-language":"en"}),{signal:AbortSignal.timeout(10000)});
       if(!r.ok)throw new Error(r.status);
       const hits=(await r.json()).map(readHit).filter((h,i,l)=>l.findIndex(o=>o.label===h.label&&o.address===h.address)===i);
       if(!hits.length){out.textContent="Nothing found in São Paulo. Try the street or neighborhood, or choose on the map.";return}
       out.innerHTML=hits.map((h,i)=>`<button type="button" class="hit" data-i="${i}">${stayText(h)}</button>`).join("");
+      listing(true);
       out.onclick=e=>{const b=e.target.closest(".hit");if(!b)return;out.onclick=null;
         draft.stay=hits[b.dataset.i];paintStay()};
     }catch{out.textContent="The search isn't answering. Try again, or choose on the map."}

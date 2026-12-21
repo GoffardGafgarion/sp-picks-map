@@ -6,4 +6,6 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 - `data/places.json`: São Paulo places from Google Maps reviews, saved lists and the cuisine tagging doc. Coordinates come from Google reviews or OpenStreetMap lookups.
 - `data/stations.json`: metro and train stations (name, lat, lng) from OpenStreetMap (ODbL), December 2026. Used to rank places that are easy to reach without a car.
 
+When `app.css` or `app.js` changes, raise the `?v=` number on both links in `index.html`, so browsers and hosting caches don't serve the old file.
+
 Pins are placeholders until the illustrated set is designed.

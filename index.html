@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <div id="map"></div>
@@ -43,7 +43,6 @@
       </section>
 
       <section data-step="1">
-        <h2>Dates</h2>
         <div class="cal-nav">
           <button id="cal-prev" type="button" aria-label="Earlier months">‹</button>
           <span id="cal-range" role="status"></span>
@@ -51,10 +50,9 @@
         </div>
         <div id="cal"></div>
         <label class="check"><input type="checkbox" id="no-dates"> I don't know for now</label>
-        <p class="note">Your dates are kept for later. They don't change the map yet.</p>
-        <h2>Budget per person, per activity</h2>
-        <div id="ask-budget" class="chips"></div>
-        <p class="note">Places without a listed price stay on the map.</p>
+        <h2>Budget in US$, per person, per activity</h2>
+        <div id="ask-budget" class="chips one-row"></div>
+        <p class="note">Your dates don't change the map yet. Places without a listed price stay on it.</p>
       </section>
 
       <section data-step="2">
@@ -65,13 +63,13 @@
         </div>
         <div id="stay-out" role="status"></div>
         <button id="stay-map" type="button" class="link">Choose on the map instead</button>
-        <fieldset>
+        <fieldset id="rides">
           <legend>How will you get around?</legend>
           <label class="check"><input type="checkbox" data-ride="metro"> Metro and train</label>
           <label class="check"><input type="checkbox" data-ride="car"> Uber or taxi</label>
           <label class="check"><input type="checkbox" data-ride="walk"> On foot</label>
         </fieldset>
-        <p class="note">Searches go to OpenStreetMap. Your answers are saved only in this browser.</p>
+        <p class="note" id="stay-note">Searches go to OpenStreetMap. Your answers are saved only in this browser.</p>
       </section>
     </div>
     <div class="foot">
@@ -103,6 +101,6 @@
 </dialog>
 
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
