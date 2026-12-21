@@ -277,9 +277,18 @@
   function paintStay(){
     const out=$("stay-out");
     if(!draft.stay){out.textContent="";return}
-    out.innerHTML=`<div class="set"><b>${esc(draft.stay.label)}</b><button type="button" class="link">Remove</button></div>`;
+    out.innerHTML=`<div class="set">${stayText(draft.stay)}<button type="button" class="link">Remove</button></div>`;
     out.querySelector("button").addEventListener("click",()=>{draft.stay=null;paintStay();$("stay-q").focus()});
   }
+  // OpenStreetMap leaves the name empty for plain street addresses, so build it from the parts.
+  function readHit(h){
+    const a=h.address||{},street=[a.road,a.house_number].filter(Boolean).join(", ");
+    const label=h.name||street||h.display_name.split(",")[0];
+    const area=[a.suburb||a.neighbourhood||a.city_district,a.city||a.town||a.municipality,a.postcode];
+    const address=[...new Set([street,...area])].filter(x=>x&&x!==label).join(", ");
+    return {lat:+h.lat,lng:+h.lon,label,address:h.category==="railway"?`Station, ${address}`:address};
+  }
+  const stayText=s=>`<span><b>${esc(s.label)}</b>${s.address?`<small>${esc(s.address)}</small>`:""}</span>`;
   // One request per press of Search: OpenStreetMap's free service doesn't allow search-as-you-type.
   let busy=false;
   async function findStay(){
@@ -287,13 +296,13 @@
     if(!q||busy)return;
     busy=true;out.textContent="Searching…";
     try{
-      const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q,format:"jsonv2",limit:5,bounded:1,viewbox:SP_BOX,countrycodes:"br","accept-language":"en"}));
+      const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q,format:"jsonv2",limit:5,addressdetails:1,bounded:1,viewbox:SP_BOX,countrycodes:"br","accept-language":"en"}),{signal:AbortSignal.timeout(10000)});
       if(!r.ok)throw new Error(r.status);
-      const hits=await r.json();
+      const hits=(await r.json()).map(readHit).filter((h,i,l)=>l.findIndex(o=>o.label===h.label&&o.address===h.address)===i);
       if(!hits.length){out.textContent="Nothing found in São Paulo. Try the street or neighborhood, or choose on the map.";return}
-      out.innerHTML=hits.map((h,i)=>`<button type="button" class="hit" data-i="${i}">${esc(h.display_name.split(", ").slice(0,4).join(", "))}</button>`).join("");
-      out.onclick=e=>{const b=e.target.closest(".hit");if(!b)return;const h=hits[b.dataset.i];out.onclick=null;
-        draft.stay={lat:+h.lat,lng:+h.lon,label:h.name||h.display_name.split(",")[0]};paintStay()};
+      out.innerHTML=hits.map((h,i)=>`<button type="button" class="hit" data-i="${i}">${stayText(h)}</button>`).join("");
+      out.onclick=e=>{const b=e.target.closest(".hit");if(!b)return;out.onclick=null;
+        draft.stay=hits[b.dataset.i];paintStay()};
     }catch{out.textContent="The search isn't answering. Try again, or choose on the map."}
     finally{busy=false}
   }

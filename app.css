@@ -89,6 +89,8 @@ legend{padding:0;font-weight:700}
 #stay-out button.hit{display:block;width:100%;min-height:48px;padding:8px 0;text-align:left;border:0;border-bottom:1px solid var(--line);background:none}
 #stay-out .set{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 14px;background:var(--soft);border-radius:12px}
 
+#stay-out small{display:block;font-size:14px;color:var(--mute)}
+
 /* Date range */
 .cal-nav{display:flex;align-items:center;justify-content:space-between}
 .cal-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1}
