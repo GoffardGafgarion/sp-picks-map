@@ -27,11 +27,11 @@ h1:focus{outline:none}
 .pin button{position:absolute;border:0;padding:0;background:none;transform-origin:50% 100%}
 .pin svg{display:block;pointer-events:none}
 .pin .dot{display:none}
-.pin button{left:-17px;top:-42px;width:34px;height:42px;filter:drop-shadow(0 2px 2px #0003);transition:transform .15s}
+.pin button{left:-22px;top:-54px;width:44px;height:54px;filter:drop-shadow(0 2px 2px #0003);transition:transform .15s}
 .pin.mini button{left:-12px;top:-12px;width:24px;height:24px;filter:none;transform-origin:center}
 .pin.mini .full{display:none}
 .pin.mini .dot{display:block;margin:auto}
-.pin.on button{transform:scale(1.25)}
+.pin.on button{transform:scale(1.2)}
 .stay{width:26px;height:26px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 1px 6px #0006}
 .stay::after{content:"Your stay";position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;background:#fff;border-radius:6px;padding:0 6px}
 
@@ -130,4 +130,6 @@ legend{padding:0;font-weight:700}
   #ask .foot{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
   #ask .main{min-height:44px}
 }
+/* Narrow phones: keep long category names inside their buttons */
+@media (max-width:360px){.tiles button{padding:4px 6px;gap:4px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.pin button{transition:none}}
