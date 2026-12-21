@@ -1,6 +1,4 @@
 {
-  // Placeholder pin colours per category. Final illustrated pins are still to be designed.
-  const CAT={"Restaurants":"#e4572e","Parks":"#2e8b57","Hikes":"#6b8e23","Museums":"#6c3483","Shopping":"#1f77b4","Landmarks":"#b8860b","Football Stadiums":"#16a085","Day Trips":"#8e5a2b","Nightclubs":"#2c3e50","Seasonals":"#ec7fa9"};
   // Tags in the data that aren't a category of their own on the site.
   const ALIAS={"Bookstore":"Shopping"};
   const BUDGETS=[["0-10","US$ 0–10",0,10],["10-50","US$ 10–50",10,50],["50-100","US$ 50–100",50,100],["100+","US$ 100+",100,Infinity]];
@@ -35,9 +33,6 @@
     const n=(p.price_usd||"").match(/\d+/g);
     return n?[+n[0],p.price_usd.includes("+")?Infinity:+(n[1]??n[0])]:null;
   }
-  // Placeholder pins: solid when visited, dashed when not.
-  const pinSvg=(c,went,w=34)=>`<svg class="full" width="${w}" height="${w*42/34}" viewBox="0 0 34 42"><path d="M17 41C17 41 2 25 2 16a15 15 0 0 1 30 0c0 9-15 25-15 25z" ${went?`fill="${c}" stroke="#fff" stroke-width="2"`:`fill="#fff" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 3"`}/><circle cx="17" cy="16" r="6" fill="${went?"#fff":c}"/></svg>`;
-  const dotSvg=(c,went)=>`<svg class="dot" width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" ${went?`fill="${c}" stroke="#fff"`:`fill="#fff" stroke="${c}"`} stroke-width="2"/></svg>`;
 
   function matches(p,s){
     if(s.types.length&&!p.types.some(t=>s.types.includes(t)))return false;
@@ -68,12 +63,12 @@
     places=P.filter(p=>p.lat!=null);
     for(const p of places){
       p.categories=p.categories||[p.category];
-      p.types=[...new Set(p.categories.map(c=>ALIAS[c]||c))].filter(c=>CAT[c]);
+      p.types=[...new Set(p.categories.map(c=>ALIAS[c]||c))].filter(c=>PINS.categories.includes(c));
       p.range=priceRange(p);
       p.station=nearest(p);
       addPin(p);
     }
-    types=Object.keys(CAT).filter(c=>places.some(p=>p.types.includes(c)));
+    types=PINS.categories.filter(c=>places.some(p=>p.types.includes(c)));
     search.types=search.types.filter(t=>types.includes(t));
     repairStay();
     if(saved&&search.types.length)show();
@@ -83,9 +78,9 @@
   /* ---------- Map ---------- */
 
   function addPin(p){
-    const el=document.createElement("div"),b=document.createElement("button"),c=CAT[p.types[0]]||"#555";
+    const el=document.createElement("div"),b=document.createElement("button"),c=p.types[0];
     el.className="pin mini";b.type="button";b.setAttribute("aria-label",p.name);
-    b.innerHTML=pinSvg(c,p.visited)+dotSvg(c,p.visited);
+    b.innerHTML=PINS.pin(c,p.visited)+PINS.dot(c,p.visited);
     b.addEventListener("click",e=>{e.stopPropagation();openPopup(p)});
     el.append(b);p.el=el;p.button=b;
     p.marker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([p.lng,p.lat]);
@@ -113,7 +108,7 @@
     shown.forEach((p,i)=>{
       const {x,y}=map.project([p.lng,p.lat]);
       const open=p===popup?.place;
-      const room=open||(x>-20&&x<W+20&&y>0&&y<H+40&&!taken.some(([a,b])=>Math.abs(a-x)<38&&Math.abs(b-y)<44));
+      const room=open||(x>-20&&x<W+20&&y>0&&y<H+40&&!taken.some(([a,b])=>Math.abs(a-x)<46&&Math.abs(b-y)<56));
       if(room)taken.push([x,y]);
       p.el.classList.toggle("mini",!room);
       p.el.classList.toggle("on",open);
@@ -149,7 +144,7 @@
       ${near.length?`<p>${esc(near.join(" · "))} <span class="dim">(straight line)</span></p>`:""}
       ${p.review?`<p class="take">${esc(p.review)}</p><button type="button" class="more" hidden>Read more</button>`:""}
       <div class="acts">${links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>`;
-    popup=new maplibregl.Popup({anchor:"bottom",offset:p.el.classList.contains("mini")?48:52,maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
+    popup=new maplibregl.Popup({anchor:"bottom",offset:66,maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
     popup.place=p;
     document.body.classList.add("has-popup");
     const mine=popup;
@@ -165,7 +160,7 @@
   // Slide the map just enough that the whole pop-up fits under the search bar.
   function keepInView(){
     if(!popup)return;
-    const r=popup.getElement().getBoundingClientRect(),top=$("bar").getBoundingClientRect().bottom+10,pin=70;
+    const r=popup.getElement().getBoundingClientRect(),top=$("bar").getBoundingClientRect().bottom+10,pin=84;
     const dx=r.left<12?r.left-12:r.right>innerWidth-12?r.right-innerWidth+12:0;
     const dy=r.top<top?r.top-top:r.bottom+pin>innerHeight?r.bottom+pin-innerHeight:0;
     if(dx||dy)map.panBy([dx,dy],{animate:!calm,duration:300});
@@ -218,7 +213,7 @@
     $("ask-back").hidden=step===0;$("ask-skip").hidden=step===0;
     if(step===0){
       const box=$("ask-types");
-      box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${pinSvg(CAT[t],true,24)}<span>${esc(t)}</span></button>`).join("");
+      box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${PINS.pin(t,true,32)}<span>${esc(t)}</span></button>`).join("");
       box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintNext()};
     }
     if(step===1){paintCal();budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])}
