@@ -74,7 +74,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "",
   "category": "Restaurants",
   "categories": [
@@ -86,7 +86,7 @@
   "dishes": [
    "Dips",
    "Meat",
-   "Breads"
+   "Bread"
   ],
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x19026a746f762bd7"
  },
@@ -118,7 +118,7 @@
   "lat": -23.5026357,
   "lng": -46.6276256,
   "visited": false,
-  "rating": null,
+  "rating": 4,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -129,7 +129,10 @@
   "cuisine": [
    "Middle Eastern"
   ],
-  "dishes": [],
+  "dishes": [
+   "Esfiha",
+   "Kilo"
+  ],
   "url": "https://www.google.com/maps/place/Alibabar/data=!4m2!3m1!19sChIJE1P1Dyz2zpQRls-_FxPwurQ"
  },
  {
@@ -140,7 +143,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Good place to eat Bahia good in Sao Paulo. Waiters were very attentive and added up for a good dining experience. The menu was somewhat limited, with very few main course options. The food we ordered was very tasty and clearly mindful of its origin. The price was high for the amount of food offered. Dessert (cocada) was superb.",
   "category": "Restaurants",
   "categories": [
@@ -157,12 +160,12 @@
   "url": "https://maps.google.com/?cid=13091556371583233087"
  },
  {
-  "name": "Andiamo Ristorante & Pizzeria Cidade São Paulo",
+  "name": "Andiamo",
   "address": "Avenida Paulista, 1230 (Shopping Cidade São Paulo), São Paulo",
   "lat": -23.563522,
   "lng": -46.6526872,
   "visited": true,
-  "rating": null,
+  "rating": 3,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -170,8 +173,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Italian"
+  ],
+  "dishes": [
+   "Pasta"
+  ],
   "url": "https://maps.google.com/?cid=7391001520240302398"
  },
  {
@@ -205,7 +212,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "We came in expecting a lot and was quite disappointed by the main star, the churrasco - it was a bit too hard on the mouth. The sides were decent, although the fries were too oily as well. The farofa was really good though. The price definitely wasn't worth the food.",
   "category": "Restaurants",
   "categories": [
@@ -269,7 +276,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Among the best raw kibe I had in life. Very well seasoned, matching perfectly with the curd and the pita bread. Owners were attentive and price was kinda ok.",
   "category": "Restaurants",
   "categories": [
@@ -355,7 +362,7 @@
   "visited": true,
   "rating": 2,
   "price": "R$ 140–160",
-  "price_usd": "US$ 24–28",
+  "price_usd": "US$ 10–50",
   "review": "Totally overpriced restaurant. We ordered a seafood plate that came in late (~40 minutes of wait), a bit cold and with bland flavours and texture. The only thing that saved our experience was the beach view, which was stunning.",
   "category": "Restaurants",
   "categories": [
@@ -377,7 +384,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "My favourite Vietnamese restaurant in SP so far. I've been here thrice and always ordered a pho Bo, which tastes superbly. The little roll is always great as well. The sauces accompanying the main dishes give a totally different experience, I also recommend tasting all of them. Service is always good and the space is super cozy, inside an old house well conserved.",
   "category": "Restaurants",
   "categories": [
@@ -552,7 +559,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Recently revisited the restaurant at this new house because of a picanha donburi they were making. The ambiance is similar from the previous place, with the machine at the door where you choose what you get. The food itself was pale - a sad, plain, heterogeneously cooked rice accompanied by an ok picanha and a bit of kimchi. The price was totally not worth it. The chef was also scolding his crew, which helped to tune down the mood. If you go there, stick to the lamen.",
   "category": "Restaurants",
   "categories": [
@@ -636,7 +643,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "We were three visitors here and our experiences were inconsistent. We ordered a bunch of ricotta dumplings and it was great. As main dishes, everyone got different plates. My ribs were a bit overcooked, a friend's Strogonoff was very basic and the other friend that ordered meatballs had a bad experience. The Kompot had terrible aftertaste. Overall, I recommend you try this restaurant, but please stick to the dumplings. The price was surprisingly good. Can't say the same from the service.",
   "category": "Restaurants",
   "categories": [
@@ -902,7 +909,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "We came here at lunch time on a Saturday and the place was unfairly empty. We ordered different northeastern combos and it was a great surprise. The besteirinha I had was great and was enough for one person - the baião de dois was too much for my company. The price was great, the ambiance and service likewise. I sincerely hope the place gets more audience.",
   "category": "Restaurants",
   "categories": [
@@ -971,7 +978,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "Great place to eat pizza. The only place I know that serves good electric oven made pizza, with a good variety of fillings, but all coming individual size (no 8 pieces pizza here). They have a very inventive combination of ingredients in some options, which is why I tried 3 different ones the first time I came. You need to grab your pizza at the counter and take it yourself to your desk, which can be bothersome when getting multiple ones and you're sitting upstairs. Really worth the price - a bit higher than other individual pizza places I've been in São Paulo.",
   "category": "Restaurants",
   "categories": [
@@ -993,7 +1000,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "Braz's pizza is quite good. The ingredients used are clearly fresh and of good quality. The dough is well cooked and balanced to stay light and avoid the sourness of an overly cooked dough. The mocktails we had during our stay were great as well. The problem with this restaurant is the price - We paid over R$120 for an 8 piece pizza with very basic flavours - spicy calabrese and margheritta. I understand quality is expensive, but when expensiveness is standardized for plain stuff it becomes banal.",
   "category": "Restaurants",
   "categories": [
@@ -1190,7 +1197,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Finally a good place to eat Mac'n cheese and a brisket. Although the brisket was not super smooth, it matched the cheesy part of the plate perfectly. It was also very well seasoned, with enough salt to be tasty. The lemon pie was also on point, with the ice cream balancing the sour. Ambiance was good, music on point, the place is nice and its decorations are very immersive. Overall, would definitely come back.",
   "category": "Restaurants",
   "categories": [
@@ -1257,7 +1264,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Very honest food at a decent price. Cozy place, although it can be a bit packed. Food is tasty and it has good options, service is good but can take long times.",
   "category": "Restaurants",
   "categories": [
@@ -1347,7 +1354,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "This is a great pizza place. The dough is well cooked and the fillings had good quality. The price was fine and service was great. I also had a papaya cream with cassis, which was great.",
   "category": "Restaurants",
   "categories": [
@@ -1370,7 +1377,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "A real roots cantina in Mooca, the place has a Neapolitan decoration with flags and photos hanging on a barely lit wall. It's clear the restaurant belongs to the same family still. The menu is like any other cantina's, and I've tried the lunch Bolognese lasagna. Great surprise, as it was greatly baked with a very tasty tomato sauce. They were generous on the cheese as a separate topping as well. I also had a canoli (they have cream or chocolate, I tried the cream, it was great). The price was fair for this weekdays only lunch menu, but expect to pay more during weekends. Definitely recommend this place for Italian food lovers.",
   "category": "Restaurants",
   "categories": [
@@ -1514,7 +1521,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 20–40",
-  "price_usd": "US$ 3–7",
+  "price_usd": "US$ 0–10",
   "review": "Very fair price for the food offered. I've been here some times, both alone and accompanied, and the food has been consistently good and relatively cheap for the surroundings' standard. I also recommend the vegetarian plate, which is actually cheap for the quality offered.",
   "category": "Restaurants",
   "categories": [
@@ -1581,7 +1588,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Ate here multiple times and although the prices seem standard, they're higher than other similar places around (the difference can get to up to 80% for a feijoada!). Other plates I recommend are the parmeggiana and the milanese chicken breast. This place is better enjoyed as a bar to drink beer at night.",
   "category": "Restaurants",
   "categories": [
@@ -1604,7 +1611,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 20–40",
-  "price_usd": "US$ 3–7",
+  "price_usd": "US$ 0–10",
   "review": "This is great street food (although not on the street). The quality of the ingredients are clearly high and the chimchurri is superb. The combination is great, although it could be a bit spicier. Fries were great as well. The ambient was a bit down and the menus were dirty, so this could be improved. The people doing service there were nice as well.",
   "category": "Restaurants",
   "categories": [
@@ -1650,7 +1657,7 @@
   "visited": true,
   "rating": 2,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "",
   "category": "Restaurants",
   "categories": [
@@ -1671,7 +1678,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Food was very nice, especially the palm heart. Price was a bit over, but the amount of food that was on my table made it worth. The view is stunning as you can see the whole Santos bay. Service was good as well.",
   "category": "Restaurants",
   "categories": [
@@ -1695,7 +1702,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "We came waiting for a fully fledged barbecue but ended up disappointed by the standard food and service offered. We ordered half a spike (enough for 2), and it came with beef, pork and sausages, as well as a good portion of rice, fries and a great farofa. They also offered bread and onion+sauce as appetizers. Overall, the service was decent but took very long to serve. Food was nothing out of the ordinary - contrary to our expectation, given the R$200 price. There are some better barbecue places in town. Only try O Costelão if you have already been somewhere else and want to take a gamble.",
   "category": "Restaurants",
   "categories": [
@@ -1718,7 +1725,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "Waiting time to get in was ~40 minutes under a hot sun. Once in, the prices were hefty but the amount of food was nice. They brought many side dishes and some had refills. The meat itself was good, but some cuts were hard to bite. Service was good, but due to the amount of people in the room they were a bit slow. All in all, I would return but not at a Sunday.",
   "category": "Restaurants",
   "categories": [
@@ -1741,7 +1748,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "I was recommended here by a local friend. The place is ok but has a kinda gloomy feel to it. The buffet is fine, has decent options and good quality. The meat itself is not that nice though: varying rarity, repeated offers and lack of general flavour to some cuts are some of the issues here. The snacks are good. The price is also an issue: for that same quality of service you can pay almost half of Tertulia's price elsewhere.",
   "category": "Restaurants",
   "categories": [
@@ -1808,7 +1815,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "I've been here thrice, always eating plentiful and with great quality, both individual plates and big portions to share. The place is great, although the wait for the plates may be longer than usual. I especially recommend the rolled pork belly, superb taste. Expect a higher price in comparison to similar restaurants, as the neighbourhood has higher prices overall.",
   "category": "Restaurants",
   "categories": [
@@ -1839,8 +1846,13 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Fancy"
+  ],
+  "dishes": [
+   "Sides",
+   "Fusion"
+  ],
   "url": "https://maps.google.com/?cid=14570720343079498050"
  },
  {
@@ -1849,7 +1861,7 @@
   "lat": -23.5643825,
   "lng": -46.6700746,
   "visited": true,
-  "rating": null,
+  "rating": 4,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -1871,8 +1883,8 @@
   "address": "Rua Medeiros de Albuquerque, 256, São Paulo",
   "lat": -23.5568771,
   "lng": -46.6861444,
-  "visited": true,
-  "rating": 5,
+  "visited": false,
+  "rating": null,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -1894,7 +1906,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 140–160",
-  "price_usd": "US$ 24–28",
+  "price_usd": "US$ 10–50",
   "review": "This one was a real letdown price-wise. I was charged an absurd amount by a \"seafood barbecue\" that was supposed to be the house specialty. However, the octopus had a terrible rubber texture and the scallop was clearly not fresh. We had an unwanted salad from the plate, which couldn't be exchanged by rice. The chef, seeing our bad experience, sent us a bowl of rice and a new octopus cut, which were both great. The chicha morada was good as well. However, we will not be back as the price was too high for an inconsistent experience.",
   "category": "Restaurants",
   "categories": [
@@ -1939,7 +1951,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 160–180",
-  "price_usd": "US$ 28–31",
+  "price_usd": "US$ 10–50",
   "review": "Great place that mixes the simplicity and sophistication in the ambiance, food and service. I ate the bolovo, the rabada rice and a pumpkin dessert, as well as the iced tea, which was remarkably good. Everything had quality in ingredients and preparation and the presentation was also nice. They got some outdoor tables, but I recommend eating inside to see their napolitan decoration. The price is high though not as high as you'd pay in Pinheiros for the same quality of food.",
   "category": "Restaurants",
   "categories": [
@@ -1961,7 +1973,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "Food here has low quality. Although they offer different types of burgers, all of them have a heavy bread and the ingredients are clearly not that good. They also serve pizza, with an almost raw base, and different types of finger foods, all of them fried to an unhealthy point. Waiters were attentive (shout out to Luis) and price was not high, but wouldn't come back.",
   "category": "Restaurants",
   "categories": [
@@ -2001,7 +2013,7 @@
   "url": "https://maps.google.com/?cid=2985585704403625153"
  },
  {
-  "name": "Curry’s",
+  "name": "Curry’s Culinária Indiana",
   "address": "R. Thomaz Gonzaga, 45C - Liberdade, São Paulo - SP, 01506-020, Brasil",
   "lat": -23.5576725,
   "lng": -46.6362213,
@@ -2032,7 +2044,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 140–160",
-  "price_usd": "US$ 24–28",
+  "price_usd": "US$ 10–50",
   "review": "Good place to eat seafood + italian food. Price is a tad high, but expected for the place positioning. I ate tuna with mushrooms and quinoa. Everything was very good. As dessert I asked a Tiramissú, which was also good. The only downsides of my experience here were the wait time - took almost 1 hour to sit on a desk, and the lighting of the place, which was so dim my girlfriend couldn't see the plate properly (she's half-blind).",
   "category": "Restaurants",
   "categories": [
@@ -2085,28 +2097,10 @@
   "cuisine": [
    "Korean"
   ],
-  "dishes": [],
+  "dishes": [
+   "Sides"
+  ],
   "url": "https://www.google.com/maps/search/Dabok/@-23.531494,-46.635984,18z"
- },
- {
-  "name": "Daruma Kitchen",
-  "address": "R. Augusta, 1291 - Consolação, São Paulo - SP, 01304-001, Brasil",
-  "lat": -23.5554768,
-  "lng": -46.6570082,
-  "visited": true,
-  "rating": 5,
-  "price": "",
-  "price_usd": "",
-  "review": "Many great and different options with good price and nice ambiance.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Japanese"
-  ],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=9245951119013449393"
  },
  {
   "name": "De lá do Pão",
@@ -2184,7 +2178,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "Place was a bit gloomy when I arrived - a Saturday lunch-time. I was greeted by a portion of bread with olive oil but the main plate was a parmeggiana steak that was very well recommended by 2 friends. I ordered one with wine and garlic base. It was not as outstanding as expected. The puré was not good as well. Service and price were decent but overall experience was not as good as the recommendations made me expect.",
   "category": "Restaurants",
   "categories": [
@@ -2229,7 +2223,7 @@
   "visited": true,
   "rating": 2,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "I sincerely disliked the pizza here. Although the arancini was decent, the pizza dough was sour, as it stood too long in the oven. The flavour I requested (brie cheese with honey) also didn't help as the result was a sour and sweet pizza. Price was fine, place was ok and service took too long to help us.",
   "category": "Restaurants",
   "categories": [
@@ -2273,7 +2267,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "Ate a galeto here. It was rare inside and hard to eat due to the amount of herbs and bones. The juice was either not natural or they put sugar in it. They rushed to take the starters off the table. 1 plate + the juice was 118 brl. Not worthy.",
   "category": "Restaurants",
   "categories": [
@@ -2338,7 +2332,7 @@
   "lat": -23.6215036,
   "lng": -46.6999189,
   "visited": true,
-  "rating": null,
+  "rating": 1,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -2346,8 +2340,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Brazilian"
+  ],
+  "dishes": [
+   "Kilo"
+  ],
   "url": "https://maps.google.com/?cid=6580217964419791177"
  },
  {
@@ -2381,7 +2379,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 160–180",
-  "price_usd": "US$ 28–31",
+  "price_usd": "US$ 10–50",
   "review": "Good and pricy meat. I've asked for lamb Carré and it was delicious, it came with a mint sauce and the combination was good. The big letdown was the farofa: I was expecting something elaborate but they brought a premade Yoki farofa straight out of the pack. Waiters were attentive and price was too hefty.",
   "category": "Restaurants",
   "categories": [
@@ -2410,8 +2408,13 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Italian",
+   "Fancy"
+  ],
+  "dishes": [
+   "Pasta"
+  ],
   "url": "https://maps.google.com/?cid=14797730791377876341"
  },
  {
@@ -2446,7 +2449,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "We came here after seeing some critics praising the esfihas. They were indeed great, both the open and enclosed ones. There was a distinctive taste on the cheese that you don't get on standard Arabic food, and the meat was also greatly seasoned. The only suggestion is to improve the entrance queue, which can get big.",
   "category": "Restaurants",
   "categories": [
@@ -2488,7 +2491,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 140–160",
-  "price_usd": "US$ 24–28",
+  "price_usd": "US$ 10–50",
   "review": "A 5 star restaurant in the middle of a residential neighborhood. It has great service: the waiters were gentle and all smiling. The appetizer (black garlic arancini) was delicious, as well as the pesto & pistachio, which was incredible. The canoli was still not better than the Mooca's ones, but still very good. Overall, great restaurant.",
   "category": "Restaurants",
   "categories": [
@@ -2510,7 +2513,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Very good food for a very cheap price. I went twice: the first time I ordered Tropeiro beans and it was very good. The Second time I ordered Escondidinho, and although clearly not healthy, was very good as well. It didn't take long for the plates to arrive and the waiters were attentive. The only downside is that whenever the barbecue pit is working, the whole place gets smoked, so you might get smelly after eating there.",
   "category": "Restaurants",
   "categories": [
@@ -2599,7 +2602,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 20–40",
-  "price_usd": "US$ 3–7",
+  "price_usd": "US$ 0–10",
   "review": "The nicest esfihas around. Big, delicious, well prepared and with lots of flavours. Besides, they're all very affordable.",
   "category": "Restaurants",
   "categories": [
@@ -2656,7 +2659,9 @@
    "Bakery & café"
   ],
   "dishes": [
-   "Brunch"
+   "Brunch",
+   "Coffee",
+   "Bread"
   ],
   "url": "https://maps.google.com/?cid=1062049981380635261"
  },
@@ -2690,7 +2695,7 @@
   "visited": false,
   "rating": 4,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "We waited for 40 minutes to get in - although it seemed shorter as we strolled through the Avanhandava street before eating. As we arrived, we were directed to the 3rd floor, face to face with the jazz band that played super well. The pizza we ordered was very good, but nothing outstanding as we had elsewhere in São Paulo. My girlfriend like the rocket + dried tomatoes very much. The dough felt really light. We also ordered a petit gateau as dessert and it was also good. The price was too high for what we ordered, but that was an aggravation of the music couvert tax that's mandatory. Although I'd try Mancini again, we'd go for the other places on the same street to try to find something better.",
   "category": "Restaurants",
   "categories": [
@@ -2819,7 +2824,7 @@
   "lat": -23.5734812,
   "lng": -46.6447325,
   "visited": true,
-  "rating": null,
+  "rating": 5,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -2831,7 +2836,8 @@
    "Bakery & café"
   ],
   "dishes": [
-   "Desserts"
+   "Desserts",
+   "Coffee"
   ],
   "url": "https://maps.google.com/?cid=8246361892210887179"
  },
@@ -2843,7 +2849,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "I have only tried pastrami once before in the sister restaurant Holy Burger, in the form of a coxinha that resembles Fôrno's. The coxinha itself was as superb as my previous one. Now the main plate - a pastrami half sandwich was not even near my expectation - it was kinda bland on flavour and lacked any punch. I also had a canned pudding, which was as great as Holy Burger's as well. The place is nice, but the music was too loud and it was often hard to hear my GF speaking. The service was ok.",
   "category": "Restaurants",
   "categories": [
@@ -2910,7 +2916,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 180–200",
-  "price_usd": "US$ 31–35",
+  "price_usd": "US$ 10–50",
   "review": "Fui ao Gatto Figa em Setembro 2026\nPedi uma pizza sugestao do mes. Tinha um recheio cujos ingredientes soavam bem no papel, mas nao ornaram muito na execuçao e a pizza ficou com um gosto que lembrava molho bolonhesa. A massa, em contrapartida, estava otima. O Moscow Mule fake era bom. O mousse de pistache deixou a desejar, com pouquissimo gosto se pistache (esperado de sobremesas desse tipo, mas pelo preço, pensei que veria algo diferente). Tudo deu 190 reais.\nO atendimento foi cordial, oportuno e pontual. A mesa em que fiquei estava bem bamba, precisei segura-la com as pernas pra poder cortar a pizza. Voltaria para provar algum recheio mais solido e o tiramisu.",
   "category": "Restaurants",
   "categories": [
@@ -2971,24 +2977,6 @@
   "url": "https://maps.google.com/?cid=1781507822658552804"
  },
  {
-  "name": "Go Coffee (Bela Vista)",
-  "address": "Av. Brg. Luís Antônio, 1968 - Lj 15 - Bela Vista, São Paulo - SP, 01318-001, Brasil",
-  "lat": -23.5651336,
-  "lng": -46.6476576,
-  "visited": true,
-  "rating": null,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=8399619369613899900"
- },
- {
   "name": "Good Game E-Sports Bar",
   "address": "R. Mourato Coelho, 992 - Pinheiros, São Paulo - SP, 05417-001, Brasil",
   "lat": -23.5591383,
@@ -3042,7 +3030,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Decent mexican food, although at a high price for the amount of food served. The service is good, but the food itself lacks in quality. The space is also not that big.",
   "category": "Restaurants",
   "categories": [
@@ -3161,8 +3149,14 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Korean",
+   "Barbecue"
+  ],
+  "dishes": [
+   "Meat",
+   "Sides"
+  ],
   "url": "https://maps.google.com/?cid=4557119663399053878"
  },
  {
@@ -3234,26 +3228,6 @@
   "url": "https://www.google.com/maps/place/Holy+Burger/data=!4m2!3m1!19sChIJiSdIqElYzpQR0yotufRMcY0"
  },
  {
-  "name": "Hommus Como",
-  "address": "",
-  "lat": 45.8145024,
-  "lng": 9.0840618,
-  "visited": true,
-  "rating": 5,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Middle Eastern"
-  ],
-  "dishes": [],
-  "url": "https://www.google.com/maps/search/Hommus%20Como/@45.814502,9.084062,18z"
- },
- {
   "name": "Hospedaria",
   "address": "R. Borges de Figueiredo, 82 - Mooca, São Paulo - SP, 03110-010, Brasil",
   "lat": -23.5555238,
@@ -3261,7 +3235,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "Easily the most delicious parmeggiana I ate. All meal courses were pretty good. The drink was very refreshing and the soda pop was very light. The service was really good and the ambient as well. The price was payable. All in all, that's a great restaurant.",
   "category": "Restaurants",
   "categories": [
@@ -3285,7 +3259,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "A nice experience to have. We ordered a 4 soup cauldron and had staff refilling it later, all of them were very good. We asked for different types of snacks and our favourite were the shrimp and carp doughs. Staff was really attentive on explaining all the details we needed to know to order food. The only explanation we missed was the usage of the big spoons to fetch the food inside the cauldron instead of hashii. The only downside here is the price, a bit too high.",
   "category": "Restaurants",
   "categories": [
@@ -3314,8 +3288,13 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Fancy",
+   "French"
+  ],
+  "dishes": [
+   "Meat"
+  ],
   "url": "https://maps.google.com/?cid=3726535166013058264"
  },
  {
@@ -3490,7 +3469,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "Easily the best falafel + hummus combo in town. The rest of the combo (pickles, olives, 4 different sauces, pita bread) was also top quality. Place is cozy, small and staff was attentive. The only letdown were the mushrooms that came with the hummus - could be less mushy. Price is also very attractive.",
   "category": "Restaurants",
   "categories": [
@@ -3580,7 +3559,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "Fui a este restaurante próximo da hora de fechar a cozinha para o jantar. O horário certamente influenciou minha experiência - com uma casa vazia, a almo-janta ficou decadente. Apesar de bem atendido, foi difícil ignorar o espaço ao meu redor. Falando do prato em específico - um arroz com bacalhau e especiarias, achei um pouco insosso, por incrível que pareça. O sabor marcante do bacalhau sumiu e tive que exagerar o azeite para dar mais graça à refeição. O preço foi ok para os padrões paulistanos.",
   "category": "Restaurants",
   "categories": [
@@ -3797,7 +3776,7 @@
   "url": "https://www.google.com/maps/search/Kazu/@-23.557680,-46.635899,18z"
  },
  {
-  "name": "Keito (Pub Kei)",
+  "name": "Keito",
   "address": "Avenida Paulista, 854, São Paulo",
   "lat": -23.5658304,
   "lng": -46.6508381,
@@ -3810,8 +3789,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Japanese"
+  ],
+  "dishes": [
+   "Sushi"
+  ],
   "url": "https://maps.google.com/?cid=7737173839094901807"
  },
  {
@@ -3848,8 +3831,14 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Japanese",
+   "Bar"
+  ],
+  "dishes": [
+   "Sides",
+   "Snacks"
+  ],
   "url": "https://maps.google.com/?cid=5678405469587627467"
  },
  {
@@ -3906,7 +3895,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Very good pastry, decent espresso, wonderful service by the very attentive lady at the counter. Price was expensive as expected from the region.",
   "category": "Restaurants",
   "categories": [
@@ -3917,7 +3906,7 @@
   ],
   "dishes": [
    "Desserts",
-   "Breads"
+   "Bread"
   ],
   "url": "https://maps.google.com/?cid=17049651437209253208"
  },
@@ -4062,7 +4051,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Great place to eat pidé, a Turkish plate - I recommend the ricotta one, which is a bit lighter, and the pepperoni one as well. They have decent esfihas as well. To drink, please order the hibiscus tea.",
   "category": "Restaurants",
   "categories": [
@@ -4090,8 +4079,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Japanese"
+  ],
+  "dishes": [
+   "Noodles"
+  ],
   "url": "https://maps.google.com/?cid=4133229379481662116"
  },
  {
@@ -4155,8 +4148,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Bakery & café"
+  ],
+  "dishes": [
+   "Coffee"
+  ],
   "url": "https://maps.google.com/?cid=5680313459628095411"
  },
  {
@@ -4167,7 +4164,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "A friend once told this was the best pizza in Sao Paulo. I was nearby and decided to try it out - was the first client of that night. Once I found out they have calzone-like dough, I ordered that. Indeed the food was great! Dessert was also very interesting. The only letdown was the price, being too expensive, although partially explained by the quality. Service was good as the waiters were very attentive.",
   "category": "Restaurants",
   "categories": [
@@ -4182,26 +4179,6 @@
   "url": "https://maps.google.com/?cid=15502570066195462504"
  },
  {
-  "name": "Lilo Café",
-  "address": "R. Carlos Sampaio, 148 - Lj 2 - Bela Vista, São Paulo - SP, 01333-020, Brasil",
-  "lat": -23.5669755,
-  "lng": -46.6458385,
-  "visited": true,
-  "rating": 5,
-  "price": "R$ 20–40",
-  "price_usd": "US$ 3–7",
-  "review": "Best espresso in the area, very creamy and vivid. Decent and very simple pastries as well. Nice ambiance with the beach chairs outside.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Bakery & café"
-  ],
-  "dishes": [],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xf3d8908b829b34e5"
- },
- {
   "name": "Lobozó Restaurante",
   "address": "R. Medeiros de Albuquerque, 436 - Vila Madalena, São Paulo - SP, 05436-060, Brasil",
   "lat": -23.5540238,
@@ -4209,7 +4186,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 180–200",
-  "price_usd": "US$ 31–35",
+  "price_usd": "US$ 10–50",
   "review": "Fui ao Lobozo em Setembro de 2026\nSentei no balcão, sem espera, sozinho.\nO atendimento foi extremamente cordial e amigável, e sentar de frente pra cozinha foi legal pra ver os preparos. Pedi um jiló de entrada, uma feijoada, um suco de cambuci e uma tarta basca. Estava tudo maravilhoso, super bem executado, com boa mistura de textura e sabores. No prato principal, as guarnicoes acabaram cedo e a feijoada virou so feijao; o chef viu e perguntou se eu queria mais guarnição, o que denota o cuidado da casa para com o cliente.\nNota especial para o equilibrio da feijoada, que nao era super pesada; a farofa era bem saborosa tambem. A tarta estava espetacular. Se eu puder indicat uma coisa para melhorar, seria o suco, um pouco espesso demais.\nA conta toda saiu 196 reais.\nVoltaria todo dia pra comer aqui se pudesse.",
   "category": "Restaurants",
   "categories": [
@@ -4232,7 +4209,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 160–180",
-  "price_usd": "US$ 28–31",
+  "price_usd": "US$ 10–50",
   "review": "A good place to eat, with good ambient, an apparently vast wine array. The food was super tasty, the waiters attentive and the ambient very chill.\nThe downside is everything is super pricy there. We ordered a Crostini, a couple of Arancini, some pasta and meat with gnocchi, plus a pair of drinks and the bill was immediately over BRL330.",
   "category": "Restaurants",
   "categories": [
@@ -4260,8 +4237,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Mexican"
+  ],
+  "dishes": [
+   "Tacos"
+  ],
   "url": "https://maps.google.com/?cid=16973016280171529510"
  },
  {
@@ -4346,8 +4327,13 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Middle Eastern"
+  ],
+  "dishes": [
+   "Dips",
+   "Bread"
+  ],
   "url": "https://maps.google.com/?cid=7089645809363880651"
  },
  {
@@ -4358,7 +4344,7 @@
   "visited": true,
   "rating": 2,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "An all you can eat pizza place with many different flavours available, although none of them stood out. Actually, the pizza quality was subpar and the only decent ones were the 4 cheese. Price was ok though.",
   "category": "Restaurants",
   "categories": [
@@ -4452,8 +4438,13 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Italian",
+   "Fancy"
+  ],
+  "dishes": [
+   "Pasta"
+  ],
   "url": "https://maps.google.com/?cid=4184425024759349592"
  },
  {
@@ -4470,8 +4461,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Bakery & café"
+  ],
+  "dishes": [
+   "Coffee"
+  ],
   "url": "https://maps.google.com/?cid=13340799878165972849"
  },
  {
@@ -4482,7 +4477,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Great and simple place where I ate a full course korean barbecue with many side dishes, had a great iced tea and could stand for hours chatting with friends until the place closed without spending as much as I would on other places. Highly recommend.",
   "category": "Restaurants",
   "categories": [
@@ -4576,7 +4571,9 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
+  "cuisine": [
+   "Brazilian"
+  ],
   "dishes": [],
   "url": "https://maps.google.com/?cid=14696516161862976259"
  },
@@ -4588,7 +4585,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 160–180",
-  "price_usd": "US$ 28–31",
+  "price_usd": "US$ 10–50",
   "review": "The dim light in the ambiance doesn't allow my poor phone to deliver you the beauty of the food. Everything we ordered here was great, but the lasagna was on another level. I also loved the gnocchi. The price is very steep, but worth at least one go. Waiting time can get ridiculous, so be mindful of that and align your expectations.",
   "category": "Restaurants",
   "categories": [
@@ -4654,7 +4651,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Great Argentinian restaurant. From the decoration to the waiters (all with porteño accent), the place breathes Argentinian culture. We ordered empanadas and choripan, all very good. We posted a photo with their # and earned an alfajor, which was also great. Will definitely come back.",
   "category": "Restaurants",
   "categories": [
@@ -4675,7 +4672,7 @@
   "lat": -23.5589491,
   "lng": -46.6462571,
   "visited": true,
-  "rating": null,
+  "rating": 3,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -4683,8 +4680,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Italian"
+  ],
+  "dishes": [
+   "Pasta"
+  ],
   "url": "https://maps.google.com/?cid=1047980047124623135"
  },
  {
@@ -4693,7 +4694,7 @@
   "lat": -23.5598554,
   "lng": -46.6511885,
   "visited": true,
-  "rating": null,
+  "rating": 4,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -4701,8 +4702,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Bakery & café"
+  ],
+  "dishes": [
+   "Brunch"
+  ],
   "url": "https://maps.google.com/?cid=17685321228503351336"
  },
  {
@@ -4779,7 +4784,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Great ambiance. Waiters were attentive. The Coxinha serving was great, although I don't recommend getting it alongside a plate, as it may steal your appetite. We also ate the Ancho plate, which was good - especially the farofa. However, the stake was somewhat hard and had many nerves. That is the only downside of the place, as the price is great for such quality.",
   "category": "Restaurants",
   "categories": [
@@ -4831,8 +4836,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Other"
+  ],
+  "dishes": [
+   "Fish"
+  ],
   "url": "https://maps.google.com/?cid=17653596421788933246"
  },
  {
@@ -4843,7 +4852,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Lots of pizza flavours as usual. Pizza has decent quality, some of the ingredients are just not the best though. Ambient is fine, but sometimes too noisy.",
   "category": "Restaurants",
   "categories": [
@@ -4888,7 +4897,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "I went to this restaurant after finding La Casserole's price exorbitant just across the street. I had a burrata - which was good, a pasta with funghi sauce - weirdly lacking a bit of the sauce itself, but well cooked and a superb papaya cream with cassis. Although everything was fine and the service was decent (they clearly gave more attention for older clients with expensive wine bottles at the table), I don't think the experience was worth the price.",
   "category": "Restaurants",
   "categories": [
@@ -4911,7 +4920,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 20–40",
-  "price_usd": "US$ 3–7",
+  "price_usd": "US$ 0–10",
   "review": "Honest per kilo food restaurant, also has other types of services. Ambient is nice and staff people were attentive. Food was good, specially considering the low price.",
   "category": "Restaurants",
   "categories": [
@@ -4964,7 +4973,9 @@
   "cuisine": [
    "Japanese"
   ],
-  "dishes": [],
+  "dishes": [
+   "Sushi"
+  ],
   "url": "https://www.google.com/maps/place/Osaka+Nikkei+S%C3%A3o+Paulo/data=!4m2!3m1!19sChIJpanwHGlXzpQRplb2pDf6YJo"
  },
  {
@@ -5042,7 +5053,7 @@
   "lat": -23.5564376,
   "lng": -46.6453383,
   "visited": true,
-  "rating": null,
+  "rating": 5,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -5050,8 +5061,13 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Bakery & café"
+  ],
+  "dishes": [
+   "Bread",
+   "Charcuterie"
+  ],
   "url": "https://maps.google.com/?cid=17296590090905003207"
  },
  {
@@ -5082,7 +5098,7 @@
   "lat": -23.5668012,
   "lng": -46.6793362,
   "visited": true,
-  "rating": null,
+  "rating": 5,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -5095,7 +5111,7 @@
   ],
   "dishes": [
    "Brunch",
-   "Breads"
+   "Bread"
   ],
   "url": "https://maps.google.com/?cid=6547630221278984893"
  },
@@ -5135,8 +5151,13 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Barbecue",
+   "Argentinian"
+  ],
+  "dishes": [
+   "Meat"
+  ],
   "url": "https://maps.google.com/?cid=16178386008778698691"
  },
  {
@@ -5147,7 +5168,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "If you're looking for a Parilla in Sao Paulo, this is a great place to go. Although the price is high, the beef is very juicy and tender. They also serve great side dishes: the ones I asked for wee chinchulines, an Argentinian salad and a Spanish tortilla, that is more like a potato mass with cheesy texture. The wine variety is great, ambiance is very cool and waiters very attentive. I suggest you to do a reservation and one can rarely find free tables at arrival.",
   "category": "Restaurants",
   "categories": [
@@ -5170,7 +5191,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Surely an obligatory stop if you like food and are around Santos. Great seafood available inside a seafood market is a nice concept. It works as a self-service but the food is high quality. You can also get good drinks from the bar. We ordered a Vongoli Spaghetti and a seafood stew, both were great. However, the best food was the side dish, a cooked banana. I suggest you go for anything roasted, apparently that's their specialty.",
   "category": "Restaurants",
   "categories": [
@@ -5324,7 +5345,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "A bit early to analyze this restaurant, but their Pho Xao Ga (rice pasta with chicken) was pretty decent, in comparison to other restaurants, and at a reasonable price. It was as juicy as possible but not spicy at all, since the place focuses on serving sauces like sriracha separately. The only downside is the chicken was not minced enough so I got some hard bites. Service was good and the place had only asian customers, surprisingly. Need to try their Pho Bo next time, who know if it'll chang my idea.",
   "category": "Restaurants",
   "categories": [
@@ -5367,7 +5388,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Good pizza place with lots of flavor options. Expect a pricey but high quality pizza. Ambiance was good and waiters were very attentive. I ordered their traditional one and found the flavour to be a bit shy and lacking salt. The burrata had the same issue. Otherwise, good place.",
   "category": "Restaurants",
   "categories": [
@@ -5389,7 +5410,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "There was a long waiting time (1h30) to enter and get a table, but we were fine with the counter that had no waiting time. We had a pizza and a calzone, both were superb. The calzone could have a bit more filling (or the one it had be more evenly distributed) as there were lots of bites with only dough. We also had a sweet pizza that came super fast, also great, not overly sweet. Price was acceptable given the quality. The place owner (Mr. Casabona) was there and asked if everything was fine.",
   "category": "Restaurants",
   "categories": [
@@ -5501,7 +5522,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 1–20",
-  "price_usd": "US$ 0–3",
+  "price_usd": "US$ 0–10",
   "review": "The best price I got in the neighbourhood so far: R$19 for a plateful of very decent food (rice, beans, protein, salad, farofa if you want). The place is clean and actually fancy for a boteco.",
   "category": "Restaurants",
   "categories": [
@@ -5524,7 +5545,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 20–40",
-  "price_usd": "US$ 3–7",
+  "price_usd": "US$ 0–10",
   "review": "",
   "category": "Restaurants",
   "categories": [
@@ -5547,7 +5568,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "This restaurant is an example of well taken care place. The owner was present and serving. We ordered a non-orthodox salmon as the price of the cod (house specialty) was too high. It was greatly cooked. The rice is among the best I've ever had. Service was good. I'd definitely come back with more money to try the other fish varieties.",
   "category": "Restaurants",
   "categories": [
@@ -5616,7 +5637,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "One of the greatest experiences I had in this city. This is an authentic restaurant with authentic food and authentic people. I had bread and some sauces as starter, it was great. The mussaka was superb, I can't recommend enough. The galaktobureka was fine. The star of the show, for me, was the service: talking to the owner, that is gentle and welcomes everyone to it's restaurant with a handshake, was superb. The price was fine.",
   "category": "Restaurants",
   "categories": [
@@ -5681,7 +5702,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "The place is cool and has nice ambiance. We ordered takoyaki and it was very tasty.\nFor the main course we asked for a fish teppan and curry, but the curry sauce was not ready so we need to change for a beef teppan. Both teppans had good vegetables and rice, but the proteins were not flavourful, the beef was hard to bite and the fish had an odd smell and slightly sour taste. It also took a bit longer to arrive. The choux cream was good.\nPrice of that order + beer and orange juice was 170+, which is simply too expensive to allow such problems.",
   "category": "Restaurants",
   "categories": [
@@ -5725,7 +5746,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "Comi no ague kazu em setembro de 2026. Pedi um takoyaki, um donburi e uma coca zero. A conta deu 136 reais, um pouco salgado pra qualidade dos pratos.\nO Takoyaki estava executado de maneira estranha. A massa um pouco dura, bem comp pedaços do recheio que estavam borrachudos. Havia um retrogosto pungente de fritura. Pouco molho tarê pro meu gosto.\nO donburi estava ok. A carne estava soltando um pouco do empanamento, mas nada de outro mundo. Pro meu gosto, faltou gengibre e sal no gohan.\nNum geral, não voltaria.",
   "category": "Restaurants",
   "categories": [
@@ -5740,24 +5761,6 @@
    "Sides"
   ],
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x1e698c75639671b8"
- },
- {
-  "name": "Restaurante Artes Bela Vista",
-  "address": "R. Carlos Sampaio, 48 - Bela Vista, São Paulo - SP, 01333-021, Brasil",
-  "lat": -23.5662721,
-  "lng": -46.6452455,
-  "visited": true,
-  "rating": null,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=16681106035216142319"
  },
  {
   "name": "Restaurante Azulejo",
@@ -5788,7 +5791,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Among the most authentic food you can have in Liberdade, this Taiwanese restaurant served me great food in the form of these noodles with greatly cooked beef and vegetables. It tasted great for the price offered and the experience was very simplistic, with the food served in a plastic bowl, at a table at the walkway, and the tea-based drink poured in american glasses.",
   "category": "Restaurants",
   "categories": [
@@ -5817,7 +5820,9 @@
   "cuisine": [
    "Brazilian"
   ],
-  "dishes": [],
+  "dishes": [
+   "Kilo"
+  ],
   "url": "https://maps.google.com/?cid=12044146957229638259"
  },
  {
@@ -5828,7 +5833,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "Waiting time on the table was quite absurd, reaching almost an hour. The restaurant was full, but it's not an excuse. The waiter was attentive and made for a good service. We ordered squid, but it was hard to bite. Another person at my table ordered crab and it was good. They gave a discount due to the quality of the squid, but the price was still hefty for the food ordered.",
   "category": "Restaurants",
   "categories": [
@@ -5930,24 +5935,6 @@
   "url": "https://maps.app.goo.gl/ZAD4UpUvgR5f3aM39"
  },
  {
-  "name": "Rotiseria Argentina",
-  "address": "Rua Coronel Silvério Magalhães, 78, São Paulo",
-  "lat": -23.6264934,
-  "lng": -46.6209496,
-  "visited": false,
-  "rating": null,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=12685434000012923938"
- },
- {
   "name": "Round 2",
   "address": "Rua Javari, 206 - Mooca, São Paulo - SP, 03112-110, Brasil",
   "lat": -23.5540979,
@@ -5955,7 +5942,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Good place for a beer and games. The other drinks were not that good. Food was ok. Some game machines were broken like the Marvel Vs Capcom one. Also the air hockey table had failing air vents. When we tried to turn it back on, the plug had a big spark and my friend almost got a shock. The place also has an entry fee ($20 the day I went).",
   "category": "Restaurants",
   "categories": [
@@ -5977,7 +5964,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Very good tasting esfiha that is perfect for an after-match time in Vila Belmiro. They have decent variety at good pricing and the overall quality of the products are great. Waiters were attentive and the ambient was great the two times I went there - the first time it was packed, the second half-empty. They also got delivery.",
   "category": "Restaurants",
   "categories": [
@@ -6039,24 +6026,6 @@
   "url": "https://www.google.com/maps/place/Sancho+Bar+Y+Tapas/data=!4m2!3m1!19sChIJ4ahTLDNYzpQR0j0i_usaQ84"
  },
  {
-  "name": "Santo Chopp (Jardins)",
-  "address": "Rua Peixoto Gomide, 1066, São Paulo",
-  "lat": -23.5623738,
-  "lng": -46.6587504,
-  "visited": true,
-  "rating": null,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=464346790072872789"
- },
- {
   "name": "Santo Grão - Morumbi",
   "address": "",
   "lat": -23.6243257,
@@ -6079,15 +6048,15 @@
   "url": "https://maps.google.com/?cid=9837453266489001207"
  },
  {
-  "name": "Seven Kings (Moema)",
+  "name": "Seven Kings",
   "address": "Alameda dos Anapurus, 1184 - Indianópolis, São Paulo - SP, 04087-003, Brasil",
   "lat": -23.609211,
   "lng": -46.6601042,
   "visited": true,
   "rating": 5,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
-  "review": "Dame experience as Santos' version. Very good, will definitely come back.",
+  "price_usd": "US$ 10–50",
+  "review": "",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -6101,15 +6070,15 @@
   "url": "https://maps.google.com/?cid=704045185511446389"
  },
  {
-  "name": "Seven Kings (Santos)",
+  "name": "Seven Kings",
   "address": "R. Lobo Vianna, 22 - Boqueirão, Santos - SP, 11045-120, Brasil",
   "lat": -23.9649105,
   "lng": -46.3222349,
   "visited": true,
   "rating": 5,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
-  "review": "Easily on my top 5 burgers. The place is nice and has cool features (I took photos of my mom on a throne with a crown, they even have crown options!), Requests are all through a pad in your desk and waiters also took the time to explain. The burgers have royal themes and each one is dedicated to a specific king/queen. I ate two different ones and they were both delicious and balanced. They have a good selection of beers as well.",
+  "price_usd": "US$ 10–50",
+  "review": "",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -6331,7 +6300,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "Good oriental food. This restaurant doesn't serve lamen, only udon. Their udon was great and very complete. The soup was very soft and had not the strong flavour of Miso or any other. Ambient was also good and the AC was working well. Cost was actually cheaper than the average, which was great. Waiting time was a bit long, butt bearable.",
   "category": "Restaurants",
   "categories": [
@@ -6346,24 +6315,6 @@
   "url": "https://maps.google.com/?cid=16017542187977415113"
  },
  {
-  "name": "Taka Daru Izakaya",
-  "address": "Rua Mato Grosso, 402, São Paulo",
-  "lat": -23.5505484,
-  "lng": -46.6592254,
-  "visited": true,
-  "rating": null,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=8211161504840466033"
- },
- {
   "name": "Tamashii Ramen",
   "address": "R. Mourato Coelho, 53 - Pinheiros, São Paulo - SP, 05417-010, Brasil",
   "lat": -23.5664035,
@@ -6371,7 +6322,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Não tive uma experiência boa no Tamashii. Meu lamen veio cozido de maneira desigual - partes mais duras, partes totalmente moles. Os toppings e o caldo estavam bons. O prato demorou cerca de 50 minutos para chegar. Definitivamente não valeu o alto preço pago.",
   "category": "Restaurants",
   "categories": [
@@ -6417,7 +6368,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "If there's a place I would give 6 stars for the ambiance is Tandoor. The stairs at the entrance makes the place really cozy and the inner room is beautifully decorated. We ordered naan, samossas and a protein as well as a pair of lassi. Everything was super good, as well as the dessert. The price was higher than other indian restaurants we had in Sao Paulo, expected for the quality of food and service. Would definitely come back.",
   "category": "Restaurants",
   "categories": [
@@ -6463,7 +6414,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Good ambiance, good food, terrible waiting lines (even though we got a table 1 week earlier). Everything is very expensive but very tasty. The experiences inside are also expensive but worth a shot.",
   "category": "Restaurants",
   "categories": [
@@ -6485,7 +6436,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 100–120",
-  "price_usd": "US$ 17–21",
+  "price_usd": "US$ 10–50",
   "review": "I went with high expectations for the food and the drink. I ordered a tangerine iced tea, tapioca cubes and a salmon with spaghetti and orange vegetables. The drink had a very weird taste at the beginning, but at the end was passable. Tapioca cubes came good, but the sauce was too liquid. Food was totally subpar for the price I paid. Would come back for a second chance but only for hot teas.",
   "category": "Restaurants",
   "categories": [
@@ -6554,7 +6505,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 60–80",
-  "price_usd": "US$ 10–14",
+  "price_usd": "US$ 10–50",
   "review": "The second worst rodízio I went to in São Paulo, losing only to Nova Veneza. Limited meat offers, an ok buffet, high price for the quality, offered, some products are not included (like pineapple, which I got charged absurdly for 3 slices!). I suggest you go elsewhere for meat plates if you can.",
   "category": "Restaurants",
   "categories": [
@@ -6636,24 +6587,6 @@
   "url": "https://maps.google.com/?cid=1611376784457410905"
  },
  {
-  "name": "The Fifties | Moema",
-  "address": "Alameda Jauaperi, 1468 - Moema, São Paulo - SP, 04523-015, Brasil",
-  "lat": -23.6083724,
-  "lng": -46.6707483,
-  "visited": true,
-  "rating": null,
-  "price": "",
-  "price_usd": "",
-  "review": "Great service, food and drinks, specially the Nutella milk shake. Quite expensive though.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=3187089331761071778"
- },
- {
   "name": "Ton Hoi",
   "address": "Avenida Professor Francisco Morato, 1484, São Paulo",
   "lat": -23.5824365,
@@ -6667,7 +6600,10 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
+  "cuisine": [
+   "Chinese",
+   "Fancy"
+  ],
   "dishes": [],
   "url": "https://maps.google.com/?cid=5612294659640318426"
  },
@@ -6679,7 +6615,7 @@
   "visited": true,
   "rating": 3,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "We waited for almost 1 hour at the queue, even though we marked a priority - I was accompanied by a person with disability. Some people entered straight away. Coming in, we had ramen and it was totally average - we both needed to throw lots of sesame sauce to enhance the broth, which was too lightly seasoned. The karague came on late and had lots of oil in it still. The price was fair though.",
   "category": "Restaurants",
   "categories": [
@@ -6701,7 +6637,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Very good place to eat lots of different fancy plates. It also serves meat and pizza and everything is very good. The letdown here is the price: a simple pizza is rarely below R$90 - I used to order the garlic one, great taste.",
   "category": "Restaurants",
   "categories": [
@@ -6747,7 +6683,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 40–60",
-  "price_usd": "US$ 7–10",
+  "price_usd": "US$ 0–10",
   "review": "A simplified version of the Tradi franchise, known by their great burgers. It's basically a couple of long desks with high benches where you can have a gourmet fast food. Great place to eat a burger if you can't bear Mc Donalds. Expect a higher price though, as a combo is around $10 (50~BRL).",
   "category": "Restaurants",
   "categories": [
@@ -6769,7 +6705,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 140–160",
-  "price_usd": "US$ 24–28",
+  "price_usd": "US$ 10–50",
   "review": "",
   "category": "Restaurants",
   "categories": [
@@ -6931,8 +6867,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Bakery & café"
+  ],
+  "dishes": [
+   "Dessert"
+  ],
   "url": "https://maps.google.com/?cid=14436321966310423358"
  },
  {
@@ -6983,7 +6923,7 @@
   "visited": true,
   "rating": 5,
   "price": "R$ 120–140",
-  "price_usd": "US$ 21–24",
+  "price_usd": "US$ 10–50",
   "review": "We came expecting something more grassroots. The food that came in was fancier than expected, but in a good way, elevating boteco food into gastronomic levels. Service and ambiance were also really good. Since the food is fancy, the price is high - don't come expecting to spend little money.",
   "category": "Restaurants",
   "categories": [
@@ -7004,7 +6944,7 @@
   "lat": -23.5464751,
   "lng": -46.5716555,
   "visited": true,
-  "rating": null,
+  "rating": 3,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -7012,8 +6952,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
   "url": "https://maps.google.com/?cid=4456258018207827178"
  },
  {
@@ -7046,7 +6990,7 @@
   "visited": true,
   "rating": 4,
   "price": "R$ 80–100",
-  "price_usd": "US$ 14–17",
+  "price_usd": "US$ 10–50",
   "review": "Good food and good ambiance. Their specialty is Lebanese cuisine. They also suggest a Lebanese beer and my companion liked it. The food was good, although at small portions. The pita bread was specially goos. The dessert was also very good, but very expensive. Overall, good restaurant, but beware of high prices.",
   "category": "Restaurants",
   "categories": [
