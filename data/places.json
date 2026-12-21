@@ -432,6 +432,29 @@
   "url": "https://maps.google.com/?cid=7130240401320644262"
  },
  {
+  "name": "Bar do Pescador",
+  "address": "",
+  "lat": -23.5525588,
+  "lng": -46.5880938,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Bar"
+  ],
+  "dishes": [
+   "Sides",
+   "Fish"
+  ],
+  "url": "https://maps.app.goo.gl/W9pTTUPhp7hKBQMM7"
+ },
+ {
   "name": "Bar e Lanches Luxo Bogotá",
   "address": "Rua Líbero Badaró, 86, São Paulo",
   "lat": -23.5491731,
@@ -1292,6 +1315,29 @@
    "Meat"
   ],
   "url": "https://maps.google.com/?cid=7750451705042633148"
+ },
+ {
+  "name": "Cannoli do Calimano",
+  "address": "",
+  "lat": -23.5532038,
+  "lng": -46.6880579,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Italian",
+   "Dessert"
+  ],
+  "dishes": [
+   "Cannoli"
+  ],
+  "url": "https://maps.app.goo.gl/UwECART147Q3J2Ve7"
  },
  {
   "name": "Cantina Babbo Américo (Santos)",
@@ -3572,6 +3618,28 @@
   "url": "https://www.google.com/maps/search/Jojo%20Lamen/@-23.572679,-46.646867,18z"
  },
  {
+  "name": "Jota Hamburguers",
+  "address": "",
+  "lat": -23.5624566,
+  "lng": -46.6558322,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://maps.app.goo.gl/hSwH2ZrUmvrRbxjS9"
+ },
+ {
   "name": "Jucalemão Restaurante",
   "address": "",
   "lat": -23.6278877,
@@ -5581,6 +5649,29 @@
    "Hot Dog"
   ],
   "url": "https://maps.app.goo.gl/s1zLGkzkopguoSNQ8"
+ },
+ {
+  "name": "Quintal deBetti",
+  "address": "",
+  "lat": -23.5930659,
+  "lng": -46.6953119,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian",
+   "Barbecue"
+  ],
+  "dishes": [
+   "Meat"
+  ],
+  "url": "https://maps.app.goo.gl/9jdZZeaJCfDj8KTG7"
  },
  {
   "name": "Ramen K",
