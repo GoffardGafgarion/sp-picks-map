@@ -15,24 +15,30 @@ N = 2 ** 14  # tiles per side at zoom 14, the most detailed level
 BOX = (-23.80, -47.02, -23.15, -46.14)  # south, west, north, east
 START = (-23.5353, -46.6344)  # Luz. The download follows the rails from here.
 
+EXPRESS = "GRU"  # thin black line, as on the official map
+
 # (number, name, system, track kind, colour, stretches). Checked December 2026.
-# Colours: SPTrans' public transit feed for 1-3, 5 and 7-12. The rest come from open São Paulo transit projects.
+# Colours, routes and stops follow the state's official map, July 2026:
+# https://triviatrens.s3.dualstack.sa-east-1.amazonaws.com/assets/gallery/docs/mapaderede.pdf
 LINES = [
-    (1, "Blue", "metro", "subway", "#0455A1", ["Tucuruvi|Parada Inglesa|Jardim São Paulo|Santana|Carandiru|Portuguesa-Tietê|Armênia|Tiradentes|Luz|São Bento|Sé|Japão|São Joaquim|Vergueiro|Paraíso|Ana Rosa|Vila Mariana|Santa Cruz|Praça da Árvore|Saúde|São Judas|Conceição|Jabaquara"]),
-    (2, "Green", "metro", "subway", "#007E5E", ["Vila Madalena|Santuário|Clínicas|Consolação|Trianon|Brigadeiro|Paraíso|Ana Rosa|Chácara Klabin|Santos|Alto do Ipiranga|Sacomã|Tamanduateí|Vila Prudente"]),
-    (3, "Red", "metro", "subway", "#EE372F", ["Palmeiras|Marechal|Santa Cecília|República|Anhangabaú|Sé|Pedro II|Brás|Bresser|Belém|Tatuapé|Carrão|Penha|Vila Matilde|Guilhermina|Patriarca|Artur Alvim|Corinthians"]),
-    (4, "Yellow", "metro", "subway", "#FFD400", ["Luz|República|Higienópolis|Paulista|Oscar Freire|Fradique|Faria Lima|Pinheiros|Butantã|São Paulo –|Vila Sônia"]),
-    (5, "Lilac", "metro", "subway", "#9B3894", ["Capão Redondo|Campo Limpo|Vila das Belezas|Giovanni|Santo Amaro|Largo Treze|Adolfo|Alto da Boa|Borba Gato|Brooklin|Campo Belo|Eucaliptos|Moema|AACD|Hospital São Paulo|Santa Cruz|Chácara Klabin"]),
-    (6, "Orange", "metro", "subway", "#F07D00", ["João Paulo I|Freguesia|Santa Marina|Água Branca|SESC|Perdizes"]),
-    (7, "Ruby", "train", "rail", "#CA016B", ["Palmeiras|Água Branca|Lapa|Piqueri|Pirituba|Vila Clarice|Jaraguá|Vila Aurora|Perus|Caieiras|Franco da Rocha|Baltazar|Francisco Morato|Botujuru|Campo Limpo Paulista|Várzea|Jundiaí"]),
-    (8, "Diamond", "train", "rail", "#97A098", ["Júlio Prestes|Palmeiras|Lapa - Senac|Domingos|Imperatriz|Presidente Altino|Osasco|Comandante|Quitaúna|General|Carapicuíba|Santa Terezinha|Antônio João|Barueri|Jardim Belval|Jardim Silveira|Jandira|Sagrado|Engenheiro Cardoso|Itapevi|Santa Rita|Ambuitá|Amador Bueno"]),
-    (9, "Emerald", "train", "rail", "#01A9A7", ["Osasco|Presidente Altino|Ceasa|Villa Lobos|Cidade Universitária|Pinheiros|Hebraica|Cidade Jardim|Vila Olímpia|Berrini|Morumbi - Claro|Granja|João Dias|Santo Amaro|Socorro|Jurubatuba|Autódromo|Primavera|Grajaú|Mendes|Varginha"]),
-    (10, "Turquoise", "train", "rail", "#049FC3", ["Palmeiras|Luz|Brás|Juventus|Ipiranga|Tamanduateí|São Caetano|Utinga|Prefeito Saladino|Santo André|Capuava|Mauá|Guapituba|Ribeirão|Rio Grande"]),
-    (11, "Coral", "train", "rail", "#F68368", ["Palmeiras|Luz|Brás|Tatuapé|Corinthians|Dom Bosco|José Bonifácio|Guaianases|Antonio Gianetti|Ferraz|Poá|Calmon|Suzano|Jundiapeba|Braz Cubas|Mogi|Estudantes"]),
-    (12, "Sapphire", "train", "rail", "#133C8D", ["Brás|Tatuapé|Engenheiro Goulart|USP|Comendador|São Miguel|Jardim Helena|Itaim|Jardim Romano|Engenheiro Manoel|Itaquaquecetuba|Aracaré|Calmon"]),
-    (13, "Jade", "train", "rail", "#00B352", ["Engenheiro Goulart|Guarulhos-Cecap|Aeroporto Guarulhos"]),
-    (15, "Silver", "metro", "monorail", "#A5A8AA", ["Vila Prudente|Oratório|São Lucas|Camilo|Vila Tolstói|Vila União|Jardim Planalto|Sapopemba|Fazenda|São Mateus|Jardim Colonial"]),
-    (17, "Gold", "metro", "monorail", "#D6A21E", ["Morumbi|Chucri|Vila Cordeiro|Campo Belo|Vereador|Brooklin Paulista|Aeroporto de Congonhas", "Brooklin Paulista|Washington Luís"]),
+    (1, "Blue", "metro", "subway", "#0053a0", ["Tucuruvi|Parada Inglesa|Jardim São Paulo|Santana|Carandiru|Portuguesa-Tietê|Armênia|Tiradentes|Luz|São Bento|Sé|Japão|São Joaquim|Vergueiro|Paraíso|Ana Rosa|Vila Mariana|Santa Cruz|Praça da Árvore|Saúde|São Judas|Conceição|Jabaquara"]),
+    (2, "Green", "metro", "subway", "#008062", ["Vila Madalena|Santuário|Clínicas|Consolação|Trianon|Brigadeiro|Paraíso|Ana Rosa|Chácara Klabin|Santos|Alto do Ipiranga|Sacomã|Tamanduateí|Vila Prudente"]),
+    (3, "Red", "metro", "subway", "#ef4135", ["Palmeiras|Marechal|Santa Cecília|República|Anhangabaú|Sé|Pedro II|Brás|Bresser|Belém|Tatuapé|Carrão|Penha|Vila Matilde|Guilhermina|Patriarca|Artur Alvim|Corinthians"]),
+    (4, "Yellow", "metro", "subway", "#ffd500", ["Luz|República|Higienópolis|Paulista|Oscar Freire|Fradique|Faria Lima|Pinheiros|Butantã|São Paulo –|Vila Sônia"]),
+    (5, "Lilac", "metro", "subway", "#784e9f", ["Capão Redondo|Campo Limpo|Vila das Belezas|Giovanni|Santo Amaro|Largo Treze|Adolfo|Alto da Boa|Borba Gato|Brooklin|Campo Belo|Eucaliptos|Moema|AACD|Hospital São Paulo|Santa Cruz|Chácara Klabin"]),
+    (6, "Orange", "metro", "subway", "#f37422", ["João Paulo I|Freguesia|Santa Marina|Água Branca|SESC|Perdizes"]),
+    (7, "Ruby", "train", "rail", "#a01866", ["Palmeiras|Água Branca|Lapa|Piqueri|Pirituba|Vila Clarice|Jaraguá|Vila Aurora|Perus|Caieiras|Franco da Rocha|Baltazar|Francisco Morato|Botujuru|Campo Limpo Paulista|Várzea|Jundiaí"]),
+    (8, "Diamond", "train", "rail", "#9e9e95", ["Júlio Prestes|Palmeiras|Lapa - Senac|Domingos|Imperatriz|Presidente Altino|Osasco|Comandante|Quitaúna|General|Carapicuíba|Santa Terezinha|Antônio João|Barueri|Jardim Belval|Jardim Silveira|Jandira|Sagrado|Engenheiro Cardoso|Itapevi|Santa Rita|Ambuitá|Amador Bueno"]),
+    (9, "Emerald", "train", "rail", "#00a88e", ["Osasco|Presidente Altino|Ceasa|Villa Lobos|Cidade Universitária|Pinheiros|Hebraica|Cidade Jardim|Vila Olímpia|Berrini|Morumbi - Claro|Granja|João Dias|Santo Amaro|Socorro|Jurubatuba|Autódromo|Primavera|Grajaú|Mendes|Varginha"]),
+    (10, "Turquoise", "train", "rail", "#007c8f", ["Palmeiras|Luz|Brás|Juventus|Ipiranga|Tamanduateí|São Caetano|Utinga|Prefeito Saladino|Santo André|Capuava|Mauá|Guapituba|Ribeirão|Rio Grande"]),
+    (11, "Coral", "train", "rail", "#f04e22", ["Palmeiras|Luz|Brás|Tatuapé|Corinthians|Dom Bosco|José Bonifácio|Guaianases|Antonio Gianetti|Ferraz|Poá|Calmon|Suzano|Jundiapeba|Braz Cubas|Mogi|Estudantes"]),
+    (12, "Sapphire", "train", "rail", "#013f88", ["Brás|Tatuapé|Engenheiro Goulart|USP|Comendador|São Miguel|Jardim Helena|Itaim|Jardim Romano|Engenheiro Manoel|Itaquaquecetuba|Aracaré|Calmon"]),
+    (13, "Jade", "train", "rail", "#00ac5b", ["Engenheiro Goulart|Guarulhos-Cecap|Aeroporto Guarulhos"]),
+    (15, "Silver", "metro", "monorail", "#848c90", ["Vila Prudente|Oratório|São Lucas|Camilo|Vila Tolstói|Vila União|Jardim Planalto|Sapopemba|Fazenda|São Mateus|Jardim Colonial"]),
+    (17, "Gold", "metro", "monorail", "#917f57", ["Morumbi|Chucri|Vila Cordeiro|Campo Belo|Vereador|Brooklin Paulista|Aeroporto de Congonhas", "Brooklin Paulista|Washington Luís"]),
+    # Stops only at Palmeiras-Barra Funda, Luz, Guarulhos-Cecap and the airport, plus Brás on the way back.
+    # The other names only guide it along the tracks it shares.
+    (EXPRESS, "Airport Express", "train", "rail", "#000000", ["Palmeiras|Luz|Brás|Tatuapé|Engenheiro Goulart|Guarulhos-Cecap|Aeroporto Guarulhos"]),
 ]
 # Spellings tidied for the map.
 SHOW = {"Santo André-Prefeito Celso Daniel": "Santo André - Prefeito Celso Daniel", "Palmeiras-Barra Funda": "Palmeiras - Barra Funda", "Jurubatuba- Senac": "Jurubatuba - Senac"}
@@ -40,7 +46,8 @@ SHOW = {"Santo André-Prefeito Celso Daniel": "Santo André - Prefeito Celso Dan
 SIDE = [(10, "Palmeiras", "Brás", -.5), (11, "Palmeiras", "Brás", .5), (9, "Osasco", "Presidente Altino", .5), (8, "Presidente Altino", "Osasco", .5),
         (3, "Brás", "Tatuapé", 1), (11, "Brás", "Tatuapé", 0), (12, "Brás", "Tatuapé", -1), (3, "Tatuapé", "Corinthians", 1), (11, "Tatuapé", "Corinthians", 0), (12, "Tatuapé", "Engenheiro Goulart", -1),
         (7, "Palmeiras", "Lapa", .5), (8, "Palmeiras", "Lapa - Senac", -.5), (8, "Júlio Prestes", "Palmeiras", -1.5), (17, "Morumbi", "Chucri", 1),
-        (1, "Paraíso", "Ana Rosa", .5), (2, "Paraíso", "Ana Rosa", -.5)]
+        (1, "Paraíso", "Ana Rosa", .5), (2, "Paraíso", "Ana Rosa", -.5),
+        (EXPRESS, "Palmeiras", "Brás", -1.5), (EXPRESS, "Brás", "Engenheiro Goulart", -2), (EXPRESS, "Engenheiro Goulart", "Aeroporto Guarulhos", -1)]
 
 KX = 111320 * math.cos(math.radians(23.5))
 metres = lambda a, b: math.hypot((a[0] - b[0]) * 110740, (a[1] - b[1]) * KX)
@@ -196,6 +203,8 @@ def main():
                 at = segs[i][0] if i < len(segs) else segs[-1][-1]
                 if 0 < i < len(segs):
                     segs[i - 1].append(at)
+                if ref == EXPRESS:  # every station it uses is already on another line
+                    continue
                 key = SHOW.get(s[0], s[0]), system
                 stations.setdefault(key, []).append((ref, at))
             side = [0] * len(segs)
@@ -211,7 +220,7 @@ def main():
                     j += 1; run += segs[j][1:]
                 parts.append({"side": side[i], "path": [[round(p[1], 5), round(p[0], 5)] for p in simplify(run)]})
                 i = j + 1
-        lines.append({"ref": ref, "name": name, "system": system, "color": color, "parts": parts})
+        lines.append({"ref": ref, "name": name, "system": system, "color": color, **({"thin": True} if ref == EXPRESS else {}), "parts": parts})
     out = []
     for (name, system), at in stations.items():
         lat, lng = (sum(p[k] for _, p in at) / len(at) for k in (0, 1))
