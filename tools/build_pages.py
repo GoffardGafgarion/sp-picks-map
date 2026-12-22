@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the topic pages (/restaurants, /museums, ...) and sitemap.xml.
+"""Build the category pages (/restaurants, /museums, ...), a page per place (/places/masp...) and sitemap.xml.
 
 Each page is index.html with its own title and address, plus a panel that lists the places of one topic.
 The list is written into the page, because Google reads it there and doesn't open pins.
@@ -8,7 +8,9 @@ Run it from the repository's root after every change to index.html or data/place
     python3 tools/build_pages.py
 """
 import json
+import math
 import re
+import unicodedata
 from html import escape
 from pathlib import Path
 
@@ -103,23 +105,52 @@ TOPICS = [
 FEWEST_FOR_GOOGLE = 3
 
 
+def slugify(text):
+    text = unicodedata.normalize("NFKD", text.replace("&", " and ").replace("’", "").replace("'", ""))
+    return re.sub(r"[^a-z0-9]+", "-", text.encode("ascii", "ignore").decode().lower()).strip("-")
+
+
+def add_slugs(places):
+    """Name each place's page after the place, plus the street when two places share a name."""
+    names = [slugify(p["name"]) for p in places]
+    for p, name in zip(places, names):
+        p["slug"] = name if names.count(name) == 1 else f'{name}-{slugify(p["address"].split(",")[0])}'
+    slugs = [p["slug"] for p in places]
+    if len(set(slugs)) < len(slugs) or not all(slugs):
+        raise SystemExit(f"places without a page name of their own: {sorted({s for s in slugs if slugs.count(s) > 1 or not s})}")
+
+
 def item(p):
+    lines = [f'<h2><a href="places/{p["slug"]}" data-url="{escape(p["url"])}">{escape(p["name"])}</a></h2>', *facts(p)]
+    return "<li>" + "\n".join(lines) + "</li>"
+
+
+def facts(p, full=False):
+    """The lines about a place. `full` adds what its own page shows."""
     stars = ""
     if p["rating"]:
         n = p["rating"]
         stars = (f'{"" if p["visited"] else "Expected "}<span role="img" aria-label="{n} of 5 stars">'
                  f'{"★" * n}{"☆" * (5 - n)}</span>')
     badge = '<span class="badge went">I went</span>' if p["visited"] else '<span class="badge want">Not visited yet</span>'
-    lines = [f'<h2><button type="button" data-url="{escape(p["url"])}">{escape(p["name"])}</button></h2>', f"<p>{badge}{stars}</p>"]
+    lines = [f"<p>{badge}{stars}</p>"]
+    if full:
+        kinds = " · ".join(filter(None, [", ".join(p["categories"]), ", ".join(p["cuisine"])]))
+        lines.append(f'<p class="dim">{escape(kinds)}</p>')
     if p["review"].strip():
         lines.append(f'<p>{escape(p["review"].strip())}</p>')
     if p["price_usd"]:
         lines.append(f'<p>{escape(p["price_usd"])} per person</p>')
     if p["address"]:
         lines.append(f'<p class="dim">{escape(p["address"].removesuffix(", Brasil"))}</p>')
+    links = []
     if p.get("instagram", "").startswith("https://www.instagram.com/"):
-        lines.append(f'<p><a href="{escape(p["instagram"])}" target="_blank" rel="noopener">Instagram</a></p>')
-    return "<li>" + "\n".join(lines) + "</li>"
+        links.append(("Instagram", p["instagram"]))
+    if full and p["url"].startswith("https://"):
+        links.append(("Google Maps", p["url"]))
+    if links:
+        lines.append('<p class="links">' + "".join(f'<a href="{escape(u)}" target="_blank" rel="noopener">{t}</a>' for t, u in links) + "</p>")
+    return lines
 
 
 def swap(html, pattern, new):
@@ -140,42 +171,98 @@ def page(home, topic, places):
         raise SystemExit(f'{topic["slug"]}: no places')
     listed.sort(key=lambda p: (-(p["rating"] or 0), not p["visited"], p["name"]))
     text = {k: escape(topic[k].format(n=len(listed))) for k in ("title", "description", "heading", "intro")}
-    url = SITE + topic["slug"]
     others = "".join(f'<a href="{t["slug"]}">{t["link"]}</a>' for t in TOPICS if t is not topic)
     items = "\n".join(map(item, listed))
-    panel = f'''<div id="map"></div>
-<main id="topic" data-bar="{escape(topic["bar"])}">
-<button id="topic-toggle" type="button" aria-expanded="false" aria-controls="topic-body" aria-label="Show the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
-<div id="topic-body">
-<button id="topic-close" type="button" class="x" aria-label="Close the list">×</button>
-<h1>{text["heading"]}</h1>
+    body = f'''<h1>{text["heading"]}</h1>
 <p>{text["intro"]}</p>
 <ol>
 {items}
 </ol>
-<nav aria-label="More lists"><a href="./">All places on the map</a>{others}</nav>
+<nav aria-label="More lists"><a href="./">All places on the map</a>{others}</nav>'''
+    return fill(home, topic["slug"], text["title"], text["description"], topic["bar"], body, len(listed) >= FEWEST_FOR_GOOGLE)
+
+
+def fill(home, path, title, description, bar, body, for_google, attributes=""):
+    """index.html with this title, address and panel. `title` and `description` are already escaped."""
+    panel = f'''<div id="map"></div>
+<main id="topic" data-bar="{escape(bar)}"{attributes}>
+<button id="topic-toggle" type="button" aria-expanded="false" aria-controls="topic-body" aria-label="Show the list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+<div id="topic-body">
+<button id="topic-close" type="button" class="x" aria-label="Close the list">×</button>
+{body}
 </div>
 </main>'''
-    html = swap(home, r"<title>.*?</title>", f'<title>{text["title"]}</title>')
-    html = swap(html, r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{text["description"]}">')
-    html = swap(html, r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">')
+    html = swap(home, r"<title>.*?</title>", f'<title>{title}</title>')
+    html = swap(html, r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{description}">')
+    html = swap(html, r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}{path}">')
     html = swap(html, r'<script type="application/ld\+json">.*?</script>\n', "")   # the site's name belongs to the home page
     html = swap(html, r'<h1 class="unseen">.*?</h1>\n', "")
-    if len(listed) < FEWEST_FOR_GOOGLE:
+    if not for_google:
         html = swap(html, r'<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"')
     html = swap(html, r"<body>", '<body class="has-topic">')
     html = swap(html, r'<div id="map"></div>', panel)
     return html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Built by tools/build_pages.py. Don't edit this file: change index.html or the script. -->", 1)
 
 
+def km(a, b):
+    r = math.pi / 180
+    h = (math.sin((b["lat"] - a["lat"]) * r / 2) ** 2
+         + math.cos(a["lat"] * r) * math.cos(b["lat"] * r) * math.sin((b["lng"] - a["lng"]) * r / 2) ** 2)
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def distance(d):
+    return f"{max(50, round(d * 20) * 50)} m" if d < 1 else f"{d:.1f} km"
+
+
+NEARBY = 5
+
+
+def place_page(home, p, places):
+    """One place: what its pop-up says, written into the page, and the closest other places."""
+    name, review = p["name"], " ".join(p["review"].split())
+    where = "" if "São Paulo" in name or "São Paulo" not in p["address"] else ", São Paulo"
+    title = f"{name}{where}: " + ("A Local's Review" if review and p["visited"] else "Map and Address")
+    if review:
+        description = review if len(review) <= 155 else review[:155].rsplit(" ", 1)[0].rstrip(",.;:- ") + "…"
+    else:
+        description = f"{name} on a local's map of São Paulo."
+    near = sorted((q for q in places if q is not p and q["lat"] is not None), key=lambda q: km(p, q))[:NEARBY]
+    rows = "\n".join(f'<li><a href="places/{q["slug"]}" data-near="{escape(q["url"])}">{escape(q["name"])}</a> <span class="dim">{distance(km(p, q))}</span></li>' for q in near)
+    mine = [t for t in TOPICS if t["categories"] & set(p["categories"])]
+    lists = "".join(f'<a href="{t["slug"]}">{escape(t["heading"])}</a>' for t in mine)
+    lines = "\n".join(facts(p, full=True))
+    body = f'''<h1>{escape(name)}</h1>
+{lines}
+<h2 class="near">Nearby on the map</h2>
+<p class="dim">Distances are in a straight line.</p>
+<ul>
+{rows}
+</ul>
+<nav aria-label="Lists"><a href="./">All places on the map</a>{lists}</nav>'''
+    bar = mine[0]["bar"] if mine else ""
+    # Without a review the page says little that Google doesn't have already, so Google is asked to leave it out.
+    html = fill(home, f'places/{p["slug"]}', escape(title), escape(description), bar, body, bool(review), f' data-place="{escape(p["url"])}"')
+    # The page is one folder down.
+    return re.sub(r'(href|src)="(?![a-z]+:|#)(?:\./)?', r'\1="../', html)
+
+
 def main():
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     places = json.loads((ROOT / "data/places.json").read_text(encoding="utf-8"))
+    add_slugs(places)
     for topic in TOPICS:
         if f'href="{topic["slug"]}"' not in home:
             raise SystemExit(f'index.html has no link to {topic["slug"]}: Google finds the page through it')
         (ROOT / f'{topic["slug"]}.html').write_text(page(home, topic, places), encoding="utf-8")
-    urls = "".join(f"  <url><loc>{SITE}{s}</loc></url>\n" for s in ["", *(t["slug"] for t in TOPICS if len(places_of(t, places)) >= FEWEST_FOR_GOOGLE)])
+    folder = ROOT / "places"
+    folder.mkdir(exist_ok=True)
+    for old in folder.glob("*.html"):   # pages of places that were removed or renamed
+        if old.stem not in {p["slug"] for p in places}:
+            old.unlink()
+    for p in places:
+        (folder / f'{p["slug"]}.html').write_text(place_page(home, p, places), encoding="utf-8")
+    urls = "".join(f"  <url><loc>{SITE}{s}</loc></url>\n" for s in ["", *(t["slug"] for t in TOPICS if len(places_of(t, places)) >= FEWEST_FOR_GOOGLE), *(f'places/{p["slug"]}' for p in places if p["review"].strip())])
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n",
         encoding="utf-8")

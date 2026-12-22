@@ -48,7 +48,12 @@ h1:focus{outline:none}
 #topic ol{list-style:none;margin:16px 0 0;padding:0}
 #topic li{padding:12px 0 8px;border-top:1px solid var(--line)}
 #topic h2{margin:0;font-size:17px;line-height:1.25}
-#topic h2 button{min-height:36px;padding:0;border:0;background:none;font-weight:700;text-align:left;text-decoration:underline}
+#topic h2 a{min-height:36px;font-weight:700}
+#topic .links{display:flex;gap:20px}
+#topic h2.near{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+#topic ul{list-style:none;margin:8px 0 12px;padding:0}
+#topic ul li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0}   /* lines only separate sections */
+#topic ul .dim{flex:none}
 #topic .dim{font-size:14px;color:var(--mute)}
 #topic a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
 #topic nav{display:flex;flex-wrap:wrap;column-gap:20px;padding-top:12px;border-top:1px solid var(--line)}

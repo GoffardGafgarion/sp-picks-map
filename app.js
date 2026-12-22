@@ -25,7 +25,10 @@
   function save(){try{localStorage.setItem(STORE,JSON.stringify(search))}catch{/* private mode: the search just isn't remembered */}}
 
   // Topic pages (tools/build_pages.py) list their places in a panel, and the map shows exactly those.
-  const topic=$("topic"),listed=topic&&new Map([...topic.querySelectorAll("[data-url]")].map(b=>[b.dataset.url,b]));
+  // The page of a single place shows that place and the ones nearby.
+  const topic=$("topic"),single=topic?.dataset.place,listed=topic&&new Map([...topic.querySelectorAll("[data-url],[data-near]")].map(b=>[b.dataset.url||b.dataset.near,b]));
+  if(single)listed.set(single,null);
+  const ROOT=new URL(".",document.currentScript.src);
 
   const saved=load();
   let search=saved||blank();   // what the map shows
@@ -69,14 +72,14 @@
   // Order in which places claim a full pin: more stars first, then visited before not visited.
   // Among equals, one of each kind before a second of any, the closest to the stay (or to a station) first.
   function rank(list,s){
-    const group=p=>stars(p)*2+!!p.visited,seen={};
+    const group=p=>p.url===single?99:stars(p)*2+!!p.visited,seen={};
     for(const p of list)p.score=s.stay?effort(p,s):p.station.d;
     list.sort((a,b)=>group(b)-group(a)||a.score-b.score);
     for(const p of list){const k=group(p)+kind(p);p.turn=seen[k]=(seen[k]||0)+1}
     return list.sort((a,b)=>group(b)-group(a)||a.turn-b.turn||a.score-b.score);
   }
 
-  Promise.all(["data/places.json","data/transit.json","data/areas.json"].map(u=>fetch(u,{cache:"no-cache"})).map(r=>r.then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}))).then(([P,network,areas])=>{
+  Promise.all(["data/places.json","data/transit.json","data/areas.json"].map(u=>fetch(new URL(u,ROOT),{cache:"no-cache"})).map(r=>r.then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}))).then(([P,network,areas])=>{
     stations=network.stations;
     styled.then(()=>TRANSIT.draw(map,network,km,$("transit"))).catch(console.error);
     styled.then(()=>AREAS.draw(map,areas,$("areas"),$("areas-key"),()=>picking)).catch(console.error);
@@ -90,7 +93,17 @@
     }
     types=PINS.categories.filter(c=>places.some(p=>p.types.includes(c)));
     search.types=search.types.filter(t=>types.includes(t));
-    if(topic){for(const p of places)listed.get(p.url)?.addEventListener("click",()=>{if(phone.matches)openList(false);goTo(p);openPopup(p)});show();return}
+    if(topic){
+      if(!single)for(const p of places)listed.get(p.url)?.addEventListener("click",e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey)return;   // a new tab opens the place's own page
+        e.preventDefault();if(phone.matches)openList(false);goTo(p);openPopup(p);
+      });
+      show();
+      // On phones the list is closed, so the pop-up says what this place is.
+      const p=single&&places.find(p=>p.url===single);
+      if(p){map.jumpTo({center:[p.lng,p.lat],zoom:15});if(phone.matches)openPopup(p)}
+      return;
+    }
     repairStay();
     if(saved&&search.types.length)show();
     else{show(false);openAsk(true)}
@@ -247,7 +260,7 @@
   }
   if(topic){$("topic-toggle").addEventListener("click",()=>openList(!isOpen()));$("topic-close").addEventListener("click",()=>openList(false));phone.addEventListener("change",paintToggle);paintToggle();swipeList()}
   // A new search leaves the topic for the full map.
-  function apply(dlg){save();dlg.close();if(topic)location.href="./";else show()}
+  function apply(dlg){save();dlg.close();if(topic)location.href=ROOT;else show()}
 
   /* ---------- Search bar ---------- */
 
