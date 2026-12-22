@@ -25,6 +25,7 @@
 
   if(!window.maplibregl){$("count").textContent="The map couldn't load. Check your connection and reload.";throw new Error("maplibre missing")}
   const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",center:[-46.655,-23.565],zoom:11.5,attributionControl:{compact:true}});
+  const styled=new Promise(ok=>map.once("style.load",ok));   // lines can only be added after this
 
   /* ---------- Data ---------- */
 
@@ -60,8 +61,9 @@
     return list.sort((a,b)=>tier(a)-tier(b)||a.score-b.score);
   }
 
-  Promise.all(["data/places.json","data/stations.json"].map(u=>fetch(u,{cache:"no-cache"})).map(r=>r.then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}))).then(([P,S])=>{
-    stations=S.map(([name,lat,lng])=>({name,lat,lng}));
+  Promise.all(["data/places.json","data/transit.json"].map(u=>fetch(u,{cache:"no-cache"})).map(r=>r.then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}))).then(([P,network])=>{
+    stations=network.stations;
+    styled.then(()=>TRANSIT.draw(map,network,km)).catch(console.error);
     places=P.filter(p=>p.lat!=null);
     for(const p of places){
       p.categories=p.categories||[p.category];

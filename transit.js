@@ -1,0 +1,66 @@
+// Metro and train lines and stations, drawn on the map itself so they always stay under the place pins.
+// The data comes from data/transit.json, built by tools/build_transit.py.
+const TRANSIT=(()=>{
+  // The two network symbols, on a 100x100 square: Metrô (blue) and the trains (red, on white).
+  const METRO="M50 8 84.5 42.7 77 50 55.5 28.200V71.800L77 50 84.5 57.3 50 92 15.5 57.3 23 50 44.5 71.800V28.200L23 50 15.5 42.700Z";
+  const TRAIN="M33 0H58L100 42.4 75 67.400H50.200L75 42.400ZM25 17.200H50L25 42.4 67.7 85H42.700L0 42.400Z";
+  const SIZE=22,EDGE=1.5,GAP=2,SCALE=3;
+
+  // One tile per system, side by side for stations with both.
+  function symbol(systems){
+    const c=document.createElement("canvas"),w=systems.length*SIZE+(systems.length-1)*GAP+2*EDGE,h=SIZE+2*EDGE;
+    c.width=w*SCALE;c.height=h*SCALE;
+    const g=c.getContext("2d");
+    g.scale(SCALE,SCALE);
+    g.fillStyle="#fff";g.beginPath();g.roundRect(0,0,w,h,4);g.fill();
+    systems.forEach((s,i)=>{
+      g.save();
+      g.translate(EDGE+i*(SIZE+GAP),EDGE);
+      if(s==="metro"){g.fillStyle="#0053a0";g.beginPath();g.roundRect(0,0,SIZE,SIZE,2.5);g.fill();g.scale(SIZE/100,SIZE/100);g.fillStyle="#fff";g.fill(new Path2D(METRO))}
+      else{g.scale(SIZE/100,SIZE/100);g.translate(4,10.9);g.scale(.92,.92);g.fillStyle="#da342f";g.fill(new Path2D(TRAIN))}
+      g.restore();
+    });
+    return g.getImageData(0,0,c.width,c.height);
+  }
+
+  const point=(s,props)=>({type:"Feature",geometry:{type:"Point",coordinates:[s.lng,s.lat]},properties:{name:s.name,rank:-s.lines.length,...props}});
+  // Zoomed out, a metro and a train station that connect share one double symbol. Zoomed in, each has its own spot.
+  function points(stations,km){
+    const used=new Set(),far=[];
+    for(const m of stations.filter(s=>s.system==="metro")){
+      const t=stations.find(s=>s.system==="train"&&!used.has(s)&&km(m,s)<.3);
+      if(!t)continue;
+      used.add(m).add(t);
+      far.push(point({name:m.name,lat:(m.lat+t.lat)/2,lng:(m.lng+t.lng)/2,lines:[...m.lines,...t.lines]},{icon:"station-both"}));
+    }
+    const alone=s=>point(s,{icon:"station-"+s.system});
+    return {far:[...far,...stations.filter(s=>!used.has(s)).map(alone)],near:stations.flatMap(s=>(s.platforms||[s]).map(p=>alone({...s,...p})))};
+  }
+
+  function draw(map,{lines,stations},km){
+    const zoom=(...stops)=>["interpolate",["linear"],["zoom"],...stops];
+    const data=features=>({type:"geojson",data:{type:"FeatureCollection",features}});
+    for(const [id,systems] of [["metro",["metro"]],["train",["train"]],["both",["metro","train"]]])map.addImage("station-"+id,symbol(systems),{pixelRatio:SCALE});
+
+    map.addSource("transit-lines",data(lines.flatMap(l=>l.parts.map(p=>({type:"Feature",geometry:{type:"LineString",coordinates:p.path},properties:{color:l.color,side:p.side}})))));
+    const under=map.getStyle().layers.find(l=>l.type==="symbol")?.id;   // keep street and area names readable
+    const layout={"line-join":"round","line-cap":"round"};
+    // Lines sharing a corridor sit side by side, until the zoom is close enough to show their real tracks.
+    const at=w=>["*",["get","side"],w],offset=zoom(9,at(2),12,at(4),14.5,at(4),16,0);
+    map.addLayer({id:"transit-edge",type:"line",source:"transit-lines",layout,paint:{"line-color":"#fff","line-width":zoom(9,2.5,12,5,16,8),"line-offset":offset}},under);
+    map.addLayer({id:"transit-lines",type:"line",source:"transit-lines",layout,paint:{"line-color":["get","color"],"line-width":zoom(9,1.5,12,3,16,5),"line-offset":offset}},under);
+
+    const {far,near}=points(stations,km),SPLIT=14.5;
+    for(const [id,features,range] of [["far",far,{minzoom:10,maxzoom:SPLIT}],["near",near,{minzoom:SPLIT}]]){
+      map.addSource("stations-"+id,data(features));
+      map.addLayer({id:"stations-"+id,type:"symbol",source:"stations-"+id,...range,
+        layout:{
+          "icon-image":["get","icon"],"icon-size":zoom(10,.45,12,.6,14,.8,16,1),"icon-padding":1,"symbol-sort-key":["get","rank"],
+          "text-field":["step",["zoom"],"",13,["get","name"]],"text-font":["Noto Sans Regular"],"text-size":zoom(13,11,16,13),"text-max-width":9,
+          "text-variable-anchor":["top","bottom","left","right"],"text-radial-offset":1,"text-justify":"auto","text-optional":true
+        },
+        paint:{"text-color":"#3c4146","text-halo-color":"#fff","text-halo-width":1.5}});
+    }
+  }
+  return {draw};
+})();
