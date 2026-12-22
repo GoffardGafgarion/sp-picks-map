@@ -15,6 +15,7 @@ N = 2 ** 14  # tiles per side at zoom 14, the most detailed level
 BOX = (-23.80, -47.02, -23.15, -46.14)  # south, west, north, east
 START = (-23.5353, -46.6344)  # Luz. The download follows the rails from here.
 
+SHUTTLE = "GRU shuttle"  # not on the official map, so the grey is ours
 EXPRESS = "GRU"  # a thinner line in the colour of Line 13, which it belongs to (black on the official map)
 
 # (number, name, system, track kind, colour, stretches). Checked December 2026.
@@ -39,6 +40,9 @@ LINES = [
     # Stops only at Palmeiras-Barra Funda, Luz, Guarulhos-Cecap and the airport, plus Brás on the way back.
     # The other names only guide it along the tracks it shares.
     (EXPRESS, "Airport Express", "train", "rail", "#00ac5b", ["Palmeiras|Luz|Brás|Tatuapé|Engenheiro Goulart|Guarulhos-Cecap|Aeroporto Guarulhos"]),
+    # The Aeromóvel: free, every day from 4:00 to midnight, back and forth between the train station and Terminal 3.
+    # https://www.guarulhoshoje.com.br/2026/09/30/aeromovel-de-guarulhos-amplia-horario-e-passa-a-operar-no-mesmo-periodo-dos-trens-da-cptm/
+    (SHUTTLE, "Airport shuttle", "shuttle", "light_rail", "#3c4146", ["Integração CPTM|Terminal 1|Terminal 2|Terminal 3"]),
 ]
 # Spellings tidied for the map.
 SHOW = {"Santo André-Prefeito Celso Daniel": "Santo André - Prefeito Celso Daniel", "Palmeiras-Barra Funda": "Palmeiras - Barra Funda", "Jurubatuba- Senac": "Jurubatuba - Senac"}
@@ -57,7 +61,7 @@ SIDE = [(3, "Palmeiras", "Marechal", 2.5), (3, "Brás", "Corinthians", .5), (10,
         (9, "Osasco", "Ceasa", .5), (9, "Berrini", "Granja", .5), (17, "Morumbi", "Vila Cordeiro", 1), (1, "Vergueiro", "Vila Mariana", .5), (2, "Brigadeiro", "Chácara Klabin", -.5)]
 SHIFT = 400  # metres a line takes to move from one place to the next
 STEPS = 40
-AFTER = {(1, "Vila Mariana"), (2, "Chácara Klabin"), (3, "Marechal"), (10, "Brás"), (8, "Palmeiras"), (8, "Lapa - Senac"), (7, "Lapa"), (8, "Osasco")}  # changes place after the station
+AFTER = {(1, "Vila Mariana"), (2, "Chácara Klabin"), (10, "Brás"), (8, "Palmeiras"), (8, "Lapa - Senac"), (7, "Lapa"), (8, "Osasco")}  # changes place after the station
 
 KX = 111320 * math.cos(math.radians(23.5))
 metres = lambda a, b: math.hypot((a[0] - b[0]) * 110740, (a[1] - b[1]) * KX)
@@ -216,14 +220,28 @@ def project(p, pts):
     return best
 
 
-def follow(pts, master, i, j, full):
-    """Moves pts[i..j] onto the master line where the two are within full metres, with a gradual way in and out."""
-    ease = lambda t: (lambda t: t * t * (3 - 2 * t))(max(0, min(1, t)))
-    out = list(pts)
-    for k in range(max(0, i - 30), min(len(pts), j + 31)):
+def follow(pts, master, i, j):
+    """Moves pts[i..j] onto the master line, from the first to the last point where the two run side by side.
+
+    Outside those points the move fades out along the line, so the way in and out has no sharp bend."""
+    def beside(k):
         d, q = project(pts[k], master)
-        w = ease((120 - d) / (120 - full)) * ease(1 - max(i - k, k - j, 0) / 30)
-        out[k] = tuple(pts[k][c] + (q[c] - pts[k][c]) * w for c in (0, 1))
+        m = closest(q, master)
+        a, b = pts[max(0, k - 2)], pts[min(len(pts) - 1, k + 2)]
+        c, e = master[max(0, m - 2)], master[min(len(master) - 1, m + 2)]
+        ux, uy, vx, vy = (b[1] - a[1]) * KX, (b[0] - a[0]) * 110740, (e[1] - c[1]) * KX, (e[0] - c[0]) * 110740
+        return d < 60 and abs(ux * vy - uy * vx) < .07 * math.hypot(ux, uy) * math.hypot(vx, vy)  # about 4 degrees
+
+    shared = [k for k in range(i, j + 1) if beside(k)]
+    a, b = shared[0], shared[-1]
+    out = [project(p, master)[1] if a <= k <= b else p for k, p in enumerate(pts)]
+    fade = lambda t: 1 - t * t * (3 - 2 * t)
+    for edge, way in ((a, -1), (b, 1)):
+        move = [out[edge][c] - pts[edge][c] for c in (0, 1)]
+        for n in range(1, 40):
+            k = edge + way * n
+            if 0 <= k < len(pts):
+                out[k] = tuple(pts[k][c] + move[c] * fade(n / 40) for c in (0, 1))
     return out
 
 
@@ -247,7 +265,7 @@ def simplify(pts, tol=.3):
 
 def main():
     tracks, stops = download()
-    graphs = {k: graph(tracks, k) for k in ("subway", "rail", "monorail")}
+    graphs = {k: graph(tracks, k) for k in ("subway", "rail", "monorail", "light_rail")}
 
     def find(short, kind, prev):
         hits = [s for s in stops if s[0] == short] or [s for s in stops if s[0].startswith(short)]
@@ -269,20 +287,25 @@ def main():
                 if ratio > 1.35:
                     print(f"check line {ref}: {shorts[i]} to {shorts[i + 1]} is {ratio:.2f} times the straight line")
             points = [path[i] for i in at]
-            path = smooth(path)
+            path = smooth(path, reach=20 if ref == SHUTTLE else 80)  # the shuttle has tight curves
             drawn[ref].append([shorts, found, path, [closest(p, path) for p in points]])
 
     order = {ref: n for n, ref in enumerate((11, 7, 1, 8, 9, 10, 12, 13, 17, 2, EXPRESS))}  # a line is ready before others follow it
     for ref, other, a, b in sorted(FOLLOW, key=lambda f: order[f[0]]):
         row = drawn[ref][0]
         shorts, _, path, at = row
-        row[2] = follow(path, drawn[other][0][2], at[shorts.index(a)], at[shorts.index(b)], 60 if ref == 2 else 20)  # the tunnels of 1 and 2 cross each other
+        row[2] = follow(path, drawn[other][0][2], at[shorts.index(a)], at[shorts.index(b)])
+    for rows in drawn.values():  # a branch starts on the track of its own main line
+        for row in rows[1:]:
+            row[2] = follow(row[2], rows[0][2], 0, len(row[2]) - 1)
 
     for ref, name, system, kind, color, stretches in LINES:
         parts = []
         for shorts, found, path, at in drawn[ref]:
             if ref != EXPRESS:  # every station it uses is already on another line
                 for s, i in zip(found, at):
+                    if s[0] == "Integração CPTM":  # the train station already has a symbol
+                        continue
                     stations.setdefault((SHOW.get(s[0], s[0]), system), []).append((ref, path[i]))
             place = [0] * (len(at) - 1)
             for r, a, b, side in SIDE:
@@ -301,7 +324,7 @@ def main():
             for (i, side), (j, _) in zip(cuts, cuts[1:]):
                 if j > i:
                     parts.append({"side": round(side, 3), "path": [[round(p[1], 6), round(p[0], 6)] for p in simplify(path[i:j + 1])]})
-        lines.append({"ref": ref, "name": name, "system": system, "color": color, **({"thin": True} if ref == EXPRESS else {}), "parts": parts})
+        lines.append({"ref": ref, "name": name, "system": system, "color": color, **({"thin": True} if ref in (EXPRESS, SHUTTLE) else {}), "parts": parts})
     out = []
     for (name, system), at in stations.items():
         lat, lng = (sum(p[k] for _, p in at) / len(at) for k in (0, 1))

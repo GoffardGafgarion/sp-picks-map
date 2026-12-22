@@ -6,6 +6,15 @@ const TRANSIT=(()=>{
   const TRAIN="M33 0H58L100 42.4 75 67.400H50.200L75 42.400ZM25 17.200H50L25 42.4 67.7 85H42.700L0 42.400Z";
   const SIZE=22,EDGE=1.5,GAP=2,SCALE=3;
 
+  // The airport shuttle belongs to neither network: its stops are plain dots in the colour of its line.
+  function dot(){
+    const c=document.createElement("canvas"),w=SIZE-6;
+    c.width=c.height=w*SCALE;
+    const g=c.getContext("2d");
+    g.scale(SCALE,SCALE);
+    for(const [r,color] of [[8,"#fff"],[6.5,"#3c4146"],[4,"#fff"]]){g.fillStyle=color;g.beginPath();g.arc(w/2,w/2,r,0,2*Math.PI);g.fill()}
+    return g.getImageData(0,0,c.width,c.height);
+  }
   // One tile per system, side by side for stations with both.
   function symbol(systems){
     const c=document.createElement("canvas"),w=systems.length*SIZE+(systems.length-1)*GAP+2*EDGE,h=SIZE+2*EDGE;
@@ -41,13 +50,14 @@ const TRANSIT=(()=>{
     const zoom=(...stops)=>["interpolate",["linear"],["zoom"],...stops];
     const data=features=>({type:"geojson",data:{type:"FeatureCollection",features}});
     for(const [id,systems] of [["metro",["metro"]],["train",["train"]],["both",["metro","train"]]])map.addImage("station-"+id,symbol(systems),{pixelRatio:SCALE});
+    map.addImage("station-shuttle",dot(),{pixelRatio:SCALE});
 
     map.addSource("transit-lines",data(lines.flatMap(l=>l.parts.map(p=>({type:"Feature",geometry:{type:"LineString",coordinates:p.path},properties:{color:l.color,side:p.side,wide:l.thin?.5:1}})))));
     const under=map.getStyle().layers.find(l=>l.type==="symbol")?.id;   // keep street and area names readable
     const layout={"line-join":"round","line-cap":"round"};
     // Lines sharing a corridor sit side by side at every zoom: each place is a little wider than a line.
     const at=w=>["*",["get","side"],w],offset=zoom(9,at(2),12,at(4),16,at(6.5));
-    // The Airport Express is thinner than the other lines.
+    // The Airport Express and the airport shuttle are thinner than the other lines.
     const wide=w=>["*",["get","wide"],w];
     map.addLayer({id:"transit-edge",type:"line",source:"transit-lines",layout,paint:{"line-color":"#fff","line-width":zoom(9,wide(2.5),12,wide(5),16,wide(8)),"line-offset":offset}},under);
     map.addLayer({id:"transit-lines",type:"line",source:"transit-lines",layout,paint:{"line-color":["get","color"],"line-width":zoom(9,wide(1.5),12,wide(3),16,wide(5)),"line-offset":offset}},under);
