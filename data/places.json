@@ -2083,6 +2083,30 @@
   "url": "https://maps.google.com/?cid=18296595953071791957"
  },
  {
+  "name": "Curry’s Culinária Indiana",
+  "address": "Rua Vieira da Silva, 545 - Vila Gertrudes, São Paulo - SP, 04705-060, Brasil",
+  "lat": -23.6229441,
+  "lng": -46.6951086,
+  "visited": true,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Indian"
+  ],
+  "dishes": [
+   "Curry",
+   "Samosa",
+   "Dips"
+  ],
+  "url": "https://maps.google.com/?cid=17768203911972766014"
+ },
+ {
   "name": "Da Marino",
   "address": "R. Jerônimo da Veiga, 74 - Jardim Europa, São Paulo - SP, 04536-000, Brasil",
   "lat": -23.5809624,
