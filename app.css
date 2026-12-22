@@ -52,7 +52,7 @@ h1:focus{outline:none}
 #topic .links{display:flex;gap:20px}
 #topic h2.near{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 #topic ul{list-style:none;margin:8px 0 12px;padding:0}
-#topic ul li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
+#topic ul li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;border:0}   /* lines only separate sections */
 #topic ul .dim{flex:none}
 #topic .dim{font-size:14px;color:var(--mute)}
 #topic a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
