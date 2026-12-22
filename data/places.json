@@ -52,10 +52,11 @@
   "review": "Not so tasty burger, exaggerated mayonnaise, but low price.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Rice & Beans",
@@ -206,7 +207,8 @@
   "review": "We came in expecting a lot and was quite disappointed by the main star, the churrasco - it was a bit too hard on the mouth. The sides were decent, although the fries were too oily as well. The farofa was really good though. The price definitely wasn't worth the food.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian"
@@ -374,7 +376,8 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian"
@@ -395,11 +398,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Brazilian",
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Snacks",
@@ -416,13 +419,11 @@
   "rating": 4,
   "price_usd": "US$ 20–40",
   "review": "",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [
    "Sides",
    "Fish"
@@ -440,7 +441,8 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian"
@@ -459,13 +461,11 @@
   "rating": 5,
   "price_usd": "US$ 1–10",
   "review": "",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [
    "Skewers",
    "Meat"
@@ -483,10 +483,11 @@
   "review": "One of the best Rice & Beans in town. I always order the milanese steak.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Rice & Beans"
@@ -566,13 +567,11 @@
   "rating": 5,
   "price_usd": "US$ 20–40",
   "review": "",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [],
   "url": "https://www.google.com/maps/place/Barouche/@-23.5543959,-46.69039,17z/data=!4m5!3m4!1s0x94ce5711db49bb49:0xe1f8e3a48efecfc0!8m2!3d-23.5543959!4d-46.69039"
  },
@@ -799,13 +798,11 @@
   "rating": 4,
   "price_usd": "US$ 10–20",
   "review": "Cool place with nice music and good feijoada. Price is a bit too salty",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [
    "Sides",
    "Snacks"
@@ -823,10 +820,10 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar",
    "Brazilian"
   ],
   "dishes": [],
@@ -843,10 +840,10 @@
   "review": "We came here at lunch time on a Saturday and the place was unfairly empty. We ordered different northeastern combos and it was a great surprise. The besteirinha I had was great and was enough for one person - the baião de dois was too much for my company. The price was great, the ambiance and service likewise. I sincerely hope the place gets more audience.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar",
    "Brazilian"
   ],
   "dishes": [
@@ -864,13 +861,11 @@
   "rating": 3,
   "price_usd": "US$ 20–40",
   "review": "",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [
    "Sides",
    "Snacks"
@@ -1222,10 +1217,11 @@
   "review": "Great variety, a bit expensive.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar"
+   "Bakery & café"
   ],
   "dishes": [
    "Coffee"
@@ -1264,7 +1260,8 @@
   "review": "Authentic Brazilian food at a very cheap price. I work around this bar and eat there every Wednesday. We usually order Feijoada, but I already ate Beef and Parmegiana there, everything was good. Don't expect fanciness, but nice waiters and good food.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian"
@@ -1522,10 +1519,11 @@
   "review": "Ate here multiple times and although the prices seem standard, they're higher than other similar places around (the difference can get to up to 80% for a feijoada!). Other plates I recommend are the parmeggiana and the milanese chicken breast. This place is better enjoyed as a bar to drink beer at night.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Rice & Beans",
@@ -1588,10 +1586,10 @@
   "review": "I've had a Parmegiana fillet here. It was one of the worst I've ever had. It came in hard, fries not fried, cold rice. This place actually gets packed, but not to eat, it's to drink.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar",
    "Brazilian"
   ],
   "dishes": [],
@@ -1608,7 +1606,8 @@
   "review": "Food was very nice, especially the palm heart. Price was a bit over, but the amount of food that was on my table made it worth. The view is stunning as you can see the whole Santos bay. Service was good as well.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian"
@@ -2643,10 +2642,11 @@
   "review": "Great food and nice ambient. Great TV show while I was at it. Price is ok.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Rice & Beans"
@@ -2708,10 +2708,10 @@
   "review": "I have only tried pastrami once before in the sister restaurant Holy Burger, in the form of a coxinha that resembles Fôrno's. The coxinha itself was as superb as my previous one. Now the main plate - a pastrami half sandwich was not even near my expectation - it was kinda bland on flavour and lacked any punch. I also had a canned pudding, which was as great as Holy Burger's as well. The place is nice, but the music was too loud and it was often hard to hear my GF speaking. The service was ok.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar",
    "Burger"
   ],
   "dishes": [
@@ -2837,11 +2837,11 @@
   "review": "Good space, ok menu, high prices, cool Ambients both on the 1st and 2nd floor",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Burger",
-   "Bar"
+   "Burger"
   ],
   "dishes": [
    "Burger",
@@ -3165,7 +3165,8 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Japanese"
@@ -3188,11 +3189,11 @@
   "review": "Nice food, cool ambient, they are very strict about mask usage and seating. The takoyaki was superb, the udon was ok. Prices are a bit too high.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Japanese",
-   "Bar"
+   "Japanese"
   ],
   "dishes": [
    "Sides",
@@ -3211,11 +3212,11 @@
   "review": "Great for dinner, but it's launch is terrible: only one option per day of the week.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Japanese",
-   "Bar"
+   "Japanese"
   ],
   "dishes": [
    "Sides",
@@ -3234,11 +3235,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Japanese",
-   "Bar"
+   "Japanese"
   ],
   "dishes": [
    "Sides",
@@ -3257,11 +3258,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Japanese",
-   "Bar"
+   "Japanese"
   ],
   "dishes": [
    "Sides",
@@ -3515,7 +3516,8 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Japanese"
@@ -3598,11 +3600,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Japanese",
-   "Bar"
+   "Japanese"
   ],
   "dishes": [
    "Sides",
@@ -3642,11 +3644,11 @@
   "review": "One of the best places to eat I've been in Sao Paulo. Cozy, nice ambiance, very simple but characteristic. We arrived early (19PM) while the doors opened and afterwards it was packed, so I suggest you book your time through their Instagram.\nWe ordered almost the entire menu and failed to find anything bad. The grilled and fried stuff were all superb. The yakisoba was also surprisingly good (we ordered 2 for the table). My favourite dish was the Buta no Cheese, with the sour/spiciness of the sauce contrasting well with the pork. The only plate I've eaten in a better state elsewhere is the Bulgogui. The service was great as well. The only letdown was the price, it was likely the most expensive bar-like place I went in a while, but it's totally worth at least once in a lifetime.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Japanese",
-   "Bar"
+   "Japanese"
   ],
   "dishes": [
    "Sides",
@@ -3835,11 +3837,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Brazilian",
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Rice & Beans"
@@ -4221,7 +4223,8 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian"
@@ -4797,13 +4800,11 @@
   "rating": 5,
   "price_usd": "",
   "review": "",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [
    "Snacks",
    "Sides"
@@ -4903,10 +4904,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Rice & Beans"
@@ -5072,10 +5074,11 @@
   "review": "The best price I got in the neighbourhood so far: R$19 for a plateful of very decent food (rice, beans, protein, salad, farofa if you want). The place is clean and actually fancy for a boteco.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Rice & Beans",
@@ -5158,13 +5161,11 @@
   "rating": 4,
   "price_usd": "US$ 10–20",
   "review": "",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [
    "Snacks",
    "Sides"
@@ -5448,13 +5449,11 @@
   "rating": 3,
   "price_usd": "US$ 20–40",
   "review": "Good place for a beer and games. The other drinks were not that good. Food was ok. Some game machines were broken like the Marvel Vs Capcom one. Also the air hockey table had failing air vents. When we tried to turn it back on, the plug had a big spark and my friend almost got a shock. The place also has an entry fee ($20 the day I went).",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [
    "Snacks"
   ],
@@ -5514,11 +5513,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Spanish",
-   "Bar"
+   "Spanish"
   ],
   "dishes": [
    "Meat",
@@ -5728,13 +5727,11 @@
   "rating": 5,
   "price_usd": "US$ 20–40",
   "review": "",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/bsfyakoDGNs3uAPg9"
  },
@@ -5832,11 +5829,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Japanese",
-   "Bar"
+   "Japanese"
   ],
   "dishes": [
    "Noodles",
@@ -5941,11 +5938,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Japanese",
-   "Bar"
+   "Japanese"
   ],
   "dishes": [
    "Sides",
@@ -6196,13 +6193,11 @@
   "rating": 4,
   "price_usd": "US$ 10–20",
   "review": "",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants"
+   "Bars"
   ],
-  "cuisine": [
-   "Bar"
-  ],
+  "cuisine": [],
   "dishes": [
    "Snacks"
   ],
@@ -6219,11 +6214,11 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
-   "Brazilian",
-   "Bar"
+   "Brazilian"
   ],
   "dishes": [
    "Burger",
