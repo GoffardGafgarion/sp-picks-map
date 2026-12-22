@@ -112,6 +112,9 @@ h1:focus{outline:none}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .acts a{flex:1 1 118px;display:grid;place-items:center;min-height:44px;padding:4px 8px;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;border:1px solid var(--line);color:var(--ink)}
 .acts a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acts .to-maps{flex:0 0 56px}
+.to-maps svg{display:block;width:26px;height:26px}
+#topic .to-maps{justify-content:center;width:56px;border-radius:12px;background:var(--ink);color:#fff}
 
 /* Question and filter screens */
 .sheet{border:0;padding:0;color:inherit;background:#fff;width:100%;max-width:none;margin:auto 0 0;max-height:calc(100dvh - 8px);border-radius:24px 24px 0 0;overflow:hidden}

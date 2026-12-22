@@ -125,6 +125,16 @@ def item(p):
     return "<li>" + "\n".join(lines) + "</li>"
 
 
+MAPS = "Directions on Google Maps"   # shown as an icon, like in the pop-ups
+
+
+def link(text, url):
+    if text == MAPS:
+        return (f'<a class="to-maps" href="{escape(url)}" target="_blank" rel="noopener" title="{text}" aria-label="{text}">'
+                '<svg aria-hidden="true"><use href="#directions"/></svg></a>')
+    return f'<a href="{escape(url)}" target="_blank" rel="noopener">{text}</a>'
+
+
 def facts(p, full=False):
     """The lines about a place. `full` adds what its own page shows."""
     stars = ""
@@ -147,9 +157,9 @@ def facts(p, full=False):
     if p.get("instagram", "").startswith("https://www.instagram.com/"):
         links.append(("Instagram", p["instagram"]))
     if full and p["url"].startswith("https://"):
-        links.append(("Google Maps", p["url"]))
+        links.append((MAPS, p["url"]))
     if links:
-        lines.append('<p class="links">' + "".join(f'<a href="{escape(u)}" target="_blank" rel="noopener">{t}</a>' for t, u in links) + "</p>")
+        lines.append('<p class="links">' + "".join(link(t, u) for t, u in links) + "</p>")
     return lines
 
 

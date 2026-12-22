@@ -11,6 +11,7 @@
   const starsNeeded=z=>z<11.5?5:z<13?4:z<14.5?3:0;
   const FEW=15;   // with this many results or fewer, any of them can get a full pin at any zoom
   const RIDES={metro:"metro and train",car:"Uber or taxi",walk:"on foot"};
+  const MAPS="Directions on Google Maps";   // shown as an icon: Google's own needs its approval
   const STORE="sp-picks.search.v1";
   const SP_BOX="-47.0,-23.85,-46.3,-23.3";
 
@@ -183,7 +184,7 @@
     if(search.rides.includes("metro"))links.push(["Transit directions","https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+to+(search.stay?`&origin=${search.stay.lat},${search.stay.lng}`:"")]);
     if(search.rides.includes("car"))links.push(ride);
     if(/^https:\/\/www\.instagram\.com\//.test(p.instagram||""))links.push(["Instagram",p.instagram]);
-    links.push(["Google Maps",/^https:\/\//.test(p.url||"")?p.url:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", São Paulo")]);
+    links.push([MAPS,/^https:\/\//.test(p.url||"")?p.url:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", São Paulo")]);
     if(!search.rides.length)links.push(ride);
     const near=[search.stay&&`${dist(km(search.stay,p))} from your stay`,search.rides.includes("metro")&&`${dist(p.station.d)} from ${p.station.name} station`].filter(Boolean);
     const box=document.createElement("div");box.className="pop";
@@ -192,7 +193,7 @@
       <p class="dim">${esc([p.categories.join(", "),(p.cuisine||[]).join(", ")].filter(Boolean).join(" · "))}<br>${esc(price)}</p>
       ${near.length?`<p>${esc(near.join(" · "))} <span class="dim">(straight line)</span></p>`:""}
       ${p.review?`<p class="take">${esc(p.review)}</p><button type="button" class="more" hidden>Read more</button>`:""}
-      <div class="acts">${links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>`;
+      <div class="acts">${links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"${t===MAPS?` class="to-maps" title="${t}" aria-label="${t}"><svg aria-hidden="true"><use href="#directions"/></svg>`:`>${t}`}</a>`).join("")}</div>`;
     popup=new maplibregl.Popup({anchor:"bottom",offset:popupGap(p),maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
     popup.place=p;
     document.body.classList.add("has-popup");
