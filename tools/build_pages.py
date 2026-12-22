@@ -272,8 +272,8 @@ def about_page(home, places):
         "css": re.search(r"app\.css\?v=\d+", home)[0],
     }.items():
         html = html.replace("{" + key + "}", str(value))
-    if "<mark>" in html:
-        print("about.html still has marked gaps: don't publish it")
+    if "data-gap" in html:
+        print("about.html still has a stand-in (data-gap): don't publish it")
     return html
 
 
