@@ -25,7 +25,9 @@ h1:focus{outline:none}
 /* Switches for what the map shows besides the places */
 #switches{position:fixed;z-index:2;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
 @media (max-width:719px){#switches{bottom:calc(46px + env(safe-area-inset-bottom))}}   /* clear of the map credits */
-#switches button{pointer-events:auto;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 10px #0002;font-weight:600}
+@media (max-width:360px){#switches{bottom:calc(64px + env(safe-area-inset-bottom))}}   /* the credits take two lines */
+#switches button{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 7px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 10px #0002;font-weight:600}
+#switches svg{flex:none;width:30px;height:30px;border-radius:50%}
 #switches button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* Pins: the best matches get a full pin, the rest a dot until you zoom in */
