@@ -1,34 +1,36 @@
 """Builds data/areas.json: favelas (red) and districts with many phone robberies (yellow).
 
-Run: pip install pyshp shapely && python3 tools/build_areas.py
+Run: pip install pyshp shapely mapbox_vector_tile && python3 tools/build_areas.py
 
-Every area carries its name, only to tell them apart in the file. Visitors see one message per colour (areas.js).
+Every outline below is only a reference: follow() in roads.py moves its edge to the roads next to it, and neighbouring
+areas of one colour are merged. Visitors see one message per colour (areas.js).
 
 Red, favelas: IBGE's 2022 Census map often splits one large favela into several small ones with their own names. So favelas up
 to GAP metres apart in Greater São Paulo count as one group, and a group is in when it adds up to MIN_BLOCKS census blocks.
 The cutoff is the size of Parque das Flores, one of IBGE's 20 largest favelas in the state. LISTED holds the one favela on
-that list that is still smaller. The narrow space between the
-favelas of a group is painted too, so the group reads as one place.
+that list that is still smaller. Each group becomes one simple shape with the streets around it as its edge (simple()).
 
 Red, zones: Cracolândia and Glicério have no official border. ZONES holds a rough shape of each, and the result is every
-census block whose middle falls inside it, so the edges follow real streets. RED_ZONES are painted exactly as drawn.
+census block whose middle falls inside it. RED_ZONES holds the ones Gigico drew. PARKS inside them stay unpainted.
 
 Yellow: the districts with the most phone robberies in the two sources below, plus the ones Gigico named (ASKED) or drew
 (YELLOW_ZONES). Outlines are the city's administrative districts from OpenStreetMap (ODbL), read from Nominatim, one request
 every 2 seconds. The counts are per police district, and those borders differ a little. FINE holds the areas Gigico drew as
-fine on 22 Dec 2026: exactly what lies inside those lines is never yellow, and the rest of the district stays yellow.
+fine on 22 Dec 2026: what lies inside is not yellow, and the rest of the district stays yellow, except for small corners.
 """
-import collections, json, math, pathlib, tempfile, time, urllib.parse, urllib.request, zipfile
+import collections, concurrent.futures, json, pathlib, tempfile, time, urllib.parse, urllib.request, zipfile
 import shapefile
-from shapely import STRtree, affinity
-from shapely.geometry import MultiPolygon, Polygon, mapping, shape
+from shapely import STRtree
+from shapely.geometry import Polygon, shape
 from shapely.ops import unary_union
+from roads import REACH, follow, load, metres, tiles_near
 
 OUT = pathlib.Path(__file__).parent.parent / "data" / "areas.json"
 SSP = "January to June 2026"      # Metrópoles, 11 Aug 2026, from SSP-SP records per police district
 SDP = "2026"                      # Instituto Sou da Paz ranking per neighborhood, from SSP-SP records, Gazeta Brasil, 21 Dec 2026
 
 GAP = 60          # metres between favelas of one group
+HULL = 250        # a favela group becomes one simple shape: gaps up to twice this many metres are bridged
 MIN_BLOCKS = 24   # Parque das Flores
 LISTED = {"Jardim Colombo"}  # 11,911 residents in 15 blocks
 CITIES = set("Arujá|Barueri|Biritiba Mirim|Caieiras|Cajamar|Carapicuíba|Cotia|Diadema|Embu das Artes|Embu-Guaçu|Ferraz de Vasconcelos|Francisco Morato|Franco da Rocha|Guararema|Guarulhos|Itapecerica da Serra|Itapevi|Itaquaquecetuba|Jandira|Juquitiba|Mairiporã|Mauá|Mogi das Cruzes|Osasco|Pirapora do Bom Jesus|Poá|Ribeirão Pires|Rio Grande da Serra|Salesópolis|Santa Isabel|Santana de Parnaíba|Santo André|São Bernardo do Campo|São Caetano do Sul|São Lourenço da Serra|São Paulo|Suzano|Taboão da Serra|Vargem Grande Paulista".split("|"))
@@ -37,13 +39,15 @@ ZONES = {
     "Cracolândia": [(-46.6500, -23.5372), (-46.6440, -23.5312), (-46.6350, -23.5353), (-46.6350, -23.5385), (-46.6388, -23.5412), (-46.6430, -23.5405)],
     "Glicério": [(-46.6312, -23.5425), (-46.6265, -23.5425), (-46.6235, -23.5590), (-46.6300, -23.5600), (-46.6318, -23.5530)],
 }
-# Drawn by Gigico on 22 Dec 2026, painted exactly as drawn.
+# Drawn by Gigico on 22 Dec 2026, a reference for follow().
 RED_ZONES = {
     "Diadema and Cidade Ademar": [(-46.6693, -23.6564), (-46.6645, -23.6513), (-46.6606, -23.6515), (-46.6533, -23.6513), (-46.6489, -23.6527), (-46.6438, -23.6554), (-46.6354, -23.6606), (-46.6357, -23.6618), (-46.6332, -23.6648), (-46.6337, -23.6685), (-46.6331, -23.6716), (-46.6317, -23.6728), (-46.6295, -23.672), (-46.6271, -23.6692), (-46.6268, -23.6652), (-46.6254, -23.6632), (-46.6218, -23.6616), (-46.6188, -23.6586), (-46.6155, -23.6575), (-46.6139, -23.6558), (-46.6133, -23.6511), (-46.6133, -23.646), (-46.6122, -23.6452), (-46.6027, -23.6448), (-46.5998, -23.6497), (-46.5961, -23.6564), (-46.5929, -23.6638), (-46.5861, -23.6736), (-46.5836, -23.68), (-46.5811, -23.686), (-46.5789, -23.6941), (-46.5753, -23.7035), (-46.5729, -23.7135), (-46.571, -23.7236), (-46.5707, -23.7305), (-46.5858, -23.7313), (-46.6012, -23.7306), (-46.613, -23.7303), (-46.6218, -23.7291), (-46.6284, -23.727), (-46.6331, -23.7245), (-46.6423, -23.7229), (-46.6523, -23.7213), (-46.6592, -23.7176), (-46.6639, -23.7129), (-46.6677, -23.7048), (-46.6699, -23.6988), (-46.6709, -23.6914), (-46.6712, -23.6833), (-46.6713, -23.6712), (-46.6718, -23.6652), (-46.6706, -23.6605)],
     # Its west side is Favela da Alba.
     "Jabaquara": [(-46.6597, -23.6401), (-46.6554, -23.6469), (-46.6550, -23.6473), (-46.6528, -23.6511), (-46.6523, -23.6512), (-46.6522, -23.6518), (-46.6518, -23.6519), (-46.6517, -23.6522), (-46.6512, -23.6524), (-46.6495, -23.6524), (-46.6486, -23.6519), (-46.6473, -23.6498), (-46.6463, -23.6486), (-46.6452, -23.6437), (-46.6429, -23.6391), (-46.6422, -23.6374), (-46.6416, -23.6341), (-46.6438, -23.6334), (-46.6447, -23.6328), (-46.6457, -23.6317), (-46.6460, -23.6317), (-46.6465, -23.6342), (-46.6473, -23.6351), (-46.6516, -23.6370), (-46.6555, -23.6390), (-46.6576, -23.6397), (-46.6594, -23.6397), (-46.6597, -23.6398)],
     "Around Parque do Carmo": [(-46.4961, -23.5511), (-46.4962, -23.5541), (-46.4957, -23.5581), (-46.4960, -23.5632), (-46.4959, -23.5883), (-46.4953, -23.5902), (-46.4938, -23.5917), (-46.4904, -23.5939), (-46.4862, -23.5957), (-46.4806, -23.5973), (-46.4735, -23.5987), (-46.4687, -23.5986), (-46.4585, -23.6009), (-46.4511, -23.6019), (-46.4418, -23.6020), (-46.4347, -23.6011), (-46.4331, -23.5918), (-46.4331, -23.5869), (-46.4333, -23.5771), (-46.4344, -23.5675), (-46.4344, -23.5613), (-46.4339, -23.5578), (-46.4336, -23.5517), (-46.4346, -23.5489), (-46.4351, -23.5459), (-46.4449, -23.5453), (-46.4575, -23.5452), (-46.4587, -23.5461), (-46.4607, -23.5492), (-46.4621, -23.5506), (-46.4688, -23.5522), (-46.4752, -23.5520), (-46.4768, -23.5514), (-46.4782, -23.5500), (-46.4795, -23.5496), (-46.4875, -23.5495), (-46.4933, -23.5487), (-46.4953, -23.5489)],
     "Jaguaré": [(-46.7805, -23.5570), (-46.7806, -23.5621), (-46.7803, -23.5631), (-46.7796, -23.5635), (-46.7652, -23.5636), (-46.7619, -23.5640), (-46.7574, -23.5641), (-46.7554, -23.5643), (-46.7511, -23.5639), (-46.7480, -23.5640), (-46.7424, -23.5636), (-46.7417, -23.5629), (-46.7416, -23.5618), (-46.7425, -23.5604), (-46.7426, -23.5594), (-46.7417, -23.5591), (-46.7364, -23.5584), (-46.7341, -23.5574), (-46.7320, -23.5574), (-46.7299, -23.5586), (-46.7292, -23.5585), (-46.7289, -23.5503), (-46.7305, -23.5493), (-46.7355, -23.5467), (-46.7372, -23.5455), (-46.7400, -23.5430), (-46.7441, -23.5379), (-46.7492, -23.5335), (-46.7492, -23.5318), (-46.7485, -23.5307), (-46.7475, -23.5296), (-46.7460, -23.5284), (-46.7412, -23.5257), (-46.7414, -23.5218), (-46.7407, -23.5190), (-46.7409, -23.5185), (-46.7421, -23.5180), (-46.7431, -23.5180), (-46.7436, -23.5183), (-46.7447, -23.5192), (-46.7459, -23.5209), (-46.7474, -23.5239), (-46.7480, -23.5259), (-46.7487, -23.5268), (-46.7492, -23.5270), (-46.7509, -23.5270), (-46.7519, -23.5268), (-46.7529, -23.5274), (-46.7538, -23.5285), (-46.7549, -23.5314), (-46.7549, -23.5367), (-46.7540, -23.5387), (-46.7537, -23.5416), (-46.7543, -23.5430), (-46.7557, -23.5452), (-46.7559, -23.5464), (-46.7558, -23.5483), (-46.7576, -23.5494), (-46.7585, -23.5494), (-46.7588, -23.5493), (-46.7613, -23.5477), (-46.7620, -23.5462), (-46.7641, -23.5440), (-46.7674, -23.5419), (-46.7711, -23.5403), (-46.7716, -23.5403), (-46.7721, -23.5410), (-46.7724, -23.5425), (-46.7725, -23.5462), (-46.7730, -23.5469), (-46.7747, -23.5479), (-46.7751, -23.5484), (-46.7769, -23.5514), (-46.7802, -23.5557)],
+    "Cursino": [(-46.6298, -23.6328), (-46.6300, -23.6372), (-46.6298, -23.6374), (-46.6283, -23.6374), (-46.6264, -23.6371), (-46.6241, -23.6370), (-46.6186, -23.6364), (-46.6165, -23.6364), (-46.6158, -23.6366), (-46.6149, -23.6374), (-46.6143, -23.6375), (-46.6142, -23.6373), (-46.6147, -23.6357), (-46.6152, -23.6349), (-46.6159, -23.6340), (-46.6171, -23.6323), (-46.6183, -23.6295), (-46.6193, -23.6265), (-46.6197, -23.6233), (-46.6200, -23.6227), (-46.6217, -23.6207), (-46.6229, -23.6199), (-46.6238, -23.6192), (-46.6252, -23.6185), (-46.6264, -23.6185), (-46.6269, -23.6189), (-46.6272, -23.6194), (-46.6274, -23.6213), (-46.6281, -23.6230), (-46.6284, -23.6248), (-46.6293, -23.6275)],
+    "Brasilândia": [(-46.7180, -23.4592), (-46.7180, -23.4596), (-46.7157, -23.4605), (-46.7144, -23.4620), (-46.7138, -23.4624), (-46.7092, -23.4619), (-46.7080, -23.4611), (-46.7062, -23.4612), (-46.7049, -23.4616), (-46.7042, -23.4623), (-46.7035, -23.4624), (-46.7024, -23.4617), (-46.7005, -23.4610), (-46.6990, -23.4599), (-46.6984, -23.4597), (-46.6965, -23.4597), (-46.6953, -23.4602), (-46.6939, -23.4616), (-46.6921, -23.4621), (-46.6908, -23.4626), (-46.6888, -23.4642), (-46.6800, -23.4643), (-46.6797, -23.4640), (-46.6797, -23.4625), (-46.6794, -23.4616), (-46.6790, -23.4607), (-46.6778, -23.4594), (-46.6778, -23.4552), (-46.6771, -23.4537), (-46.6767, -23.4524), (-46.6771, -23.4521), (-46.6782, -23.4521), (-46.6805, -23.4517), (-46.6829, -23.4508), (-46.6832, -23.4504), (-46.6832, -23.4485), (-46.6833, -23.4481), (-46.6842, -23.4473), (-46.6854, -23.4468), (-46.6878, -23.4463), (-46.6899, -23.4455), (-46.6912, -23.4451), (-46.6933, -23.4450), (-46.6956, -23.4453), (-46.6976, -23.4458), (-46.6987, -23.4464), (-46.6992, -23.4470), (-46.6998, -23.4472), (-46.7014, -23.4471), (-46.7024, -23.4469), (-46.7036, -23.4460), (-46.7051, -23.4457), (-46.7109, -23.4421), (-46.7112, -23.4421), (-46.7128, -23.4453), (-46.7130, -23.4497), (-46.7134, -23.4509), (-46.7137, -23.4523), (-46.7140, -23.4531), (-46.7140, -23.4535), (-46.7141, -23.4537), (-46.7151, -23.4536), (-46.7157, -23.4542), (-46.7159, -23.4549), (-46.7156, -23.4553), (-46.7156, -23.4561), (-46.7161, -23.4570), (-46.7175, -23.4584)],
 }
 # Parks inside the red zones that Gigico wants unpainted.
 PARKS = {
@@ -63,10 +67,11 @@ FINE = [
 ]
 
 # Red from Campo Limpo to Vila Gilda (Gigico, 22 Dec 2026, in words): the built-up part of these districts, down to the end of Vila Gilda.
-# Drawn by Gigico as yellow, painted exactly as drawn. These win over the green areas.
+# Drawn by Gigico as yellow, a reference for follow(). These win over the green areas.
 YELLOW_ZONES = {
     "Vila Madalena and Pinheiros": [(-46.7041, -23.5630), (-46.7039, -23.5658), (-46.7016, -23.5708), (-46.7004, -23.5721), (-46.6968, -23.5745), (-46.6932, -23.5735), (-46.6901, -23.5715), (-46.6892, -23.5698), (-46.6870, -23.5682), (-46.6778, -23.5644), (-46.6780, -23.5631), (-46.6788, -23.5614), (-46.6829, -23.5561), (-46.6828, -23.5554), (-46.6784, -23.5526), (-46.6781, -23.5514), (-46.6788, -23.5507), (-46.6811, -23.5499), (-46.6838, -23.5494), (-46.6868, -23.5476), (-46.6908, -23.5467), (-46.6969, -23.5414), (-46.6998, -23.5415), (-46.7005, -23.5428), (-46.7005, -23.5439), (-46.6983, -23.5453), (-46.6968, -23.5469), (-46.6960, -23.5488), (-46.6957, -23.5521), (-46.6985, -23.5568)],
-    "Vila Leopoldina": [(-46.7465, -23.5318), (-46.7465, -23.5342), (-46.7455, -23.5354), (-46.7409, -23.5382), (-46.7378, -23.5405), (-46.7368, -23.5414), (-46.7338, -23.5435), (-46.7334, -23.5436), (-46.7328, -23.5435), (-46.7303, -23.5408), (-46.7300, -23.5403), (-46.7301, -23.5392), (-46.7310, -23.5373), (-46.7356, -23.5330), (-46.7379, -23.5299), (-46.7407, -23.5270), (-46.7411, -23.5269), (-46.7418, -23.5272), (-46.7448, -23.5294), (-46.7459, -23.5306)],
+    "Vila Leopoldina": [(-46.7478, -23.5312), (-46.7473, -23.5326), (-46.7466, -23.5337), (-46.7463, -23.5341), (-46.7444, -23.5353), (-46.7428, -23.5365), (-46.7402, -23.5387), (-46.7389, -23.5401), (-46.7349, -23.5429), (-46.7336, -23.5442), (-46.7332, -23.5442), (-46.7319, -23.5432), (-46.7306, -23.5425), (-46.7294, -23.5413), (-46.7293, -23.5410), (-46.7293, -23.5395), (-46.7307, -23.5379), (-46.7324, -23.5363), (-46.7351, -23.5329), (-46.7370, -23.5311), (-46.7392, -23.5284), (-46.7409, -23.5267), (-46.7412, -23.5267), (-46.7428, -23.5282), (-46.7443, -23.5292), (-46.7453, -23.5300), (-46.7468, -23.5306), (-46.7478, -23.5308)],
+    "Berrini": [(-46.6770, -23.6086), (-46.6802, -23.6128), (-46.6820, -23.6107), (-46.6838, -23.6092), (-46.6860, -23.6077), (-46.6886, -23.6059), (-46.6901, -23.6048), (-46.6919, -23.6043), (-46.6928, -23.6047), (-46.6936, -23.6063), (-46.6943, -23.6075), (-46.6952, -23.6078), (-46.6974, -23.6078), (-46.6980, -23.6085), (-46.6985, -23.6101), (-46.6987, -23.6113), (-46.6988, -23.6127), (-46.6990, -23.6136), (-46.6952, -23.6138), (-46.6925, -23.6144), (-46.6904, -23.6152), (-46.6877, -23.6160), (-46.6849, -23.6168), (-46.6826, -23.6195), (-46.6785, -23.6136), (-46.6772, -23.6105), (-46.6765, -23.6079)],
 }
 SOUTHWEST = ("Campo Limpo to Vila Gilda", {"Campo Limpo", "Capão Redondo", "Jardim São Luís", "Jardim Ângela"}, -23.731)
 
@@ -85,25 +90,15 @@ YELLOW = {
 }
 # Yellow because Gigico asked. The sources above have no count for it.
 ASKED = ["Cambuci"]
+# Gigico drew the yellow part of Itaim Bibi anew (see "Berrini") and wanted the rest of Jardim Paulista off the map.
+REDRAWN = ["Itaim Bibi", "Jardim Paulista"]
 
 
 
-def simplify(ring, tol=0.00012):
-    """Douglas-Peucker, about 13 m."""
-    def run(a):
-        if len(a) < 3:
-            return a
-        (x0, y0), (x1, y1) = a[0], a[-1]
-        n = math.hypot(x1 - x0, y1 - y0)
-        d = [abs((x1 - x0) * (y0 - y) - (x0 - x) * (y1 - y0)) / n if n else math.hypot(x - x0, y - y0) for x, y in a]
-        i = max(range(len(a)), key=d.__getitem__)
-        return run(a[:i + 1])[:-1] + run(a[i:]) if d[i] > tol else [a[0], a[-1]]
-    return [[round(x, 5), round(y, 5)] for x, y in run([p[:2] for p in ring])]
-
-
-def polygons(g):
-    parts = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-    return [[r for r in map(simplify, p) if len(r) > 3] for p in parts]
+def coordinates(g):
+    """[[ring, ...], ...] in degrees, for the page."""
+    g = metres(g.simplify(3), back=True)
+    return [[[[round(x, 5), round(y, 5)] for x, y in ring.coords] for ring in (p.exterior, *p.interiors)] for p in getattr(g, "geoms", [g])]
 
 
 def outline(name):
@@ -115,14 +110,8 @@ def outline(name):
     return next(h for h in hits if h["category"] == "boundary" and "Polygon" in h["geojson"]["type"])["geojson"]
 
 
-def metres(g, back=False):
-    """Degrees to metres around São Paulo, or back."""
-    kx, ky = 111320 * math.cos(math.radians(23.6)), 110700
-    return affinity.scale(g, *((1 / kx, 1 / ky) if back else (kx, ky)), origin=(0, 0))
-
-
 def red_areas():
-    """[(properties, shape)] for the favela groups and the zones."""
+    """The rough outlines in metres of the zones and the favela groups, and the water."""
     folder = pathlib.Path(tempfile.gettempdir()) / "sp-census"
     folder.mkdir(exist_ok=True)
     if not (folder / "sp.zip").exists():
@@ -162,8 +151,7 @@ def red_areas():
                 todo += [j for j in tree.query(shapes[i], predicate="dwithin", distance=GAP) if j not in found]
         return found
 
-    # The biggest favela comes first, so it names its group.
-    out, seen = [], set()
+    groups, seen = [], set()
     for start in range(len(keys)):
         if start in seen:
             continue
@@ -172,54 +160,62 @@ def red_areas():
         blocks = sum(len(favelas[keys[i]]) for i in ids)
         if blocks >= MIN_BLOCKS or keys[start][1] in LISTED:
             joined = unary_union([shapes[i] for i in ids]).buffer(GAP / 2 + 1).buffer(-GAP / 2 - 1)
-            joined = unary_union([joined, *(shapes[i] for i in ids)])
-            out.append(({"name": keys[start][1]}, tidy(metres(joined, back=True))))
-    parks = unary_union([Polygon(corners) for corners in PARKS.values()])
-    zones["Glicério"] = [unary_union(zones["Glicério"]).difference(Polygon(ONLY_YELLOW))]
-    zones = {n: unary_union(v) for n, v in zones.items()}
-    for name, corners in RED_ZONES.items():
-        zones[name] = Polygon(corners).difference(unary_union([parks, *water, *zones.values()]))
-    zones = {n: tidy(g) for n, g in zones.items()}
-    whole = unary_union([parks, *zones.values()])
-    # A favela inside a zone is already painted. What sticks out of the zone joins it, so the red never doubles.
-    groups, out = out, []
-    for p, g in groups:
-        rest = tidy(g.difference(whole))
-        if rest.area <= g.area * 0.02:
-            continue
-        zone = max(zones, key=lambda n: zones[n].intersection(g).area)
-        if zones[zone].intersection(g).area > 0:
-            zones[zone] = tidy(unary_union([zones[zone], rest]))
-        else:
-            out.append((p, rest))
-    return out + [({"name": n}, g) for n, g in zones.items()]
+            groups.append(joined)
+
+    outlines = {n: metres(Polygon(corners)) for n, corners in RED_ZONES.items()}
+    outlines |= {n: close(metres(unary_union(v)), 60).simplify(30) for n, v in zones.items()}
+    outlines["Glicério"] = outlines["Glicério"].difference(metres(Polygon(ONLY_YELLOW)))
+    loose = []
+    for g in groups:
+        zone = max(outlines, key=lambda n: outlines[n].intersection(g).area)
+        rest = g.difference(outlines[zone])
+        if rest.area == g.area:
+            loose.append(simple(g, HULL))
+        elif rest.area > g.area * .2:   # a good part sticks out of the zone, so the zone grows around it
+            outlines[zone] = close(outlines[zone].union(g), 60).simplify(30)
+    return [close(unary_union([*outlines.values(), *loose]), 20)], metres(unary_union(water)).simplify(5)
 
 
-def tidy(g, gap=0.00005):
-    """Close hairline gaps between blocks and drop slivers under about 1,000 square metres."""
-    g = g.buffer(gap).buffer(-gap)
-    return MultiPolygon([p for p in getattr(g, "geoms", [g]) if p.area > 9e-8])
+def parts(g, smallest=0):
+    return [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area > smallest]
+
+
+def close(g, gap):
+    """Bridges gaps up to twice `gap` metres and fills the holes."""
+    return unary_union([Polygon(p.exterior) for p in parts(g.buffer(gap, 2).buffer(-gap, 2))])
+
+
+def simple(g, gap):
+    """One plain shape around scattered pieces: gaps bridged, holes filled, arms under 40 metres wide cut off."""
+    plain = close(g, gap).buffer(40, 2)   # the streets around a favela lie a little outside it
+    return (plain.buffer(-60, 2).buffer(60, 2) or plain).simplify(30)
 
 
 def main(outlines=None):
-    red = red_areas()
-    painted = unary_union([g for _, g in red])
-    fine = unary_union([Polygon(corners) for corners in FINE])
-    drawn = {n: Polygon(corners).difference(painted) for n, corners in YELLOW_ZONES.items()}
-    # Cut out the red and the drawn zones, so no two colours mix.
-    taken = unary_union([fine, painted, *drawn.values()])
-    yellow = []
-    for name in [*(n for n in YELLOW if n not in SOUTHWEST[1]), *ASKED]:
-        rest = tidy(shape((outlines or {}).get(name) or outline(name)).buffer(0).difference(taken))
-        # Drop scraps and the strips under 300 metres wide between a drawing and the district's border, such as the river bank.
-        m = metres(rest)
-        wide = m.buffer(-150, join_style=2).buffer(151, join_style=2).intersection(m)
-        parts = [metres(p, back=True) for p in getattr(wide, "geoms", [wide]) if p.area > 1e5]
-        if parts:
-            yellow.append({"name": name, "shape": polygons(mapping(MultiPolygon(parts)))})
-    yellow += [{"name": n, "shape": polygons(mapping(tidy(g)))} for n, g in drawn.items()]
-    data = {"red": [{**p, "shape": polygons(mapping(g))} for p, g in red], "yellow": yellow}
-    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    red, water = red_areas()
+    red = [p for g in red for p in parts(g, 60000)]
+    parks = [metres(Polygon(PARKS["Parque do Carmo"])), metres(Polygon(PARKS["Parque Lina e Paulo Raia"]))]
+
+    fine = metres(unary_union([Polygon(corners) for corners in FINE]))
+    yellow = [metres(Polygon(corners)) for corners in YELLOW_ZONES.values()]
+    for name in [*(n for n in YELLOW if n not in SOUTHWEST[1] and n not in REDRAWN), *ASKED]:
+        rest = metres(shape((outlines or {}).get(name) or outline(name)).buffer(0)).difference(fine)
+        # Drop corners a drawing left over, under a square kilometre, and the strips under 300 metres wide between a drawing and the district's border, such as the river bank.
+        wide = rest.buffer(-150, join_style=2).buffer(151, join_style=2).intersection(rest)
+        yellow += parts(wide, 1e6)
+    yellow = parts(close(unary_union(yellow), 20))
+
+    # Move every edge to the roads. A park keeps its own edge where it has one.
+    load(set().union(*(tiles_near(g, REACH) for g in [*red, *yellow, *parks[:1]])))
+    with concurrent.futures.ProcessPoolExecutor() as pool:
+        carmo, *moved = pool.map(follow, [parks[0], *red, *yellow])
+    red, yellow = moved[:len(red)], moved[len(red):]
+    unpainted = unary_union([carmo, parks[1], water])
+    red = close(unary_union(red), 20).difference(unpainted)
+    yellow = close(unary_union(yellow), 20).difference(unary_union([red, water]))
+    red, yellow = (g.buffer(-20, join_style=2).buffer(20, join_style=2) for g in (red, yellow))   # no strips under 40 metres
+    data = {"red": [{"shape": coordinates(p)} for p in parts(red, 60000)], "yellow": [{"shape": coordinates(p)} for p in parts(yellow, 30000)]}
+    OUT.write_text(json.dumps(data, separators=(",", ":")))
 
 
 if __name__ == "__main__":

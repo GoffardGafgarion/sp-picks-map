@@ -1,4 +1,4 @@
-// The "Areas to avoid" switch: the largest favela groups and the zones picked by hand in red, districts with the most phone robberies per km² in yellow.
+// The "Areas to avoid" switch: the largest favela groups and the zones picked by hand in red, places with many phone robberies in yellow.
 // The data comes from data/areas.json, built by tools/build_areas.py. Off until the visitor turns it on.
 const AREAS=(()=>{
   const COLOR={yellow:["#f5c400",.22,"#c79a00"],red:["#e5322d",.32,"#c4201b"]};
