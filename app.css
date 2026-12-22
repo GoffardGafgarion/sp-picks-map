@@ -30,6 +30,13 @@ h1:focus{outline:none}
 #switches svg{flex:none;width:30px;height:30px;border-radius:50%}
 #switches button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
+/* Areas to avoid: the colour key, above the switches */
+#areas-key{position:absolute;left:0;bottom:calc(100% + 8px);margin:0;padding:8px 14px;border-radius:12px;background:#fffffff0;font-size:14px;line-height:1.6}
+#areas-key span{display:flex;align-items:center;gap:8px}
+#areas-key span::before{content:"";width:16px;height:16px;border-radius:4px}
+#areas-key .red::before{background:#e5322d66;border:1px solid #c4201b}
+#areas-key .yellow::before{background:#f5c40059;border:1px solid #c79a00}
+
 /* Pins: the best matches get a full pin, the rest a dot until you zoom in */
 .pin{width:0;height:0}
 .pin button{position:absolute;border:0;padding:0;background:none;transform-origin:50% 100%}
