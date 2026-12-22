@@ -10,12 +10,12 @@
 
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const blank=()=>({types:[],budget:null,from:null,to:null,noDates:false,stay:null,rides:[],seen:"all",cuisines:[]});
+  const blank=()=>({types:[],budget:null,stay:null,rides:[],seen:"all",cuisines:[]});
   const copy=o=>JSON.parse(JSON.stringify(o));
   const toggle=(list,v)=>list.includes(v)?list.filter(x=>x!==v):[...list,v];
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));return s&&Array.isArray(s.types)?{...blank(),...s}:null}catch{return null}}
+  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates"])delete s[k];/* saved while the questions still asked for dates */return {...blank(),...s}}catch{return null}}
   function save(){try{localStorage.setItem(STORE,JSON.stringify(search))}catch{/* private mode: the search just isn't remembered */}}
 
   const saved=load();
@@ -176,14 +176,10 @@
 
   /* ---------- Search bar ---------- */
 
-  const day=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
-  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  const short=s=>day(s).toLocaleDateString("en-US",{month:"short",day:"numeric"});
-  const datesText=s=>s.from?(s.to&&s.to!==s.from?`${short(s.from)} – ${short(s.to)}`:short(s.from)):"";
   function paintBar(){
     const s=search,extra=(s.seen!=="all")+s.cuisines.length+!!s.budget;
     $("trip-types").textContent=s.types.length?s.types.join(", "):"All places";
-    $("trip-more").textContent=[datesText(s)||"Any dates",s.stay?`Near ${s.stay.label}`:"Anywhere in São Paulo"].join(" · ");
+    $("trip-more").textContent=s.stay?`Near ${s.stay.label}`:"Anywhere in São Paulo";
     $("filter-count").hidden=!extra;$("filter-count").textContent=extra;
     $("count").textContent=shown.length?`${shown.length} ${shown.length===1?"place":"places"}`:"No places match. Try fewer filters.";
   }
@@ -202,14 +198,13 @@
 
   const STEPS=[
     ["What are you looking for?","Pick one or more."],
-    ["When are you coming?","Dates and budget are optional."],
+    ["What's your budget?","Optional. In US$, per person, per activity."],
     ["Where will you stay?","Optional. Places nearby or easy to reach come first."]
   ];
-  let step=0,first=false,month=0;
+  let step=0,first=false;
   const ask=$("ask");
   function openAsk(isFirst=false){
-    first=isFirst;draft=copy(search);step=0;month=0;
-    if(draft.from){const a=day(draft.from),n=new Date();month=Math.max(0,(a.getFullYear()-n.getFullYear())*12+a.getMonth()-n.getMonth())}
+    first=isFirst;draft=copy(search);step=0;
     $("stay-q").value="";
     $("ask-close").hidden=first;
     popup?.remove();paintAsk();ask.showModal();$("ask-title").focus();
@@ -224,7 +219,7 @@
       box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${PINS.icon(t)}<span>${esc(t)}</span></button>`).join("");
       box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintNext()};
     }
-    if(step===1){paintCal();budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])}
+    if(step===1)budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])
     if(step===2){paintStay();for(const c of ask.querySelectorAll("[data-ride]"))c.checked=draft.rides.includes(c.dataset.ride)}
     paintNext();
     ask.querySelector(".body").scrollTop=0;
@@ -238,7 +233,7 @@
   $("ask-next").addEventListener("click",()=>go(step+1));
   $("ask-back").addEventListener("click",()=>go(step-1));
   $("ask-skip").addEventListener("click",()=>{
-    if(step===1)Object.assign(draft,{from:null,to:null,noDates:false,budget:null});
+    if(step===1)draft.budget=null;
     if(step===2)Object.assign(draft,{stay:null,rides:[]});
     go(step+1);
   });
@@ -249,33 +244,6 @@
   closeOnBackdrop(ask,()=>!first);
   $("trip").addEventListener("click",()=>types.length&&openAsk());
   for(const c of ask.querySelectorAll("[data-ride]"))c.addEventListener("change",()=>{draft.rides=toggle(draft.rides,c.dataset.ride)});
-
-  // Dates
-  function paintCal(){
-    const now=new Date(),today=iso(now);
-    $("cal").innerHTML=[0,1].map(i=>{
-      const m=new Date(now.getFullYear(),now.getMonth()+month+i,1),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
-      let h="";
-      for(let d=1;d<=days;d++){
-        const date=new Date(m.getFullYear(),m.getMonth(),d),k=iso(date);
-        const end=k===draft.from||k===draft.to,mid=draft.to&&k>draft.from&&k<draft.to;
-        h+=`<button type="button" data-d="${k}" class="${end?"end":mid?"mid":""}" aria-pressed="${end||!!mid}" aria-label="${date.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}" ${k<today?"disabled":""} ${d===1?`style="grid-column-start:${m.getDay()+1}"`:""}>${d}</button>`;
-      }
-      return `<div class="month"><b>${m.toLocaleDateString("en-US",{month:"long",year:"numeric"})}</b><div class="grid">${["Su","Mo","Tu","We","Th","Fr","Sa"].map(x=>`<span aria-hidden="true">${x}</span>`).join("")}${h}</div></div>`;
-    }).join("");
-    $("cal-range").textContent=draft.from?(draft.to?datesText(draft):`${short(draft.from)} – pick the last day`):"Pick your first day";
-    $("cal-prev").disabled=month===0;$("cal-next").disabled=month>=17;
-    $("no-dates").checked=draft.noDates;
-  }
-  $("cal").addEventListener("click",e=>{
-    const k=e.target.closest("button")?.dataset.d;if(!k)return;
-    if(!draft.from||draft.to||k<draft.from)Object.assign(draft,{from:k,to:null});else draft.to=k;
-    draft.noDates=false;paintCal();
-    $("cal").querySelector(`[data-d="${k}"]`)?.focus();
-  });
-  $("cal-prev").addEventListener("click",()=>{month--;paintCal()});
-  $("cal-next").addEventListener("click",()=>{month++;paintCal()});
-  $("no-dates").addEventListener("change",e=>{Object.assign(draft,{noDates:e.target.checked,from:null,to:null});paintCal()});
 
   // Stay
   // While search results are listed, they take the place of the fields below, so the screen never scrolls.

@@ -114,25 +114,9 @@ legend{padding:0;font-weight:700}
 
 #stay-out small{display:block;font-size:14px;color:var(--mute)}
 
-/* Date range */
-.cal-nav{position:relative;z-index:1;display:flex;pointer-events:none;justify-content:space-between}
-.cal-nav button{pointer-events:auto;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1}
-.cal-nav button:disabled{opacity:.3;cursor:default}
-#cal{--day:clamp(28px,calc((100dvh - 388px)/6),40px);display:grid;gap:24px;margin:-20px 0 4px}
-#cal .month>b{display:block;text-align:center;line-height:1.3}
-#cal .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
-#cal .grid span{font-size:13px;color:var(--mute);line-height:20px}
-#cal .grid button{height:var(--day);border:0;background:none;padding:0}
-#cal .grid button:disabled{color:#b4b8bd;cursor:default}
-#cal .mid{background:var(--soft)!important}
-#cal .end{background:var(--ink)!important;color:#fff;border-radius:12px;font-weight:700}
-#cal .month+.month{display:none}
-
 @media (min-width:720px){
   .sheet,.sheet.full{width:640px;height:fit-content;max-height:calc(100dvh - 24px);margin:auto;border-radius:24px}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #cal{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #cal .month+.month{display:block}
 }
 /* Short screens: trim the spacing so each question still fits without scrolling */
 @media (max-height:700px){
