@@ -50,14 +50,11 @@
   "rating": 3,
   "price_usd": "US$ 10–20",
   "review": "Not so tasty burger, exaggerated mayonnaise, but low price.",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants",
    "Bars"
   ],
-  "cuisine": [
-   "Brazilian"
-  ],
+  "cuisine": [],
   "dishes": [
    "Rice & Beans",
    "Skewers"
@@ -205,9 +202,8 @@
   "rating": 4,
   "price_usd": "US$ 20–40",
   "review": "We came in expecting a lot and was quite disappointed by the main star, the churrasco - it was a bit too hard on the mouth. The sides were decent, although the fries were too oily as well. The farofa was really good though. The price definitely wasn't worth the food.",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants",
    "Bars"
   ],
   "cuisine": [
@@ -1215,14 +1211,11 @@
   "rating": 4,
   "price_usd": "US$ 10–20",
   "review": "Great variety, a bit expensive.",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants",
    "Bars"
   ],
-  "cuisine": [
-   "Bakery & café"
-  ],
+  "cuisine": [],
   "dishes": [
    "Coffee"
   ],
@@ -5072,14 +5065,11 @@
   "rating": 5,
   "price_usd": "US$ 1–10",
   "review": "The best price I got in the neighbourhood so far: R$19 for a plateful of very decent food (rice, beans, protein, salad, farofa if you want). The place is clean and actually fancy for a boteco.",
-  "category": "Restaurants",
+  "category": "Bars",
   "categories": [
-   "Restaurants",
    "Bars"
   ],
-  "cuisine": [
-   "Brazilian"
-  ],
+  "cuisine": [],
   "dishes": [
    "Rice & Beans",
    "Snacks"
