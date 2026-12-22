@@ -59,6 +59,9 @@ PARKS = {
 }
 # Inside the Glicério shape, but only yellow: next to Sé, above Rua Tabatinguera. Drawn by Gigico on 22 Dec 2026.
 ONLY_YELLOW = [(-46.63293, -23.55196), (-46.63285, -23.55227), (-46.63033, -23.55238), (-46.62997, -23.55219), (-46.62913, -23.55216), (-46.62806, -23.55195), (-46.62811, -23.55149), (-46.62873, -23.55063), (-46.62959, -23.54878), (-46.63045, -23.54776), (-46.63097, -23.54785), (-46.63144, -23.54804), (-46.63190, -23.54849), (-46.63228, -23.54905), (-46.63255, -23.54964), (-46.63264, -23.55103), (-46.63272, -23.55149)]
+# Red no more: the blocks at Conceição station. Drawn by Gigico in green on 22 Dec 2026 and laid here on the streets nearest to it.
+# It also takes the strip between Parque Lina e Paulo Raia and the avenue, which would be left as a thin arm.
+NOT_RED = [(-46.64407, -23.63576), (-46.64420, -23.63520), (-46.64450, -23.63500), (-46.64512, -23.63452), (-46.64549, -23.63424), (-46.64579, -23.63397), (-46.64610, -23.63393), (-46.64637, -23.63410), (-46.64652, -23.63331), (-46.64656, -23.63272), (-46.64650, -23.63196), (-46.64573, -23.63165), (-46.64388, -23.63283), (-46.64142, -23.63396), (-46.64080, -23.63481), (-46.64117, -23.63673), (-46.64176, -23.63671), (-46.64210, -23.63670), (-46.64265, -23.63701), (-46.64327, -23.63681), (-46.64370, -23.63673), (-46.64376, -23.63616), (-46.64404, -23.63617)]
 CENSUS = "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/setores/shp/UF/SP_setores_CD2022.zip"
 
 FINE = [
@@ -196,6 +199,7 @@ def main(outlines=None):
     red, water = red_areas()
     red = [p for g in red for p in parts(g, 60000)]
     parks = [metres(Polygon(PARKS["Parque do Carmo"])), metres(Polygon(PARKS["Parque Lina e Paulo Raia"]))]
+    cut = metres(Polygon(NOT_RED))
 
     fine = metres(unary_union([Polygon(corners) for corners in FINE]))
     yellow = [metres(Polygon(corners)) for corners in YELLOW_ZONES.values()]
@@ -207,12 +211,12 @@ def main(outlines=None):
     yellow = parts(close(unary_union(yellow), 20))
 
     # Move every edge to the roads. A park keeps its own edge where it has one.
-    load(set().union(*(tiles_near(g, REACH) for g in [*red, *yellow, *parks[:1]])))
+    load(set().union(*(tiles_near(g, REACH) for g in [*red, *yellow, *parks[:1], cut])))
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        carmo, *moved = pool.map(follow, [parks[0], *red, *yellow])
+        carmo, cut, *moved = pool.map(follow, [parks[0], cut, *red, *yellow])
     red, yellow = moved[:len(red)], moved[len(red):]
     unpainted = unary_union([carmo, parks[1], water])
-    red = close(unary_union(red), 20).difference(unpainted)
+    red = close(unary_union(red), 20).difference(unary_union([unpainted, cut]))
     yellow = close(unary_union(yellow), 20).difference(unary_union([red, water]))
     red, yellow = (g.buffer(-20, join_style=2).buffer(20, join_style=2) for g in (red, yellow))   # no strips under 40 metres
     data = {"red": [{"shape": coordinates(p)} for p in parts(red, 60000)], "yellow": [{"shape": coordinates(p)} for p in parts(yellow, 30000)]}
