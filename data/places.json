@@ -345,7 +345,7 @@
   "rating": 2,
   "price": "R$ 140–160",
   "price_usd": "US$ 10–50",
-  "review": "Totally overpriced restaurant. We ordered a seafood plate that came in late (~40 minutes of wait), a bit cold and with bland flavours and texture. The only thing that saved our experience was the beach view, which was stunning.",
+  "review": "Totally overpriced restaurant. We ordered a seafood plate that came in late (~40 minutes of wait), cold and with bland flavours and texture. The only thing that saved our experience was the beach view, which was stunning.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -500,10 +500,10 @@
   "lat": -23.552396,
   "lng": -46.6030333,
   "visited": true,
-  "rating": 3,
+  "rating": 5,
   "price": "",
   "price_usd": "",
-  "review": "",
+  "review": "One of the best Rice & Beans in town. I always order the milanese steak.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -545,10 +545,10 @@
   "lat": -23.5661915,
   "lng": -46.6529773,
   "visited": true,
-  "rating": 3,
+  "rating": 5,
   "price": "R$ 80–100",
   "price_usd": "US$ 10–50",
-  "review": "Recently revisited the restaurant at this new house because of a picanha donburi they were making. The ambiance is similar from the previous place, with the machine at the door where you choose what you get. The food itself was pale - a sad, plain, heterogeneously cooked rice accompanied by an ok picanha and a bit of kimchi. The price was totally not worth it. The chef was also scolding his crew, which helped to tune down the mood. If you go there, stick to the lamen.",
+  "review": "A quite nice place to eat ramen. Their main dish is the black oil ramen that tastes like garlic. The price is decent for the amount of food coming. Wait time can get ridiculous.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -570,7 +570,7 @@
   "rating": 3,
   "price": "",
   "price_usd": "",
-  "review": "",
+  "review": "Super expensive meat that's not necessarily great. For the amount of food coming (sides are paid separately) you're better off to a Rodízio place.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -612,7 +612,7 @@
   "rating": 3,
   "price": "",
   "price_usd": "",
-  "review": "Very expensive açai, and has nothing special to it",
+  "review": "Very expensive açai that has nothing special to it.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -675,10 +675,10 @@
   "lat": -23.5561273,
   "lng": -46.6601218,
   "visited": true,
-  "rating": 3,
+  "rating": 4,
   "price": "",
   "price_usd": "",
-  "review": "",
+  "review": "A huge bakery that has literally every possible food option. You can eat pizzas, burgers, sandwiches, desserts, ice creams, standard meals, etc. They are one of the few places in São Paulo operating 24/7. Queues can get ridiculous; besides the high prices, this is the only downside here.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -1660,7 +1660,7 @@
   "rating": 2,
   "price": "R$ 60–80",
   "price_usd": "US$ 10–50",
-  "review": "",
+  "review": "I've had a Parmegiana fillet here. It was one of the worst I've ever had. It came in hard, fries not fried, cold rice. This place actually gets packed, but not to eat, it's to drink.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -1976,7 +1976,7 @@
   "lat": -23.5576725,
   "lng": -46.6362213,
   "visited": true,
-  "rating": 2,
+  "rating": 3,
   "price": "",
   "price_usd": "",
   "review": "Food was good, but nothing out of the usual. Service took too long to arrive and was clunky when it did. Price was high for the amount of food, but the concept is more of a full course, so if you don't mind eating less, that's not a problem.",
@@ -2317,7 +2317,7 @@
   "rating": 1,
   "price": "",
   "price_usd": "",
-  "review": "",
+  "review": "The worst kilo I've had in my life.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -2899,7 +2899,7 @@
   "rating": 4,
   "price": "R$ 180–200",
   "price_usd": "US$ 10–50",
-  "review": "Fui ao Gatto Figa em Setembro 2026\nPedi uma pizza sugestao do mes. Tinha um recheio cujos ingredientes soavam bem no papel, mas nao ornaram muito na execuçao e a pizza ficou com um gosto que lembrava molho bolonhesa. A massa, em contrapartida, estava otima. O Moscow Mule fake era bom. O mousse de pistache deixou a desejar, com pouquissimo gosto se pistache (esperado de sobremesas desse tipo, mas pelo preço, pensei que veria algo diferente). Tudo deu 190 reais.\nO atendimento foi cordial, oportuno e pontual. A mesa em que fiquei estava bem bamba, precisei segura-la com as pernas pra poder cortar a pizza. Voltaria para provar algum recheio mais solido e o tiramisu.",
+  "review": "I went to Gatto Figa in September 2026.\nI ordered the pizza of the month. The filling had ingredients that sounded good on paper, but they didn't come together well, and the pizza ended up with a taste that reminded me of bolognese sauce. The dough, on the other hand, was great. The alcohol-free Moscow Mule was good. The pistachio mousse left something to be desired, with very little pistachio flavor (expected from desserts like this, but for the price I thought I'd see something different). Everything came to 190 reais.\nThe service was friendly, timely and punctual. The table I sat at was quite wobbly, and I had to hold it with my legs to be able to cut the pizza. I'd come back to try a more solid filling and the tiramisu.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -3150,7 +3150,7 @@
   "rating": 5,
   "price": "",
   "price_usd": "",
-  "review": "Great place to eat lamen. The one in the photo is the vegetarian. It has a very thick, but not too heavy broth. I also ate a Bao, which was good, but too little. Place was nice, with good temperature. The menu was very extense. Prices were kinda standard.",
+  "review": "Great place to eat ramen. The one in the photo is the vegetarian. It has a very thick, but not too heavy broth. I also ate a Bao, which was good, but too little. Place was nice, with good temperature. The menu was very extense. Prices were kinda standard.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -3512,7 +3512,7 @@
   "url": "https://www.google.com/maps/place/Jiquitaia/@-23.5762365,-46.6458279,17z/data=!4m5!3m4!1s0x94ce59ccc605a509:0x3d07d0a16077ef40!8m2!3d-23.5762365!4d-46.6458279"
  },
  {
-  "name": "Jojo Lamen",
+  "name": "Jojo ramen",
   "address": "R. Dr. Rafael de Barros, 262, São Paulo, 04003-041",
   "lat": -23.5726795,
   "lng": -46.6468668,
@@ -3564,7 +3564,7 @@
   "rating": 3,
   "price": "",
   "price_usd": "",
-  "review": "",
+  "review": "German restaurant that's very traditional. I came in early, around 11:30, and the house was empty, and with a dim lighting, the ambiance was quite depressing. Service was kinda clunky. The plates were far from good: fried stuff came very oily and meat came saltless.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -3632,7 +3632,7 @@
   "rating": 2,
   "price": "",
   "price_usd": "",
-  "review": "The chicken was good, although not to the taste of my girlfriend. There was no air conditioner turned on, so the ambient was very hot. The blue curaçao drink had too much ice and little soda. I had to get the orders at the balcony and there was no slate to help take it to the table.",
+  "review": "The chicken was OK, although not to the taste of my girlfriend. There was no air conditioner turned on, so the ambient was very hot. The blue curaçao drink had too much ice and little soda. I had to get the orders at the balcony and there was no slate to help take it to the table.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4102,7 +4102,7 @@
   "rating": 5,
   "price": "R$ 180–200",
   "price_usd": "US$ 10–50",
-  "review": "Fui ao Lobozo em Setembro de 2026\nSentei no balcão, sem espera, sozinho.\nO atendimento foi extremamente cordial e amigável, e sentar de frente pra cozinha foi legal pra ver os preparos. Pedi um jiló de entrada, uma feijoada, um suco de cambuci e uma tarta basca. Estava tudo maravilhoso, super bem executado, com boa mistura de textura e sabores. No prato principal, as guarnicoes acabaram cedo e a feijoada virou so feijao; o chef viu e perguntou se eu queria mais guarnição, o que denota o cuidado da casa para com o cliente.\nNota especial para o equilibrio da feijoada, que nao era super pesada; a farofa era bem saborosa tambem. A tarta estava espetacular. Se eu puder indicat uma coisa para melhorar, seria o suco, um pouco espesso demais.\nA conta toda saiu 196 reais.\nVoltaria todo dia pra comer aqui se pudesse.",
+  "review": "I went to Lobozó in September 2026.\nI sat at the counter, with no wait, on my own.\nThe service was extremely friendly and warm, and sitting in front of the kitchen was a nice way to watch the dishes being prepared. I ordered a jiló (scarlet eggplant) starter, a feijoada, a cambuci juice and a Basque cheesecake. Everything was wonderful, very well executed, with a good mix of textures and flavors. In the main dish, the sides ran out early and the feijoada became just beans; the chef noticed and asked if I wanted more sides, which shows how much the house cares for its customers.\nA special mention for the balance of the feijoada, which wasn't too heavy; the farofa was very tasty too. The cheesecake was spectacular. If I could point out one thing to improve, it would be the juice, which was a bit too thick.\nThe whole bill came to 196 reais.\nI'd come back to eat here every day if I could.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4191,7 +4191,7 @@
   "rating": 4,
   "price": "R$ 200+",
   "price_usd": "US$ 35+",
-  "review": "Na minha ida ao madê, pedimos 2 entradas - ostras e um pãozinho árabe com humus, 1 prato principal (o peixe cozido na pedra de sal) e uma sobremesa - o sorvete de cará. Nada estava ruim - o sorvete e as ostras, estavam estupendos. O prato principal, porém, decepcionou - pelo alto preço, esperava uma qualidade maior. O peixe, apesar de desmanchando, veio excepcionalmente salgado e em pouca quantidade. A conta saiu cara perto do que tivemos de experiência. Voltarei para experimentar outros pratos.",
+  "review": "On my visit to Madê, we ordered 2 starters - oysters and a small Arabic bread with hummus, 1 main dish (the fish cooked on a salt stone) and a dessert - the cará (yam) ice cream. Nothing was bad - the ice cream and the oysters were stupendous. The main dish, however, was disappointing - for the high price, I expected better quality. The fish, despite falling apart nicely, came exceptionally salty and in a small amount. The bill was expensive for the experience we had. I'll come back to try other dishes.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4479,7 +4479,7 @@
   "rating": 4,
   "price": "",
   "price_usd": "",
-  "review": "Great place to eat lamen in Liberdade, São Paulo downtown. It has some waiting lines though. Menu is very varied and has something that will appeal to your tongue. I asked a Gyudon Domburi and it was great, even came with a broth and some fruits. Also asked a pear with red fruits + ice cream + jellies, it was delicious. The only let down is the waiting line, which is very common during weekends.",
+  "review": "Great place to eat ramen in Liberdade, São Paulo downtown. It has some waiting lines though. Menu is very varied and has something that will appeal to your tongue. I asked a Gyudon Domburi and it was great, even came with a broth and some fruits. Also asked a pear with red fruits + ice cream + jellies, it was delicious. The only let down is the waiting line, which is very common during weekends.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4634,7 +4634,7 @@
   "rating": 5,
   "price": "",
   "price_usd": "",
-  "review": "Great lamen place. They also have separate houses for Bentos and Burgers. They have a decent amount of lamen and udons. They have a good ambient and the price is very fair.",
+  "review": "Great ramen place. They also have separate houses for Bentos and Burgers. They have a decent amount of ramen and udons. They have a good ambient and the price is very fair.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4736,29 +4736,6 @@
    "Pizza"
   ],
   "url": "https://www.google.com/maps/place/Nova+Veneza+Pizzaria/@-23.6245601,-46.6376622,17z/data=!4m5!3m4!1s0x94ce5b161a606831:0x7ff6412bd962e74f!8m2!3d-23.6245601!4d-46.6376622"
- },
- {
-  "name": "Nova Veneza Rodizio",
-  "address": "",
-  "lat": -23.6242662,
-  "lng": -46.6373,
-  "visited": true,
-  "rating": 3,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Brazilian",
-   "Barbecue"
-  ],
-  "dishes": [
-   "Meat"
-  ],
-  "url": "https://www.google.com/maps/search/Nova%20Veneza%20Rodizio/@-23.624266,-46.637300,18z"
  },
  {
   "name": "O Gato Que Ri",
@@ -5596,7 +5573,7 @@
   "rating": 3,
   "price": "R$ 120–140",
   "price_usd": "US$ 10–50",
-  "review": "Comi no ague kazu em setembro de 2026. Pedi um takoyaki, um donburi e uma coca zero. A conta deu 136 reais, um pouco salgado pra qualidade dos pratos.\nO Takoyaki estava executado de maneira estranha. A massa um pouco dura, bem comp pedaços do recheio que estavam borrachudos. Havia um retrogosto pungente de fritura. Pouco molho tarê pro meu gosto.\nO donburi estava ok. A carne estava soltando um pouco do empanamento, mas nada de outro mundo. Pro meu gosto, faltou gengibre e sal no gohan.\nNum geral, não voltaria.",
+  "review": "I ate at Ague Kazu in September 2026. I ordered a takoyaki, a donburi and a Coke Zero. The bill came to 136 reais, a bit pricey for the quality of the dishes.\nThe takoyaki was made in a strange way. The dough was a bit hard, with pieces of filling that were rubbery. There was a pungent aftertaste of frying. Too little tare sauce for my taste.\nThe donburi was OK. The meat was losing a bit of its breading, but nothing major. For my taste, the gohan (rice) lacked ginger and salt.\nOverall, I wouldn't come back.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -5971,7 +5948,7 @@
   "rating": 2,
   "price": "",
   "price_usd": "",
-  "review": "",
+  "review": "I had a kilo plate here. The food was entirely veggie but the quality was subpar. I wouldn't come back.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -6148,7 +6125,7 @@
   "rating": 5,
   "price": "R$ 40–60",
   "price_usd": "US$ 0–10",
-  "review": "Good oriental food. This restaurant doesn't serve lamen, only udon. Their udon was great and very complete. The soup was very soft and had not the strong flavour of Miso or any other. Ambient was also good and the AC was working well. Cost was actually cheaper than the average, which was great. Waiting time was a bit long, butt bearable.",
+  "review": "Good oriental food. This restaurant doesn't serve ramen, only udon. Their udon was great and very complete. The soup was very soft and had not the strong flavour of Miso or any other. Ambient was also good and the AC was working well. Cost was actually cheaper than the average, which was great. Waiting time was a bit long, butt bearable.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -6170,7 +6147,7 @@
   "rating": 3,
   "price": "R$ 80–100",
   "price_usd": "US$ 10–50",
-  "review": "Não tive uma experiência boa no Tamashii. Meu lamen veio cozido de maneira desigual - partes mais duras, partes totalmente moles. Os toppings e o caldo estavam bons. O prato demorou cerca de 50 minutos para chegar. Definitivamente não valeu o alto preço pago.",
+  "review": "I didn't have a good experience at Tamashii. My ramen came unevenly cooked - some parts harder, others completely soft. The toppings and the broth were good. The dish took about 50 minutes to arrive. It was definitely not worth the high price I paid.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
