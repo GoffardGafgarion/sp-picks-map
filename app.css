@@ -6,6 +6,8 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #4c8bf5;outline-offset:2px}
 h1:focus{outline:none}
+/* The page title for search engines and screen readers */
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #map{position:fixed;inset:0}
 
 /* Search bar */
