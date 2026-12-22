@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=18">
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body class="has-topic">
 <div id="map"></div>
@@ -22,10 +22,10 @@
 <h1>Bookstores in São Paulo</h1>
 <p>2 bookstores I&#x27;ve been to.</p>
 <ol>
-<li><h2><button type="button" data-url="https://maps.app.goo.gl/Jdwf5MMJi8AAkers9">Livraria Martins Fontes</button></h2>
+<li><h2><a href="places/livraria-martins-fontes" data-url="https://maps.app.goo.gl/Jdwf5MMJi8AAkers9">Livraria Martins Fontes</a></h2>
 <p><span class="badge went">I went</span><span role="img" aria-label="5 of 5 stars">★★★★★</span></p>
 <p class="dim">Avenida Paulista, 509, São Paulo, 01311-000</p></li>
-<li><h2><button type="button" data-url="https://www.google.com/maps/place/Livraria+da+Travessa/@-23.565857,-46.682935,17z/data=!4m5!3m4!1s0x94ce572d94233575:0xac043ea588d47e1a!8m2!3d-23.565857!4d-46.682935">Livraria da Travessa</button></h2>
+<li><h2><a href="places/livraria-da-travessa" data-url="https://www.google.com/maps/place/Livraria+da+Travessa/@-23.565857,-46.682935,17z/data=!4m5!3m4!1s0x94ce572d94233575:0xac043ea588d47e1a!8m2!3d-23.565857!4d-46.682935">Livraria da Travessa</a></h2>
 <p><span class="badge went">I went</span><span role="img" aria-label="5 of 5 stars">★★★★★</span></p>
 <p>Nice space that sell common and not so common books. It has some desks to see at its storefront and also in its back. The space ambiance is nice and you can find a lot of books you&#x27;d expect from a cult library.</p>
 <p class="dim">R. dos Pinheiros, 513 - Pinheiros, São Paulo - SP, 05422-010</p></li>
@@ -33,6 +33,7 @@
 <nav aria-label="More lists"><a href="./">All places on the map</a><a href="restaurants">Restaurants</a><a href="museums">Museums</a><a href="parks">Parks</a><a href="landmarks">Landmarks</a><a href="shopping">Shopping</a><a href="malls">Malls</a><a href="stadiums">Stadiums</a><a href="samba-schools">Samba schools</a><a href="hikes">Hikes</a><a href="day-trips">Day trips</a></nav>
 </div>
 </main>
+<svg hidden><symbol id="directions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.900 2.500a1.600 1.600 0 0 1 2.200 0l8.400 8.400a1.600 1.600 0 0 1 0 2.200l-8.400 8.400a1.600 1.600 0 0 1-2.200 0l-8.400-8.400a1.600 1.600 0 0 1 0-2.200z"/><path d="M9 15v-2.500a1.500 1.500 0 0 1 1.500-1.500H15M12.800 8.500L15.300 11l-2.500 2.500"/></symbol></svg>
 
 <header id="bar">
   <button id="trip" type="button" aria-label="Change your search">
@@ -122,6 +123,6 @@
 <script src="pins.js?v=9"></script>
 <script src="transit.js?v=3"></script>
 <script src="areas.js?v=6"></script>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
