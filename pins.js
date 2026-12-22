@@ -28,7 +28,7 @@ const PINS=(()=>{
   // Solid colour when visited, white with a dashed edge when not. `food` is a restaurant type from food.js.
   const pin=(c,went,food,w=44)=>`<svg class="full" width="${w}" height="${w*54/44}" viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52.500C18 45 2 37 2 22a20 20 0 0 1 40 0c0 15-16 23-20 30.500z" ${went?`fill="${color(c)}" stroke="#fff" stroke-width="2"`:`fill="#fff" stroke="${color(c)}" stroke-width="2.5" stroke-dasharray="5 3.5"`}/>${ART[c]?`<use href="#${id(food?"food "+food:c)}" x="6" y="6" width="32" height="32"/>`:`<circle cx="22" cy="22" r="8" fill="${went?"#fff":OTHER}"/>`}</svg>`;
   // The drawing alone in its circle, for buttons.
-  const icon=(c,food)=>`<svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#${id(food?"food "+food:c)}" width="40" height="40"/></svg>`;
+  const icon=c=>`<svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><use href="#${id(c)}" width="40" height="40"/></svg>`;
   const dot=(c,went)=>`<svg class="dot" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" ${went?`fill="${color(c)}" stroke="#fff"`:`fill="#fff" stroke="${color(c)}"`} stroke-width="2"/></svg>`;
   return {categories:Object.keys(ART),pin,icon,dot};
 })();
