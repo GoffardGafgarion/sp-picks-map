@@ -53,6 +53,7 @@ h1:focus{outline:none}
 #topic a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
 #topic nav{display:flex;flex-wrap:wrap;column-gap:20px;padding-top:12px;border-top:1px solid var(--line)}
 @media (max-width:719px){
+  #topic-close{display:none}
   body:not(.list-open) #topic:not(.dragging){transform:translateY(calc(100% - 44px - env(safe-area-inset-bottom)))}
   body:not(.list-open) #topic:not(.dragging) #topic-body{visibility:hidden;transition:visibility 0s .25s}
   #topic.dragging{transition:none}
@@ -64,9 +65,15 @@ h1:focus{outline:none}
 @media (min-width:720px){
   #topic{top:0;right:auto;width:360px;height:auto;box-shadow:0 0 10px #0002}
   #topic-body{padding-top:24px;border-radius:0}
-  #topic-toggle,.has-topic #count{display:none}
-  .has-topic #map,.has-topic #picking{left:360px}
-  .has-topic #bar,.has-topic #switches{left:372px}
+  #topic-close{float:right;margin:-10px -12px 0 8px}
+  .has-topic:not(.list-closed) #topic-toggle,.has-topic:not(.list-closed) #count{display:none}
+  .has-topic:not(.list-closed) #map,.has-topic:not(.list-closed) #picking{left:360px}
+  .has-topic:not(.list-closed) #bar,.has-topic:not(.list-closed) #switches{left:372px}
+  /* Closed: the map fills the screen, and a small arrow on the left brings the list back */
+  .list-closed #topic{width:44px;box-shadow:none}
+  .list-closed #topic-body{display:none}
+  .list-closed #topic-toggle{width:44px;height:72px;margin:auto 0;border-radius:0 16px 16px 0}
+  .list-closed #topic-toggle svg{transform:rotate(90deg)}
 }
 @media (prefers-reduced-motion:reduce){#topic,#topic-toggle svg{transition:none}}
 
