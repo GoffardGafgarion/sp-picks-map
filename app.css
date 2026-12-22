@@ -20,7 +20,18 @@ h1:focus{outline:none}
 #count:empty,.has-popup #count{display:none}
 #picking{position:fixed;z-index:3;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;max-width:560px;margin:auto;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:16px;padding:6px 8px 6px 20px;font-weight:600}
 #picking .link{color:#fff}
-.is-picking #bar,.is-picking #count,.is-picking .pin{display:none}
+.is-picking #areas-box,.is-picking #bar,.is-picking #count,.is-picking .pin{display:none}
+
+/* Areas to avoid */
+#areas-box{position:fixed;z-index:2;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+@media (max-width:719px){#areas-box{bottom:calc(46px + env(safe-area-inset-bottom))}}
+#areas{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 10px #0002;font-weight:600}
+#areas[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#areas-key{margin:0;padding:8px 14px;border-radius:12px;background:#fffffff0;font-size:14px;line-height:1.6}
+#areas-key span{display:flex;align-items:center;gap:8px}
+#areas-key span::before{content:"";width:16px;height:16px;border-radius:4px}
+#areas-key .red::before{background:#e5322d66;border:1px solid #c4201b}
+#areas-key .yellow::before{background:#f5c40059;border:1px solid #c79a00}
 
 /* Pins: the best matches get a full pin, the rest a dot until you zoom in */
 .pin{width:0;height:0}
