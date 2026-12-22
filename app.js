@@ -6,16 +6,16 @@
   const SIZE={5:[54,16],4:[46,14],3:[38,12],2:[32,10],1:[28,9]};
   const RIDES={metro:"metro and train",car:"Uber or taxi",walk:"on foot"};
   const STORE="sp-picks.search.v1";
-  const SP_BOX="-47.0,-23.3,-46.3,-23.85";
+  const SP_BOX="-47.0,-23.85,-46.3,-23.3";
 
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const blank=()=>({types:[],budget:null,from:null,to:null,noDates:false,stay:null,rides:[],seen:"all",cuisines:[]});
+  const blank=()=>({types:[],budget:null,stay:null,rides:[],seen:"all",cuisines:[]});
   const copy=o=>JSON.parse(JSON.stringify(o));
   const toggle=(list,v)=>list.includes(v)?list.filter(x=>x!==v):[...list,v];
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));return s&&Array.isArray(s.types)?{...blank(),...s}:null}catch{return null}}
+  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates"])delete s[k];/* saved while the questions still asked for dates */return {...blank(),...s}}catch{return null}}
   function save(){try{localStorage.setItem(STORE,JSON.stringify(search))}catch{/* private mode: the search just isn't remembered */}}
 
   const saved=load();
@@ -176,14 +176,10 @@
 
   /* ---------- Search bar ---------- */
 
-  const day=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
-  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  const short=s=>day(s).toLocaleDateString("en-US",{month:"short",day:"numeric"});
-  const datesText=s=>s.from?(s.to&&s.to!==s.from?`${short(s.from)} – ${short(s.to)}`:short(s.from)):"";
   function paintBar(){
     const s=search,extra=(s.seen!=="all")+s.cuisines.length+!!s.budget;
     $("trip-types").textContent=s.types.length?s.types.join(", "):"All places";
-    $("trip-more").textContent=[datesText(s)||"Any dates",s.stay?`Near ${s.stay.label}`:"Anywhere in São Paulo"].join(" · ");
+    $("trip-more").textContent=s.stay?`Near ${s.stay.label}`:"Anywhere in São Paulo";
     $("filter-count").hidden=!extra;$("filter-count").textContent=extra;
     $("count").textContent=shown.length?`${shown.length} ${shown.length===1?"place":"places"}`:"No places match. Try fewer filters.";
   }
@@ -202,19 +198,19 @@
 
   const STEPS=[
     ["What are you looking for?","Pick one or more."],
-    ["When are you coming?","Dates and budget are optional."],
+    ["What's your budget?","Optional. In US$, per person, per activity."],
     ["Where will you stay?","Optional. Places nearby or easy to reach come first."]
   ];
-  let step=0,first=false,month=0;
+  let step=0,first=false;
   const ask=$("ask");
   function openAsk(isFirst=false){
-    first=isFirst;draft=copy(search);step=0;month=0;
-    if(draft.from){const a=day(draft.from),n=new Date();month=Math.max(0,(a.getFullYear()-n.getFullYear())*12+a.getMonth()-n.getMonth())}
+    first=isFirst;draft=copy(search);step=0;
     $("stay-q").value="";
     $("ask-close").hidden=first;
     popup?.remove();paintAsk();ask.showModal();$("ask-title").focus();
   }
   function paintAsk(){
+    stopSearch();
     $("ask-step").textContent=`Question ${step+1} of 3`;
     [$("ask-title").textContent,$("ask-sub").textContent]=STEPS[step];
     for(const s of ask.querySelectorAll("[data-step]"))s.hidden=+s.dataset.step!==step;
@@ -224,7 +220,7 @@
       box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${PINS.icon(t)}<span>${esc(t)}</span></button>`).join("");
       box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintNext()};
     }
-    if(step===1){paintCal();budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])}
+    if(step===1)budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])
     if(step===2){paintStay();for(const c of ask.querySelectorAll("[data-ride]"))c.checked=draft.rides.includes(c.dataset.ride)}
     paintNext();
     ask.querySelector(".body").scrollTop=0;
@@ -238,44 +234,17 @@
   $("ask-next").addEventListener("click",()=>go(step+1));
   $("ask-back").addEventListener("click",()=>go(step-1));
   $("ask-skip").addEventListener("click",()=>{
-    if(step===1)Object.assign(draft,{from:null,to:null,noDates:false,budget:null});
+    if(step===1)draft.budget=null;
     if(step===2)Object.assign(draft,{stay:null,rides:[]});
     go(step+1);
   });
   $("ask-close").addEventListener("click",()=>ask.close());
   ask.addEventListener("cancel",e=>{if(first)e.preventDefault()});
   // Browsers let a second Esc through even when cancel is prevented.
-  ask.addEventListener("close",()=>{if(first&&!picking&&!ask.open)ask.showModal()});
+  ask.addEventListener("close",()=>{stopSearch();if(first&&!picking&&!ask.open)ask.showModal()});
   closeOnBackdrop(ask,()=>!first);
   $("trip").addEventListener("click",()=>types.length&&openAsk());
   for(const c of ask.querySelectorAll("[data-ride]"))c.addEventListener("change",()=>{draft.rides=toggle(draft.rides,c.dataset.ride)});
-
-  // Dates
-  function paintCal(){
-    const now=new Date(),today=iso(now);
-    $("cal").innerHTML=[0,1].map(i=>{
-      const m=new Date(now.getFullYear(),now.getMonth()+month+i,1),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
-      let h="";
-      for(let d=1;d<=days;d++){
-        const date=new Date(m.getFullYear(),m.getMonth(),d),k=iso(date);
-        const end=k===draft.from||k===draft.to,mid=draft.to&&k>draft.from&&k<draft.to;
-        h+=`<button type="button" data-d="${k}" class="${end?"end":mid?"mid":""}" aria-pressed="${end||!!mid}" aria-label="${date.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}" ${k<today?"disabled":""} ${d===1?`style="grid-column-start:${m.getDay()+1}"`:""}>${d}</button>`;
-      }
-      return `<div class="month"><b>${m.toLocaleDateString("en-US",{month:"long",year:"numeric"})}</b><div class="grid">${["Su","Mo","Tu","We","Th","Fr","Sa"].map(x=>`<span aria-hidden="true">${x}</span>`).join("")}${h}</div></div>`;
-    }).join("");
-    $("cal-range").textContent=draft.from?(draft.to?datesText(draft):`${short(draft.from)} – pick the last day`):"Pick your first day";
-    $("cal-prev").disabled=month===0;$("cal-next").disabled=month>=17;
-    $("no-dates").checked=draft.noDates;
-  }
-  $("cal").addEventListener("click",e=>{
-    const k=e.target.closest("button")?.dataset.d;if(!k)return;
-    if(!draft.from||draft.to||k<draft.from)Object.assign(draft,{from:k,to:null});else draft.to=k;
-    draft.noDates=false;paintCal();
-    $("cal").querySelector(`[data-d="${k}"]`)?.focus();
-  });
-  $("cal-prev").addEventListener("click",()=>{month--;paintCal()});
-  $("cal-next").addEventListener("click",()=>{month++;paintCal()});
-  $("no-dates").addEventListener("change",e=>{Object.assign(draft,{noDates:e.target.checked,from:null,to:null});paintCal()});
 
   // Stay
   // While search results are listed, they take the place of the fields below, so the screen never scrolls.
@@ -309,25 +278,37 @@
     }catch{/* keep the neutral label; the next visit tries again */}
   }
   const stayText=s=>`<span><b>${esc(s.label)}</b>${s.address?`<small>${esc(s.address)}</small>`:""}</span>`;
-  // One request per press of Search: OpenStreetMap's free service doesn't allow search-as-you-type.
-  let busy=false;
+  // Photon (OpenStreetMap data) searches while people type; OpenStreetMap's own Nominatim forbids that.
+  // Its free server is for occasional use, so wait for a pause in typing before asking.
+  const PAUSE=1000;
+  const fromPhoton=({properties:p,geometry:g})=>readHit({lat:g.coordinates[1],lon:g.coordinates[0],name:p.name,category:p.osm_key,display_name:p.name||p.street||p.city||"",
+    address:{road:p.street,house_number:p.housenumber,suburb:p.district||p.locality,city:p.city,postcode:p.postcode}});
+  let typing=0,asking=null;
+  function stopSearch(){clearTimeout(typing);asking?.abort();asking=null}
   async function findStay(){
+    stopSearch();
     const q=$("stay-q").value.trim(),out=$("stay-out");
-    if(!q||busy)return;
-    busy=true;listing(false);out.textContent="Searching…";
+    if(q.length<3)return;
+    const mine=asking=new AbortController(),late=setTimeout(()=>mine.abort("late"),10000);
+    listing(false);out.textContent="Searching…";
     try{
-      const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q,format:"jsonv2",limit:4,addressdetails:1,bounded:1,viewbox:SP_BOX,countrycodes:"br","accept-language":"en"}),{signal:AbortSignal.timeout(10000)});
+      const url="https://photon.komoot.io/api/?"+new URLSearchParams({q,limit:4,lang:"en",bbox:SP_BOX,lat:-23.56,lon:-46.65}),request=()=>fetch(url,{signal:mine.signal});
+      const r=await request().catch(e=>{if(mine.signal.aborted)throw e;return request()});   // one more try if the connection drops
       if(!r.ok)throw new Error(r.status);
-      const hits=(await r.json()).map(readHit).filter((h,i,l)=>l.findIndex(o=>o.label===h.label&&o.address===h.address)===i);
+      const hits=(await r.json()).features.map(fromPhoton).filter((h,i,l)=>l.findIndex(o=>o.label===h.label&&o.address===h.address)===i);
+      if(asking!==mine)return;
       if(!hits.length){out.textContent="Nothing found in São Paulo. Try the street or neighborhood, or choose on the map.";return}
       out.innerHTML=hits.map((h,i)=>`<button type="button" class="hit" data-i="${i}">${stayText(h)}</button>`).join("");
       listing(true);
-      out.onclick=e=>{const b=e.target.closest(".hit");if(!b)return;out.onclick=null;
+      out.onclick=e=>{const b=e.target.closest(".hit");if(!b)return;out.onclick=null;stopSearch();
         draft.stay=hits[b.dataset.i];paintStay()};
-    }catch{out.textContent="The search isn't answering. Try again, or choose on the map."}
-    finally{busy=false}
+    }catch{if(asking===mine)out.textContent="The search isn't answering. Press Enter to try again, or choose on the map."}
+    finally{clearTimeout(late)}
   }
-  $("stay-go").addEventListener("click",findStay);
+  $("stay-q").addEventListener("input",()=>{
+    stopSearch();
+    if($("stay-q").value.trim().length<3)paintStay();else typing=setTimeout(findStay,PAUSE);
+  });
   $("stay-q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findStay()}});
   let picking=false;
   function pick(on){picking=on;document.body.classList.toggle("is-picking",on);$("picking").hidden=!on;if(on)ask.close();else{paintAsk();ask.showModal()}}

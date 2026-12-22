@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=10">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body>
 <div id="map"></div>
@@ -48,24 +48,13 @@
       </section>
 
       <section data-step="1">
-        <div class="cal-nav">
-          <button id="cal-prev" type="button" aria-label="Earlier months">‹</button>
-          <span id="cal-range" role="status"></span>
-          <button id="cal-next" type="button" aria-label="Later months">›</button>
-        </div>
-        <div id="cal"></div>
-        <label class="check"><input type="checkbox" id="no-dates"> I don't know for now</label>
-        <h2>Budget in US$, per person, per activity</h2>
         <div id="ask-budget" class="chips one-row"></div>
-        <p class="note">Your dates don't change the map yet. Places without a listed price stay on it.</p>
+        <p class="note">Places without a listed price stay on the map.</p>
       </section>
 
       <section data-step="2">
         <label for="stay-q"><b>Hotel, address or neighborhood</b></label>
-        <div class="search">
-          <input id="stay-q" type="text" autocomplete="off" enterkeyhint="search" placeholder="Vila Madalena">
-          <button id="stay-go" type="button">Search</button>
-        </div>
+        <input id="stay-q" type="text" autocomplete="off" enterkeyhint="search" placeholder="Vila Madalena">
         <div id="stay-out" role="status"></div>
         <button id="stay-map" type="button" class="link">Choose on the map instead</button>
         <fieldset id="rides">
@@ -74,7 +63,7 @@
           <label class="check"><input type="checkbox" data-ride="car"> Uber or taxi</label>
           <label class="check"><input type="checkbox" data-ride="walk"> On foot</label>
         </fieldset>
-        <p class="note" id="stay-note">Searches go to OpenStreetMap. Your answers are saved only in this browser.</p>
+        <p class="note" id="stay-note">Searches go to Photon, an OpenStreetMap search service. Your answers are saved only in this browser.</p>
       </section>
     </div>
     <div class="foot">
@@ -110,6 +99,6 @@
 <script src="pins.js?v=8"></script>
 <script src="transit.js?v=2"></script>
 <script src="areas.js?v=6"></script>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
