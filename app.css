@@ -104,9 +104,7 @@ h1:focus{outline:none}
 fieldset{border:0;margin:4px 0 0;padding:0}
 legend{padding:0;font-weight:700}
 #rides .check{display:inline-flex;margin-right:24px}
-.search{display:flex;gap:8px;margin-top:8px}
-.search input{flex:1;height:48px;padding:0 14px;border:1px solid #8a8f95;border-radius:12px}
-.search button{flex:none;padding:0 16px;border:1px solid var(--ink);border-radius:12px;background:#fff;font-weight:700}
+#stay-q{display:block;width:100%;margin-top:8px;height:48px;padding:0 14px;border:1px solid #8a8f95;border-radius:12px}
 #stay-out{margin-top:8px}
 #stay-out button.hit{display:block;width:100%;min-height:48px;padding:4px 0;line-height:1.3;text-align:left;border:0;border-bottom:1px solid var(--line);background:none}
 #stay-out .set .link{flex:none}

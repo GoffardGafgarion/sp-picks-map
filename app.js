@@ -6,7 +6,7 @@
   const SIZE={5:[54,16],4:[46,14],3:[38,12],2:[32,10],1:[28,9]};
   const RIDES={metro:"metro and train",car:"Uber or taxi",walk:"on foot"};
   const STORE="sp-picks.search.v1";
-  const SP_BOX="-47.0,-23.3,-46.3,-23.85";
+  const SP_BOX="-47.0,-23.85,-46.3,-23.3";
 
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -210,6 +210,7 @@
     popup?.remove();paintAsk();ask.showModal();$("ask-title").focus();
   }
   function paintAsk(){
+    stopSearch();
     $("ask-step").textContent=`Question ${step+1} of 3`;
     [$("ask-title").textContent,$("ask-sub").textContent]=STEPS[step];
     for(const s of ask.querySelectorAll("[data-step]"))s.hidden=+s.dataset.step!==step;
@@ -240,7 +241,7 @@
   $("ask-close").addEventListener("click",()=>ask.close());
   ask.addEventListener("cancel",e=>{if(first)e.preventDefault()});
   // Browsers let a second Esc through even when cancel is prevented.
-  ask.addEventListener("close",()=>{if(first&&!picking&&!ask.open)ask.showModal()});
+  ask.addEventListener("close",()=>{stopSearch();if(first&&!picking&&!ask.open)ask.showModal()});
   closeOnBackdrop(ask,()=>!first);
   $("trip").addEventListener("click",()=>types.length&&openAsk());
   for(const c of ask.querySelectorAll("[data-ride]"))c.addEventListener("change",()=>{draft.rides=toggle(draft.rides,c.dataset.ride)});
@@ -277,25 +278,37 @@
     }catch{/* keep the neutral label; the next visit tries again */}
   }
   const stayText=s=>`<span><b>${esc(s.label)}</b>${s.address?`<small>${esc(s.address)}</small>`:""}</span>`;
-  // One request per press of Search: OpenStreetMap's free service doesn't allow search-as-you-type.
-  let busy=false;
+  // Photon (OpenStreetMap data) searches while people type; OpenStreetMap's own Nominatim forbids that.
+  // Its free server is for occasional use, so wait for a pause in typing before asking.
+  const PAUSE=1000;
+  const fromPhoton=({properties:p,geometry:g})=>readHit({lat:g.coordinates[1],lon:g.coordinates[0],name:p.name,category:p.osm_key,display_name:p.name||p.street||p.city||"",
+    address:{road:p.street,house_number:p.housenumber,suburb:p.district||p.locality,city:p.city,postcode:p.postcode}});
+  let typing=0,asking=null;
+  function stopSearch(){clearTimeout(typing);asking?.abort();asking=null}
   async function findStay(){
+    stopSearch();
     const q=$("stay-q").value.trim(),out=$("stay-out");
-    if(!q||busy)return;
-    busy=true;listing(false);out.textContent="Searching…";
+    if(q.length<3)return;
+    const mine=asking=new AbortController(),late=setTimeout(()=>mine.abort("late"),10000);
+    listing(false);out.textContent="Searching…";
     try{
-      const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q,format:"jsonv2",limit:4,addressdetails:1,bounded:1,viewbox:SP_BOX,countrycodes:"br","accept-language":"en"}),{signal:AbortSignal.timeout(10000)});
+      const url="https://photon.komoot.io/api/?"+new URLSearchParams({q,limit:4,lang:"en",bbox:SP_BOX,lat:-23.56,lon:-46.65}),request=()=>fetch(url,{signal:mine.signal});
+      const r=await request().catch(e=>{if(mine.signal.aborted)throw e;return request()});   // one more try if the connection drops
       if(!r.ok)throw new Error(r.status);
-      const hits=(await r.json()).map(readHit).filter((h,i,l)=>l.findIndex(o=>o.label===h.label&&o.address===h.address)===i);
+      const hits=(await r.json()).features.map(fromPhoton).filter((h,i,l)=>l.findIndex(o=>o.label===h.label&&o.address===h.address)===i);
+      if(asking!==mine)return;
       if(!hits.length){out.textContent="Nothing found in São Paulo. Try the street or neighborhood, or choose on the map.";return}
       out.innerHTML=hits.map((h,i)=>`<button type="button" class="hit" data-i="${i}">${stayText(h)}</button>`).join("");
       listing(true);
-      out.onclick=e=>{const b=e.target.closest(".hit");if(!b)return;out.onclick=null;
+      out.onclick=e=>{const b=e.target.closest(".hit");if(!b)return;out.onclick=null;stopSearch();
         draft.stay=hits[b.dataset.i];paintStay()};
-    }catch{out.textContent="The search isn't answering. Try again, or choose on the map."}
-    finally{busy=false}
+    }catch{if(asking===mine)out.textContent="The search isn't answering. Press Enter to try again, or choose on the map."}
+    finally{clearTimeout(late)}
   }
-  $("stay-go").addEventListener("click",findStay);
+  $("stay-q").addEventListener("input",()=>{
+    stopSearch();
+    if($("stay-q").value.trim().length<3)paintStay();else typing=setTimeout(findStay,PAUSE);
+  });
   $("stay-q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();findStay()}});
   let picking=false;
   function pick(on){picking=on;document.body.classList.toggle("is-picking",on);$("picking").hidden=!on;if(on)ask.close();else{paintAsk();ask.showModal()}}
