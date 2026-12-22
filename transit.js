@@ -37,7 +37,7 @@ const TRANSIT=(()=>{
     return {far:[...far,...stations.filter(s=>!used.has(s)).map(alone)],near:stations.flatMap(s=>(s.platforms||[s]).map(p=>alone({...s,...p})))};
   }
 
-  function draw(map,{lines,stations},km){
+  function draw(map,{lines,stations},km,button){
     const zoom=(...stops)=>["interpolate",["linear"],["zoom"],...stops];
     const data=features=>({type:"geojson",data:{type:"FeatureCollection",features}});
     for(const [id,systems] of [["metro",["metro"]],["train",["train"]],["both",["metro","train"]]])map.addImage("station-"+id,symbol(systems),{pixelRatio:SCALE});
@@ -61,6 +61,17 @@ const TRANSIT=(()=>{
         },
         paint:{"text-color":"#3c4146","text-halo-color":"#fff","text-halo-width":1.5}});
     }
+    addSwitch(map,button);
+  }
+  // On until the visitor turns it off. The choice is kept in this browser.
+  function addSwitch(map,button){
+    const KEY="sp-picks.transit",ids=["transit-edge","transit-lines","stations-far","stations-near"];
+    let on=true;
+    try{on=localStorage.getItem(KEY)!=="off"}catch{/* private mode: always starts on */}
+    const paint=()=>{button.setAttribute("aria-pressed",on);for(const id of ids)map.setLayoutProperty(id,"visibility",on?"visible":"none")};
+    button.addEventListener("click",()=>{on=!on;paint();try{localStorage.setItem(KEY,on?"on":"off")}catch{/* not remembered */}});
+    paint();
+    button.hidden=false;
   }
   return {draw};
 })();
