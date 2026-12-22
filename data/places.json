@@ -7590,25 +7590,6 @@
   "url": "https://maps.app.goo.gl/gZ43jFyrLBbscFjA8"
  },
  {
-  "name": "Shopping Garden Sul",
-  "address": "Av. dos Bandeirantes, 5900 - Planalto Paulista, São Paulo - SP, 04071-001, Brasil",
-  "lat": -23.6293284,
-  "lng": -46.6480426,
-  "visited": true,
-  "rating": 5,
-  "price": "",
-  "price_usd": "",
-  "review": "Great place full of varieties. It probably has anything you'll need to raise plants in an urban environment. It also has lots of decorations. Things are kinda pricy, and I think it suits the concept of the store. Overall good experience.",
-  "category": "Mall",
-  "categories": [
-   "Mall",
-   "Shopping"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.app.goo.gl/f7mLBgySiCRuZvtE9"
- },
- {
   "name": "Shopping Interlagos",
   "address": "Av. Interlagos, 2255 - Interlagos, São Paulo - SP, 04661-200, Brasil",
   "lat": -23.6747033,
