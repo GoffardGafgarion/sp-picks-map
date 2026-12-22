@@ -39,6 +39,17 @@
 
   if(!window.maplibregl){$("count").textContent="The map couldn't load. Check your connection and reload.";throw new Error("maplibre missing")}
   const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",center:[-46.655,-23.565],zoom:11.5,attributionControl:{compact:true}});
+  // The map credit closes 5 seconds after it can be seen, or when someone moves the map. Its "i" button opens it again.
+  const closeCredit=()=>{clearTimeout(creditTimer);document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show")};
+  let creditTimer;
+  const countCredit=()=>{
+    const cover=document.querySelector("dialog[open]");
+    if(cover)cover.addEventListener("close",()=>setTimeout(countCredit),{once:true});   // a question can hide it
+    else creditTimer=setTimeout(closeCredit,5000);
+  };
+  map.once("load",countCredit);
+  map.on("movestart",e=>{if(e.originalEvent)closeCredit()});   // dragging and pinching
+  map.on("wheel",closeCredit);
   const styled=new Promise(ok=>map.once("style.load",ok));   // lines can only be added after this
 
   /* ---------- Data ---------- */
