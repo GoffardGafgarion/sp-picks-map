@@ -34,6 +34,30 @@ h1:focus{outline:none}
 #switches svg{flex:none;width:30px;height:30px;border-radius:50%}
 #switches button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
+/* The way to the info page, above the switches on the right */
+#about-link{position:absolute;right:0;bottom:calc(100% + 8px);display:grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 10px #0002;font-weight:600;text-decoration:none;color:var(--ink);pointer-events:auto}
+
+/* Info page (/about): the author's pin on top, then one pin per section */
+.about,html:has(.about){height:auto;overflow:auto}
+.about>a.x{position:fixed;z-index:1;top:calc(12px + env(safe-area-inset-top));right:12px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0002;color:var(--ink);text-decoration:none}
+.about main{max-width:640px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+.about .me{display:block;width:128px;margin:0 auto 16px;filter:drop-shadow(0 3px 5px #0003);animation:drop .5s cubic-bezier(.3,1.5,.6,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+.about h1{margin:0 0 8px;font-size:32px;line-height:1.15;text-align:center}
+.about h1+p{text-align:center;text-wrap:balance}
+.about h2{margin:0 0 8px;font-size:20px;line-height:1.25}
+.about p{margin:0 0 12px;text-wrap:pretty}
+.about section{position:relative;margin-top:28px;padding:10px 0 0 64px}
+.about section>span{position:absolute;left:0;top:0}
+.about ul{list-style:none;margin:0 0 12px;padding:0}
+.about li{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.about li span{flex:none;width:44px;display:grid;place-items:center}
+.about li p{margin:0}
+.about a.main{display:inline-grid;place-items:center;text-decoration:none}
+.about p a:not(.main){display:inline-block;padding:10px 0;margin:-10px 0;color:inherit}
+@media(min-width:700px){.about main{padding-top:48px}.about h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.about .me{animation:none}}
+
 /* Areas to avoid: the colour key, above the switches */
 #areas-key{position:absolute;left:0;bottom:calc(100% + 8px);margin:0;padding:8px 14px;border-radius:12px;background:#fffffff0;font-size:14px;line-height:1.6}
 #areas-key span{display:flex;align-items:center;gap:8px}
