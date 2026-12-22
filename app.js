@@ -164,6 +164,7 @@
     const ride=["Ride with Uber","https://m.uber.com/ul/?action=setPickup&pickup=my_location"+`&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}&dropoff[nickname]=${encodeURIComponent(p.name)}`];
     if(search.rides.includes("metro"))links.push(["Transit directions","https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+to+(search.stay?`&origin=${search.stay.lat},${search.stay.lng}`:"")]);
     if(search.rides.includes("car"))links.push(ride);
+    if(/^https:\/\/www\.instagram\.com\//.test(p.instagram||""))links.push(["Instagram",p.instagram]);
     links.push(["Google Maps",/^https:\/\//.test(p.url||"")?p.url:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", São Paulo")]);
     if(!search.rides.length)links.push(ride);
     const near=[search.stay&&`${dist(km(search.stay,p))} from your stay`,search.rides.includes("metro")&&`${dist(p.station.d)} from ${p.station.name} station`].filter(Boolean);
