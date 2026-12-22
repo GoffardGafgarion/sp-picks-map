@@ -8749,5 +8749,233 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/qhVoeLcSqYtjVbur9"
+ },
+ {
+  "name": "Barroca Zona Sul",
+  "address": "Avenida Engenheiro Armando de Arruda Pereira, 3284, São Paulo, 04323-060",
+  "lat": -23.654293,
+  "lng": -46.6376817,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/r8azzc8DFZzNLrx77",
+  "instagram": "https://www.instagram.com/barrocazsoficial/"
+ },
+ {
+  "name": "Aguia de Ouro",
+  "address": "Avenida Presidente Castelo Branco, 7683, São Paulo",
+  "lat": -23.5132884,
+  "lng": -46.6822052,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/RmLqWLWiQDKFFTCGA",
+  "instagram": "https://www.instagram.com/aguiadeouro/"
+ },
+ {
+  "name": "Mocidade Alegre",
+  "address": "Rua Miguel Casagrande, 173, São Paulo, 02714-000",
+  "lat": -23.506361,
+  "lng": -46.690189,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://www.google.com/maps/search/?api=1&query=Mocidade+Alegre+Rua+Miguel+Casagrande+173+S%C3%A3o+Paulo",
+  "instagram": "https://www.instagram.com/mocidadealegre/"
+ },
+ {
+  "name": "Unidos de Vila Maria",
+  "address": "Rua Cabo João Monteiro da Rocha, 448, São Paulo",
+  "lat": -23.5084271,
+  "lng": -46.577251,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/V8zvtkZ2AMv6r9wU7",
+  "instagram": "https://www.instagram.com/eusouvilamaria/"
+ },
+ {
+  "name": "Mancha Verde",
+  "address": "Rua Norma de Luca, 550, São Paulo",
+  "lat": -23.5159214,
+  "lng": -46.6797015,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/khByhnt5MBc6WwUw6",
+  "instagram": "https://www.instagram.com/manchacarnaval/"
+ },
+ {
+  "name": "Rosas de Ouro",
+  "address": "Rua Coronel Euclides Machado, 1066, São Paulo",
+  "lat": -23.5072041,
+  "lng": -46.6878894,
+  "visited": false,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/6FZqhqfya3D2EpV56",
+  "instagram": "https://www.instagram.com/rosasdeouro/"
+ },
+ {
+  "name": "Academicos do Tucuruvi",
+  "address": "Rua Manuel Gaya, 206, São Paulo, 02313-000",
+  "lat": -23.4670171,
+  "lng": -46.5950256,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/msqPbfT2jVLMqf7i6",
+  "instagram": "https://www.instagram.com/academicosdotucuruvi/"
+ },
+ {
+  "name": "Império de Casa Verde",
+  "address": "Rua Brazelisa Alves de Carvalho, 146, São Paulo",
+  "lat": -23.5142744,
+  "lng": -46.6503076,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/r29SqGub6KwuQe517",
+  "instagram": "https://www.instagram.com/imperiodecasaverde/"
+ },
+ {
+  "name": "Dragões da Real",
+  "address": "Avenida Embaixador Macedo Soares, 1018, São Paulo",
+  "lat": -23.5143762,
+  "lng": -46.7237779,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/TNjZt8w6dm6Jt7zh7",
+  "instagram": "https://www.instagram.com/dragoescarnaval/"
+ },
+ {
+  "name": "Gaviões da Fiel",
+  "address": "Rua Cristina Tomás, 183, São Paulo, 01129-020",
+  "lat": -23.5199093,
+  "lng": -46.645141,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/eTiz3vS3zyw43WHr8",
+  "instagram": "https://www.instagram.com/gavioesoficial/"
+ },
+ {
+  "name": "Independente Tricolor",
+  "address": "Rua Doze de Setembro, 259, São Paulo, 02052-000",
+  "lat": -23.5193687,
+  "lng": -46.6114055,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/oSycbWKTmSCZMs1u5",
+  "instagram": "https://www.instagram.com/grcesindependente/"
+ },
+ {
+  "name": "Nenê de Vila Matilde",
+  "address": "Rua Júlio Rinaldi, 1, São Paulo",
+  "lat": -23.5201347,
+  "lng": -46.5308083,
+  "visited": false,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Samba School",
+  "categories": [
+   "Samba School"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/AP62wFetAbDTE78SA",
+  "instagram": "https://www.instagram.com/nenedevilamatildeoficial/"
  }
 ]
