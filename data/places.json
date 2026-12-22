@@ -1327,7 +1327,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Meat"
@@ -1619,7 +1620,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Choripan"
@@ -1641,7 +1643,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Meat"
@@ -1869,7 +1872,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Meat"
@@ -2384,7 +2388,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Meat"
@@ -3147,7 +3152,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Korean"
+   "Korean",
+   "Barbecue"
   ],
   "dishes": [
    "Meat",
@@ -3921,7 +3927,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Meat"
@@ -3964,7 +3971,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Empanadas"
@@ -4652,7 +4660,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Empanadas"
@@ -4807,7 +4816,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Korean"
+   "Korean",
+   "Barbecue"
   ],
   "dishes": [
    "Meat"
@@ -5144,6 +5154,7 @@
    "Restaurants"
   ],
   "cuisine": [
+   "Barbecue",
    "Argentinian"
   ],
   "dishes": [
@@ -5166,7 +5177,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian"
+   "Argentinian",
+   "Barbecue"
   ],
   "dishes": [
    "Meat"
@@ -5588,7 +5600,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Korean"
+   "Korean",
+   "Barbecue"
   ],
   "dishes": [
    "Meat"

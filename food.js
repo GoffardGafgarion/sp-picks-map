@@ -108,9 +108,10 @@ const FOOD=(()=>{
 })();
 
 // The type that gives a restaurant its drawing, in the owner's order: with several types, the first one in this list wins.
+// It only decides the pin: the filters still find a restaurant by any of its types.
 // "*" stands for every type not named here. Between those, the first one in the data wins.
 const foodType=(()=>{
-  const ORDER=["Bar","Fancy","Barbecue","*","Italian","Brazilian","Other"];
+  const ORDER=["Bar","Fancy","Argentinian","Korean","Barbecue","*","Italian","Brazilian","Other"];
   const rank=t=>ORDER.indexOf(ORDER.includes(t)?t:"*");
   return cuisines=>(cuisines||[]).filter(t=>FOOD[t]).sort((a,b)=>rank(a)-rank(b))[0];
 })();
