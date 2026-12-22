@@ -34,8 +34,14 @@ h1:focus{outline:none}
 #switches svg{flex:none;width:30px;height:30px;border-radius:50%}
 #switches button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* The way to the info page, above the switches on the right */
+/* The way to the info page. On narrow screens it sits above the switches, on the right.
+   With room for all three it joins their row, clear of the credit's "i". On wide screens it rises while the credit is open. */
 #about-link{position:absolute;right:0;bottom:calc(100% + 8px);display:grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 10px #0002;font-weight:600;text-decoration:none;color:var(--ink);pointer-events:auto}
+@media (min-width:480px) and (max-width:719px){#about-link{right:20px;bottom:0}}
+@media (min-width:720px){body:not(.has-topic) #about-link{right:20px;bottom:0;transform:translateY(-16px);transition:transform .35s ease-in-out}}
+@media (min-width:860px){.has-topic #about-link{right:20px;bottom:0;transform:translateY(-16px);transition:transform .35s ease-in-out}}
+@media (min-width:720px){body:has(.maplibregl-compact:not(.maplibregl-compact-show)) #about-link{transform:none}}
+@media (prefers-reduced-motion:reduce){#about-link{transition:none!important}}
 
 /* Info page (/about): the author's pin on top, then one pin per section */
 .about,html:has(.about){height:auto;overflow:auto}
