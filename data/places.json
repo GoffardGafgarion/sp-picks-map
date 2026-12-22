@@ -315,24 +315,6 @@
   "url": "https://maps.google.com/?cid=13595363858399835479"
  },
  {
-  "name": "Azur do Mar",
-  "address": "Rua Pedro Cristi, 89, São Paulo",
-  "lat": -23.5656156,
-  "lng": -46.6924088,
-  "visited": true,
-  "rating": null,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=12215841264288429549"
- },
- {
   "name": "Bacio del Nonno Pizzaria Rodízio",
   "address": "R. Júlio Diniz, 158 - Vila Olímpia, São Paulo - SP, 04547-090, Brasil",
   "lat": -23.5989102,
@@ -434,8 +416,14 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Brazilian",
+   "Bar"
+  ],
+  "dishes": [
+   "Snacks",
+   "Sides"
+  ],
   "url": "https://maps.google.com/?cid=7130240401320644262"
  },
  {
@@ -609,7 +597,9 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
+  "cuisine": [
+   "Bar"
+  ],
   "dishes": [],
   "url": "https://maps.google.com/?cid=16283014748671233984"
  },
@@ -743,7 +733,9 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
+  "cuisine": [
+   "Korean"
+  ],
   "dishes": [],
   "url": "https://maps.google.com/?cid=15642573610956329343"
  },
@@ -1434,12 +1426,12 @@
   "url": "https://maps.google.com/?cid=7335430373452166651"
  },
  {
-  "name": "Casa das Rosas",
-  "address": "",
+  "name": "Caffè Ristoro",
+  "address": "Avenida Paulista, 37, São Paulo",
   "lat": -23.571099,
   "lng": -46.6451748,
   "visited": true,
-  "rating": null,
+  "rating": 4,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -1447,9 +1439,13 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://maps.google.com/?cid=9313176640750868431"
+  "cuisine": [
+   "Bakery & café"
+  ],
+  "dishes": [
+   "Coffee"
+  ],
+  "url": "https://maps.app.goo.gl/MaJhZ1G3YjccpQuc9"
  },
  {
   "name": "Casa do Porco",
@@ -1488,8 +1484,12 @@
   "categories": [
    "Restaurants"
   ],
-  "cuisine": [],
-  "dishes": [],
+  "cuisine": [
+   "Middle Eastern"
+  ],
+  "dishes": [
+   "Esfiha"
+  ],
   "url": "https://maps.google.com/?cid=15494421435312791528"
  },
  {
@@ -6152,7 +6152,6 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Middle Eastern",
    "Bakery & café"
   ],
   "dishes": [
@@ -6200,8 +6199,7 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Mexican",
-   "Colombian"
+   "Mexican"
   ],
   "dishes": [
    "Arepas",
