@@ -8473,5 +8473,109 @@
   "dishes": [],
   "url": "https://maps.app.goo.gl/AP62wFetAbDTE78SA",
   "instagram": "https://www.instagram.com/nenedevilamatildeoficial/"
+ },
+ {
+  "name": "Theatro Municipal",
+  "address": "Praça Ramos de Azevedo, São Paulo, 01037-912",
+  "lat": -23.5452348,
+  "lng": -46.638615,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks",
+   "Theaters"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/BJhMGToZ1vGUjeu47"
+ },
+ {
+  "name": "Shopping Light",
+  "address": "Rua Coronel Xavier de Toledo, 23, São Paulo, 01048-100",
+  "lat": -23.5464669,
+  "lng": -46.6386047,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Mall",
+  "categories": [
+   "Mall",
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/6QGwaheguiyuEPzR7"
+ },
+ {
+  "name": "Augusta Park",
+  "address": "Rua Augusta, 344, São Paulo",
+  "lat": -23.5509406,
+  "lng": -46.6494502,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/xPTgndMiS62iuC7n7"
+ },
+ {
+  "name": "Jewish Museum of São Paulo",
+  "address": "Rua Martinho Prado, 128, São Paulo, 01306-000",
+  "lat": -23.5508137,
+  "lng": -46.6456471,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/nYXkLB5AajBnRZf9A"
+ },
+ {
+  "name": "Roosevelt Square",
+  "address": "Praça Franklin Roosevelt, São Paulo, 01302-000",
+  "lat": -23.5487445,
+  "lng": -46.6468076,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "The score of this square changes drastically if you like skateboarding. This is one of the main places to skate in São Paulo. It also has a nightlife with the bars around it and also holds a nice church. It can get sketchy at night.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/gCYjwWsPfnVG1r2g9"
+ },
+ {
+  "name": "Anhangabaú Valley",
+  "address": "Vale do Anhangabaú, São Paulo",
+  "lat": -23.5453176,
+  "lng": -46.6365557,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "This place changed drastically throughout the years and is now a cemented promenade. It holds some shows but, besides, is home for skateboarders. Gets sketchy at night.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/nMCtvhoXrsdBagMM6"
  }
 ]
