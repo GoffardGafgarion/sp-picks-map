@@ -1140,6 +1140,50 @@
   "url": "https://maps.app.goo.gl/gB36kBxw9Z74EG8h7"
  },
  {
+  "name": "Coco Bambu",
+  "address": "Av. Dr. Chucri Zaidan, 902 - Vila Cordeiro, São Paulo - SP, 04583-110, Brasil",
+  "lat": -23.6215452,
+  "lng": -46.6996642,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Other"
+  ],
+  "dishes": [
+   "Seafood"
+  ],
+  "url": "https://maps.google.com/?cid=8387805432589076159"
+ },
+ {
+  "name": "Kuka Fresca",
+  "address": "Av. Pres. Wilson - José Menino, Santos - SP, 11065-201, Brasil",
+  "lat": -23.968218,
+  "lng": -46.353158,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Burger"
+  ],
+  "dishes": [
+   "Burger"
+  ],
+  "url": "https://maps.app.goo.gl/UCuyTyBgDvYcs7A17"
+ },
+ {
   "name": "Macondo Raízes Colombianas La Casa",
   "address": "Rua Cardeal Arcoverde, 1361, São Paulo",
   "lat": -23.5597151,
