@@ -22,7 +22,14 @@
   const toggle=(list,v)=>list.includes(v)?list.filter(x=>x!==v):[...list,v];
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates"])delete s[k];/* saved while the questions still asked for dates */if(!BUDGETS.some(b=>b[0]===s.budget))s.budget=null;/* a range that no longer exists */return {...blank(),...s}}catch{return null}}
+  // "Bar" was a cuisine before Bars became a type of place. A search saved back then asks for the type now.
+  function barType(s){
+    if(!s.cuisines.includes("Bar"))return s;
+    s.cuisines=s.cuisines.filter(c=>c!=="Bar");
+    s.types=[...new Set([...s.cuisines.length?s.types:s.types.filter(t=>t!=="Restaurants"),"Bars"])];
+    return s;
+  }
+  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates"])delete s[k];/* saved while the questions still asked for dates */if(!BUDGETS.some(b=>b[0]===s.budget))s.budget=null;/* a range that no longer exists */return barType({...blank(),...s})}catch{return null}}
   function save(){try{localStorage.setItem(STORE,JSON.stringify(search))}catch{/* private mode: the search just isn't remembered */}}
 
   // Topic pages (tools/build_pages.py) list their places in a panel, and the map shows exactly those.
@@ -80,7 +87,11 @@
     return Math.min(direct,nearest(s.stay).d+p.station.d+direct*.1);
   }
   const stars=p=>p.rating||3;
-  const kind=p=>p.types[0]==="Restaurants"?foodType(p)||"Restaurants":p.types[0];
+  // What a pin shows. A bar that is also a restaurant is drawn as a restaurant, unless the search is for bars and not restaurants.
+  const face=p=>p.types.includes("Bars")&&search.types.includes("Bars")&&!search.types.includes("Restaurants")?"Bars":p.types[0];
+  // Izakayas keep their own drawing under both types.
+  const drawing=p=>{const c=face(p),food=c==="Restaurants"||c==="Bars"?foodType(p):null;return c==="Bars"&&food!=="Izakaya"?null:food};
+  const kind=p=>drawing(p)||face(p);
   // Order in which places claim a full pin: more stars first, then visited before not visited.
   // Among equals, one of each kind before a second of any, the closest to the stay (or to a station) first.
   function rank(list,s){
@@ -124,22 +135,27 @@
   /* ---------- Map ---------- */
 
   function addPin(p){
-    const el=document.createElement("div"),b=document.createElement("button"),c=p.types[0];
+    const el=document.createElement("div"),b=document.createElement("button");
     el.className="pin mini";b.type="button";b.setAttribute("aria-label",p.name);
     const [w,dot]=SIZE[p.rating]||SIZE[3];
     p.w=w;p.h=w*54/44;
     for(const [k,v] of [["--w",p.w],["--h",p.h],["--dot",dot]])el.style.setProperty(k,v+"px");
-    b.innerHTML=PINS.pin(c,p.visited,c==="Restaurants"&&foodType(p))+PINS.dot(c,p.visited);
     b.addEventListener("click",e=>{e.stopPropagation();TRACK.place(p);openPopup(p)});
     el.append(b);p.el=el;p.button=b;
     p.marker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([p.lng,p.lat]);
+    drawPin(p);
+  }
+  function drawPin(p){
+    const c=face(p);
+    if(p.face===c)return;
+    p.face=c;p.button.innerHTML=PINS.pin(c,p.visited,drawing(p))+PINS.dot(c,p.visited);
   }
   let shown=[];
   function show(move=true){
     popup?.remove();
     const hit=rank(places.filter(p=>listed?listed.has(p.url):matches(p,search)),search),on=new Set(hit);
     for(const p of places)if(!on.has(p))p.marker.remove();
-    for(const p of hit)if(!shown.includes(p))p.marker.addTo(map);
+    for(const p of hit){drawPin(p);if(!shown.includes(p))p.marker.addTo(map)}
     shown=hit;
     stayMarker?.remove();stayMarker=null;
     if(search.stay){

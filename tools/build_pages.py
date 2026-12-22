@@ -30,9 +30,16 @@ TOPICS = [
     {
         "slug": "restaurants", "link": "Restaurants", "categories": {"Restaurants"}, "bar": "Restaurants",
         "title": "Restaurants in São Paulo: A Local's Map and Reviews",
-        "description": "{n} restaurants, bars and cafés in São Paulo on one map, rated by a local, with prices per person in US$.",
+        "description": "{n} restaurants and cafés in São Paulo on one map, rated by a local, with prices per person in US$.",
         "heading": "Restaurants in São Paulo",
-        "intro": "{n} restaurants, bars and cafés, best first. " + MIXED,
+        "intro": "{n} restaurants and cafés, best first. " + MIXED,
+    },
+    {
+        "slug": "bars", "link": "Bars", "categories": {"Bars"}, "bar": "Bars",
+        "title": "Bars in São Paulo: A Local's Map and Reviews",
+        "description": "{n} bars in São Paulo on one map, from botecos to izakayas, rated by a local, with prices per person in US$.",
+        "heading": "Bars in São Paulo",
+        "intro": "{n} bars, from botecos to izakayas, best first. Many are restaurants too. " + MIXED,
     },
     {
         "slug": "museums", "link": "Museums", "categories": {"Museums"}, "bar": "Museums",

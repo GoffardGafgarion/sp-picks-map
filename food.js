@@ -115,10 +115,10 @@ const FOOD=(()=>{
 // It only decides the pin: the filters still find a restaurant by any of its types.
 // "*" stands for every type not named here. Between those, the first one in the data wins.
 const foodType=(()=>{
-  const ORDER=["Bar","Fancy","Argentinian","Korean","Barbecue","*","Italian","Brazilian","Other"];
+  const ORDER=["Fancy","Argentinian","Korean","Barbecue","*","Italian","Brazilian","Other"];
   const rank=t=>ORDER.indexOf(ORDER.includes(t)?t:"*");
-  return ({name,cuisine=[],dishes=[]})=>{
-    if(/izakaya/i.test(name)||cuisine.includes("Bar")&&cuisine.includes("Japanese"))return "Izakaya";
+  return ({name,categories=[],cuisine=[],dishes=[]})=>{
+    if(/izakaya/i.test(name)||categories.includes("Bars")&&cuisine.includes("Japanese"))return "Izakaya";
     const type=cuisine.filter(t=>FOOD[t]).sort((a,b)=>rank(a)-rank(b))[0];
     return type==="Japanese"&&dishes.includes("Noodles")?"Japanese noodles":type;
   };
