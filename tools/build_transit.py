@@ -15,7 +15,7 @@ N = 2 ** 14  # tiles per side at zoom 14, the most detailed level
 BOX = (-23.80, -47.02, -23.15, -46.14)  # south, west, north, east
 START = (-23.5353, -46.6344)  # Luz. The download follows the rails from here.
 
-EXPRESS = "GRU"  # thin black line, as on the official map
+EXPRESS = "GRU"  # a thinner line in the colour of Line 13, which it belongs to (black on the official map)
 
 # (number, name, system, track kind, colour, stretches). Checked December 2026.
 # Colours, routes and stops follow the state's official map, July 2026:
@@ -38,7 +38,7 @@ LINES = [
     (17, "Gold", "metro", "monorail", "#917f57", ["Morumbi|Chucri|Vila Cordeiro|Campo Belo|Vereador|Brooklin Paulista|Aeroporto de Congonhas", "Brooklin Paulista|Washington Luís"]),
     # Stops only at Palmeiras-Barra Funda, Luz, Guarulhos-Cecap and the airport, plus Brás on the way back.
     # The other names only guide it along the tracks it shares.
-    (EXPRESS, "Airport Express", "train", "rail", "#000000", ["Palmeiras|Luz|Brás|Tatuapé|Engenheiro Goulart|Guarulhos-Cecap|Aeroporto Guarulhos"]),
+    (EXPRESS, "Airport Express", "train", "rail", "#00ac5b", ["Palmeiras|Luz|Brás|Tatuapé|Engenheiro Goulart|Guarulhos-Cecap|Aeroporto Guarulhos"]),
 ]
 # Spellings tidied for the map.
 SHOW = {"Santo André-Prefeito Celso Daniel": "Santo André - Prefeito Celso Daniel", "Palmeiras-Barra Funda": "Palmeiras - Barra Funda", "Jurubatuba- Senac": "Jurubatuba - Senac"}
@@ -47,7 +47,7 @@ SIDE = [(10, "Palmeiras", "Brás", -.5), (11, "Palmeiras", "Brás", .5), (9, "Os
         (3, "Brás", "Tatuapé", 1), (11, "Brás", "Tatuapé", 0), (12, "Brás", "Tatuapé", -1), (3, "Tatuapé", "Corinthians", 1), (11, "Tatuapé", "Corinthians", 0), (12, "Tatuapé", "Engenheiro Goulart", -1),
         (7, "Palmeiras", "Lapa", .5), (8, "Palmeiras", "Lapa - Senac", -.5), (8, "Júlio Prestes", "Palmeiras", -1.5), (17, "Morumbi", "Chucri", 1),
         (1, "Paraíso", "Ana Rosa", .5), (2, "Paraíso", "Ana Rosa", -.5),
-        (EXPRESS, "Palmeiras", "Brás", -1.5), (EXPRESS, "Brás", "Engenheiro Goulart", -2), (EXPRESS, "Engenheiro Goulart", "Aeroporto Guarulhos", -1)]
+        (EXPRESS, "Palmeiras", "Brás", -1.5), (EXPRESS, "Brás", "Engenheiro Goulart", -2), (EXPRESS, "Engenheiro Goulart", "Aeroporto Guarulhos", -1.25)]
 
 KX = 111320 * math.cos(math.radians(23.5))
 metres = lambda a, b: math.hypot((a[0] - b[0]) * 110740, (a[1] - b[1]) * KX)
