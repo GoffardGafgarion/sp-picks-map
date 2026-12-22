@@ -8678,5 +8678,95 @@
    "Kilo"
   ],
   "url": "https://www.google.com/maps/place/Vera%E2%80%99s+Grill/@-23.6247304,-46.6980955,17z/data=!4m6!3m5!1s0x94ce50c318e42d09:0xe5c63c4fcedfe40b!8m2!3d-23.6247304!4d-46.6980955!16s%2Fg%2F1ptww54ds"
+ },
+ {
+  "name": "Casa das Rosas",
+  "address": "Avenida Paulista, 37, São Paulo, 01311-903",
+  "lat": -23.5710654,
+  "lng": -46.6451587,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "A mansion with a rose garden and a café. The exposition is very small. If you're around, give it a go, but don't expect much.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/PBrUwyLoEbKaqkKD6"
+ },
+ {
+  "name": "Itaú Cultural",
+  "address": "Avenida Paulista, 149, São Paulo, 01311-000",
+  "lat": -23.5703654,
+  "lng": -46.6458822,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "A place with exhibits about the history of Brazil, Nature and other temporary stuff. Take a look at their programme to see what's available.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/hczbjD6wGNCCxYDD9"
+ },
+ {
+  "name": "SESC Paulista Viewpoint",
+  "address": "Avenida Paulista, 119, São Paulo, 01311-000",
+  "lat": -23.570617,
+  "lng": -46.6454968,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "The place where you can see the entire Paulista avenue from above while in a glass floor. needs reservation. Has a café in its highest floor.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/sjDLXhwLTw87dStF6"
+ },
+ {
+  "name": "FIESP Cultural Center",
+  "address": "Avenida Paulista, 1313, São Paulo, 01311-923",
+  "lat": -23.5635035,
+  "lng": -46.6544466,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "A museum from the Industry Federation that has rotative exhibitions and a Theater. Look it up and you may find a treat culture piece for free. I once watched a free show for 20k people at the street and an intimiate violin duo in this same space.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/m33Z3acqe99C9FcG8"
+ },
+ {
+  "name": "Cidade Matarazzo",
+  "address": "Bela Vista, São Paulo",
+  "lat": -23.5605516,
+  "lng": -46.6532284,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "The fanciest place around. Expect to spend thousands for a purse here. Can get cramped during weekends. Have some stalls selling varieties.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/qhVoeLcSqYtjVbur9"
  }
 ]
