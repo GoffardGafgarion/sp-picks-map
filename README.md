@@ -11,7 +11,9 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 - `data/transit.json`: metro and train lines (real tracks, colours) and stations, from OpenStreetMap (ODbL), December 2026. Drawn on the map, and used to rank places that are easy to reach without a car. Built by `tools/build_transit.py`, which also holds the station order: add new stations there when they open.
 - `transit.js`: draws those lines and the station symbols on the map, and runs the "Metro and train" switch, on by default.
 
-- `trip.js`: the trip engine. Turns the stay, interests, number of days and meal budget into a day-by-day plan from the picks, with fixed rules. Not used by the map yet.
+- `trip.js`: the trip engine. Turns the stay, interests, specific wishes, dates, meal budget and ways of getting around into a day-by-day plan with times, from the picks, with fixed rules. Not used by the map yet.
+- `data/visits.json`: opening hours, visit times, tickets and doubts to check for the places that aren't restaurants. A missing value means no source was found.
+- `data/rides.json`: station order and estimated minutes per metro and train line, built by `tools/build_rides.py`.
 - `restaurants.html`, `museums.html` and the other pages at the root, `sitemap.xml`: one list page per category, for Google. `places/`: one page per place, named after it. Places without a review get a page that Google is asked to skip. Built by `python3 tools/build_pages.py` from `index.html` and `data/places.json`. Run it after every change to either, and commit the result. New topics are added in that script.
 
 - `about.html`: the info page, with the tip button. Built by `tools/build_pages.py` from `tools/about.html`. `TIP_LINK` in that script is the public address of a Stripe payment link. While it is empty, the page has no tip section. Never put a Stripe key in this repository.
