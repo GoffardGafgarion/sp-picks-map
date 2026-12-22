@@ -11,6 +11,8 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 - `data/transit.json`: metro and train lines (real tracks, colours) and stations, from OpenStreetMap (ODbL), December 2026. Drawn on the map, and used to rank places that are easy to reach without a car. Built by `tools/build_transit.py`, which also holds the station order: add new stations there when they open.
 - `transit.js`: draws those lines and the station symbols on the map, and runs the "Metro and train" switch, on by default.
 
+- `restaurants.html`, `museums.html` and the other pages at the root, `sitemap.xml`: one list page per category, for Google. Built by `python3 tools/build_pages.py` from `index.html` and `data/places.json`. Run it after every change to either, and commit the result. New topics are added in that script.
+
 When `app.css`, `app.js`, `transit.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
 
 Restaurants share one until they get their own.

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://map.saopauloforforeigners.com/sitemap.xml
