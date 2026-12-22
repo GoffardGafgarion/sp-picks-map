@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../app.css?v=20">
+<link rel="stylesheet" href="../app.css?v=21">
 </head>
 <body class="has-topic">
 <div id="map"></div>
@@ -54,6 +54,13 @@ Price of that order + beer and orange juice was 170+, which is simply too expens
   <p id="areas-key" hidden><span class="red">Avoid</span><span class="yellow">Stay alert</span></p>
   <button id="areas" type="button" aria-pressed="false" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffe0c7" d="M0 0h40v40H0z"/><path fill="#d8432b" d="M17.4 8.500a3 3 0 0 1 5.2 0l11 19.500a3 3 0 0 1-2.6 4.500H9A3 3 0 0 1 6.4 28z"/><path fill="#f0694a" d="M18.7 11.500a1.5 1.5 0 0 1 2.6 0L30.5 28a1 1 0 0 1-.9 1.500H10.400a1 1 0 0 1-.9-1.500z"/><path fill="#fff" d="M18 15.500h4l-.7 8h-2.600z"/><circle cx="20" cy="26.3" r="1.7" fill="#fff"/></svg>Areas to avoid</button>
 </div>
+
+<!-- Shown by tip.js, once, after someone comes back from opening directions. -->
+<aside id="tip" aria-label="Leave a tip" hidden>
+  <p><b>Did the map help?</b><br>It's free, and nobody pays to be on it.</p>
+  <button id="tip-close" type="button" class="x" aria-label="Close">×</button>
+  <a class="main" data-tip target="_blank" rel="noopener">Leave a tip</a>
+</aside>
 
 <div id="picking" hidden>
   <span>Tap the map where you'll stay</span>
@@ -116,6 +123,7 @@ Price of that order + beer and orange juice was 170+, which is simply too expens
       <div id="f-cuis-box"><h2>Cuisine</h2><div id="f-cuis" class="chips"></div></div>
       <h2>Lists</h2>
       <nav class="chips" aria-label="Lists"><a href="../restaurants">Restaurants</a><a href="../museums">Museums</a><a href="../parks">Parks</a><a href="../landmarks">Landmarks</a><a href="../shopping">Shopping</a><a href="../malls">Malls</a><a href="../bookstores">Bookstores</a><a href="../stadiums">Stadiums</a><a href="../samba-schools">Samba schools</a><a href="../hikes">Hikes</a><a href="../day-trips">Day trips</a></nav>
+      <div id="tip-more" hidden><h2>Support the map</h2><p class="chips"><a data-tip target="_blank" rel="noopener">Leave a tip</a></p></div>
     </div>
     <div class="foot">
       <button id="f-clear" type="button" class="link">Clear all</button>
@@ -130,5 +138,6 @@ Price of that order + beer and orange juice was 170+, which is simply too expens
 <script src="../transit.js?v=6"></script>
 <script src="../areas.js?v=6"></script>
 <script src="../app.js?v=24"></script>
+<script src="../tip.js?v=1"></script>
 </body>
 </html>

@@ -13,6 +13,8 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 
 - `restaurants.html`, `museums.html` and the other pages at the root, `sitemap.xml`: one list page per category, for Google. `places/`: one page per place, named after it. Places without a review get a page that Google is asked to skip. Built by `python3 tools/build_pages.py` from `index.html` and `data/places.json`. Run it after every change to either, and commit the result. New topics are added in that script.
 
-When `app.css`, `app.js`, `transit.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
+- `tip.js`: the "Leave a tip" card, shown once after someone comes back from opening directions, and the link in the filters screen. Its `LINK` is the public address of a Stripe payment link. While it is empty, nothing about tips shows. Never put a Stripe key in this repository.
+
+When `app.css`, `app.js`, `transit.js`, `tip.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
 
 Restaurants share one until they get their own.
