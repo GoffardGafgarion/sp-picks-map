@@ -85,7 +85,7 @@
     const [w,dot]=SIZE[p.rating]||SIZE[3];
     p.w=w;p.h=w*54/44;
     for(const [k,v] of [["--w",p.w],["--h",p.h],["--dot",dot]])el.style.setProperty(k,v+"px");
-    b.innerHTML=PINS.pin(c,p.visited)+PINS.dot(c,p.visited);
+    b.innerHTML=PINS.pin(c,p.visited,c==="Restaurants"&&foodType(p.cuisine))+PINS.dot(c,p.visited);
     b.addEventListener("click",e=>{e.stopPropagation();openPopup(p)});
     el.append(b);p.el=el;p.button=b;
     p.marker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([p.lng,p.lat]);
