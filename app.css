@@ -6,7 +6,6 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #4c8bf5;outline-offset:2px}
 h1:focus{outline:none}
-/* The page title for search engines and screen readers */
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #map{position:fixed;inset:0}
 
@@ -38,6 +37,38 @@ h1:focus{outline:none}
 #areas-key span::before{content:"";width:16px;height:16px;border-radius:4px}
 #areas-key .red::before{background:#e5322d66;border:1px solid #c4201b}
 #areas-key .yellow::before{background:#f5c40059;border:1px solid #c79a00}
+
+/* Topic pages: a list beside the map. On phones it waits below the screen, and a small arrow pulls it up. */
+#topic{position:fixed;z-index:3;left:0;right:0;bottom:0;height:80dvh;display:flex;flex-direction:column;pointer-events:none;transition:transform .25s}
+#topic-toggle{flex:none;align-self:center;display:grid;place-items:center;width:72px;height:44px;padding:0;border:0;border-radius:16px 16px 0 0;background:#fff;box-shadow:0 -2px 10px #0002;pointer-events:auto;touch-action:none}
+#topic-toggle svg{width:24px;height:24px;transition:transform .25s}
+#topic-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:#fff;border-radius:24px 24px 0 0;pointer-events:auto}
+#topic h1{margin:0 0 6px;font-size:24px;line-height:1.15}
+#topic p{margin:0 0 6px}
+#topic ol{list-style:none;margin:16px 0 0;padding:0}
+#topic li{padding:12px 0 8px;border-top:1px solid var(--line)}
+#topic h2{margin:0;font-size:17px;line-height:1.25}
+#topic h2 button{min-height:36px;padding:0;border:0;background:none;font-weight:700;text-align:left;text-decoration:underline}
+#topic .dim{font-size:14px;color:var(--mute)}
+#topic a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--ink)}
+#topic nav{display:flex;flex-wrap:wrap;column-gap:20px;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:719px){
+  body:not(.list-open) #topic:not(.dragging){transform:translateY(calc(100% - 44px - env(safe-area-inset-bottom)))}
+  body:not(.list-open) #topic:not(.dragging) #topic-body{visibility:hidden;transition:visibility 0s .25s}
+  #topic.dragging{transition:none}
+  .list-open #topic-toggle svg{transform:rotate(180deg)}
+  .has-topic .maplibregl-ctrl-bottom-right{bottom:calc(44px + env(safe-area-inset-bottom))}
+  .has-topic #switches{bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){.has-topic #switches{bottom:calc(108px + env(safe-area-inset-bottom))}}
+@media (min-width:720px){
+  #topic{top:0;right:auto;width:360px;height:auto;box-shadow:0 0 10px #0002}
+  #topic-body{padding-top:24px;border-radius:0}
+  #topic-toggle,.has-topic #count{display:none}
+  .has-topic #map,.has-topic #picking{left:360px}
+  .has-topic #bar,.has-topic #switches{left:372px}
+}
+@media (prefers-reduced-motion:reduce){#topic,#topic-toggle svg{transition:none}}
 
 /* Pins: the best matches get a full pin, the rest a dot until you zoom in */
 .pin{width:0;height:0}
@@ -98,7 +129,7 @@ h1:focus{outline:none}
 .tiles .icon{flex:none;width:38px;height:38px}
 .tiles button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:0 16px;font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.chips button,.chips a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none;padding:0 16px;font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:999px;background:#fff}
 .one-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (min-width:480px){.one-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}}
 .one-row button{min-height:40px;padding:0;font-size:14px;white-space:nowrap}
