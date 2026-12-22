@@ -1,7 +1,7 @@
 {
   // Bookstores have their own button and still show up under Shopping.
   const ALSO={"Bookstore":["Shopping"]};
-  const BUDGETS=[["0-10","US$ 0–10",0,10],["10-50","US$ 10–50",10,50],["50-100","US$ 50–100",50,100],["100+","US$ 100+",100,Infinity]];
+  const BUDGETS=[["0-10","US$ 0–10",0,10],["10-25","US$ 10–25",10,25],["25-50","US$ 25–50",25,50],["50-100","US$ 50–100",50,100],["100+","US$ 100+",100,Infinity]];
   // [pin width, dot width] in px by star rating. Places without stars get the 3-star size.
   const SIZE={5:[54,16],4:[46,14],3:[38,12],2:[32,10],1:[28,9]};
   // Pins and dots shrink as the map zooms out: full size from street level, just over half with the whole city in view.
@@ -21,7 +21,7 @@
   const toggle=(list,v)=>list.includes(v)?list.filter(x=>x!==v):[...list,v];
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates"])delete s[k];/* saved while the questions still asked for dates */return {...blank(),...s}}catch{return null}}
+  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates"])delete s[k];/* saved while the questions still asked for dates */if(!BUDGETS.some(b=>b[0]===s.budget))s.budget=null;/* a range that no longer exists */return {...blank(),...s}}catch{return null}}
   function save(){try{localStorage.setItem(STORE,JSON.stringify(search))}catch{/* private mode: the search just isn't remembered */}}
 
   const saved=load();
@@ -159,7 +159,7 @@
 
   function openPopup(p){
     popup?.remove();
-    const price=p.price?`${p.price}${p.price_usd?` (${p.price_usd})`:""} per person`:"Price not listed";
+    const cost=p.price&&p.price_usd?`${p.price} (${p.price_usd})`:p.price||p.price_usd,price=cost?`${cost} per person`:"Price not listed";
     const links=[],to=`${p.lat},${p.lng}`;
     const ride=["Ride with Uber","https://m.uber.com/ul/?action=setPickup&pickup=my_location"+`&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}&dropoff[nickname]=${encodeURIComponent(p.name)}`];
     if(search.rides.includes("metro"))links.push(["Transit directions","https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+to+(search.stay?`&origin=${search.stay.lat},${search.stay.lng}`:"")]);
