@@ -7075,18 +7075,18 @@
   "url": "https://maps.google.com/?cid=15841493538734766530"
  },
  {
-  "name": "Centro Cultural São Paulo",
+  "name": "São Paulo Cultural Center",
   "address": "Rua Vergueiro, 1000 - Liberdade, São Paulo - SP, 01504-000, Brasil",
   "lat": -23.5711135,
   "lng": -46.6401295,
   "visited": true,
-  "rating": 5,
+  "rating": 4,
   "price": "",
   "price_usd": "",
   "review": "Great space to hangout, always has something cool happening, and also has lots of people practicing dance.",
-  "category": "Museums",
+  "category": "Landmarks",
   "categories": [
-   "Museums"
+   "Landmarks"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7101,7 +7101,7 @@
   "rating": 4,
   "price": "",
   "price_usd": "",
-  "review": "Great place to watch non-mainstream movies. Is historical too, and has a vintage feeling to It. Cinema rooms are not top tier though.",
+  "review": "Great place to watch non-mainstream movies, mostly subtitled. Is historical too, and has a vintage feeling to It. Cinema rooms have old infrastructure though.",
   "category": "Landmarks",
   "categories": [
    "Landmarks",
@@ -7149,7 +7149,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xc31f35aaad087b9f"
  },
  {
-  "name": "Estádio Conde Rodolfo Crespi",
+  "name": "Rua Javari - Estádio Conde Rodolfo Crespi",
   "address": "Rua Javari, 117 - Mooca, São Paulo - SP, 03112-100, Brasil",
   "lat": -23.5532921,
   "lng": -46.6048538,
@@ -7175,7 +7175,7 @@
   "rating": 5,
   "price": "",
   "price_usd": "",
-  "review": "Great place that brings together the rock and hip hop cultures. Lots of tattoo studios and music memorabilia shops.",
+  "review": "One of the best places to shop for vinyl in the city. Great place that brings together the rock and hip hop cultures. Lots of tattoo studios and music memorabilia shops.",
   "category": "Landmarks",
   "categories": [
    "Landmarks",
@@ -7204,7 +7204,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x642bd6e0c4f64e6d"
  },
  {
-  "name": "Jardim Botânico de São Paulo",
+  "name": "São Paulo Botanical Garden",
   "address": "",
   "lat": -23.6414968,
   "lng": -46.6256621,
@@ -7259,7 +7259,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xa6b37701be082ac8"
  },
  {
-  "name": "Museu da Imagem e do Som (MIS)",
+  "name": "MIS - Sound and Image Museum",
   "address": "Av. Europa, 158 - Jardim Europa, São Paulo - SP, 01449-000, Brasil",
   "lat": -23.5728902,
   "lng": -46.6760597,
@@ -7277,7 +7277,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x94b834e23de5d4c1"
  },
  {
-  "name": "Museu de Arte de São Paulo Assis Chateaubriand",
+  "name": "MASP - São Paulo Art Museum",
   "address": "Av. Paulista, 1578 - Bela Vista, São Paulo - SP, 01310-200, Brasil",
   "lat": -23.561414,
   "lng": -46.6558819,
@@ -7288,14 +7288,15 @@
   "review": "One of the main São Paulo landmarks, this museum hosts varied expositions and has a great permanent collection of romantic art, both from local legendary artists and foreigners. You should buy the ticket priorly though, as waiting queues may get huge in the weekends.",
   "category": "Museums",
   "categories": [
-   "Museums"
+   "Museums",
+   "Landmarks"
   ],
   "cuisine": [],
   "dishes": [],
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xe904f6a669744da1"
  },
  {
-  "name": "Museu Histórico da Imigração Japonesa no Brasil",
+  "name": "Japanese Immigration Historical Museum",
   "address": "R. São Joaquim, 381 - Liberdade, São Paulo - SP, 01508-900, Brasil",
   "lat": -23.5612483,
   "lng": -46.6351323,
@@ -7313,7 +7314,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xa96235dbe91b9fd5"
  },
  {
-  "name": "Parque da Aclimação",
+  "name": "Aclimação Park",
   "address": "Rua Muniz de Sousa, 1.119 - Aclimação, São Paulo - SP, 01534-001, Brasil",
   "lat": -23.5745295,
   "lng": -46.6282928,
@@ -7331,7 +7332,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xb694e44849fc52b9"
  },
  {
-  "name": "Parque da Juventude",
+  "name": "Juventude Park",
   "address": "Av. Cruzeiro do Sul, 2630 - Carandiru, São Paulo - SP, 02030-000, Brasil",
   "lat": -23.5088788,
   "lng": -46.6246311,
@@ -7339,7 +7340,7 @@
   "rating": 5,
   "price": "",
   "price_usd": "",
-  "review": "Great place for a walk or for picnics. Quite historical too, since it's on the ground of the legendary Carandiru jail.",
+  "review": "Great place for a walk, picnics or playing 2v2 basketball. Quite historical too, since it's on the ground of the legendary Carandiru jail.",
   "category": "Parks",
   "categories": [
    "Parks"
@@ -7349,7 +7350,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xd25738368762d37"
  },
  {
-  "name": "Parque do Carmo – Olavo Egydio Setúbal",
+  "name": "Carmo Park",
   "address": "Av. Afonso de Sampaio e Sousa, 951 - Itaquera, São Paulo - SP, Brasil",
   "lat": -23.5777174,
   "lng": -46.4685772,
@@ -7367,7 +7368,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xc9338bd114602a0f"
  },
  {
-  "name": "Parque do Povo Mário Pimenta Camargo",
+  "name": "Povo Park – Mário Pimenta Camargo",
   "address": "Av. Henrique Chamma, 420 - Pinheiros, São Paulo - SP, 04533-130, Brasil",
   "lat": -23.587594,
   "lng": -46.6884171,
@@ -7385,7 +7386,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x71f418b318a403f0"
  },
  {
-  "name": "Parque Ecológico do Tietê",
+  "name": "Tietê Ecological Park",
   "address": "Via Parque, 8055 - Vila Santo Henrique, São Paulo - SP, 03719-000, Brasil",
   "lat": -23.4949384,
   "lng": -46.5197104,
@@ -7403,7 +7404,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x314c0891211eebd2"
  },
  {
-  "name": "Parque Estadual do Belém Manoel Pitta",
+  "name": "Belém Park – Manoel Pitta",
   "address": "Av. Celso Garcia, 2593 - Belenzinho, São Paulo - SP, 03014-000, Brasil",
   "lat": -23.5344794,
   "lng": -46.5876803,
@@ -7421,7 +7422,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x747b593b361e3525"
  },
  {
-  "name": "Parque Estadual Jaraguá",
+  "name": "Jaraguá State Park",
   "address": "R. Antônio Cardoso Nogueira, 539 - Vila Chica Luisa, São Paulo - SP, 05184-000, Brasil",
   "lat": -23.4590231,
   "lng": -46.7553369,
@@ -7439,7 +7440,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xcbdd678dbff96883"
  },
  {
-  "name": "Parque Ibirapuera",
+  "name": "Ibirapuera Park",
   "address": "",
   "lat": -23.5877126,
   "lng": -46.6585214,
@@ -7450,14 +7451,15 @@
   "review": "",
   "category": "Parks",
   "categories": [
-   "Parks"
+   "Parks",
+   "Landmarks"
   ],
   "cuisine": [],
   "dishes": [],
   "url": ""
  },
  {
-  "name": "Parque Independência",
+  "name": "Independence Park",
   "address": "Av. Nazaré, s/n - Ipiranga, São Paulo - SP, 04263-200, Brasil",
   "lat": -23.5841629,
   "lng": -46.6098273,
@@ -7475,7 +7477,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xd8cac2fbf200334a"
  },
  {
-  "name": "Parque Tenente Siqueira Campos - Trianon",
+  "name": "Trianon park",
   "address": "Rua Peixoto Gomide, 949 - Cerqueira César, São Paulo - SP, 01409-001, Brasil",
   "lat": -23.5615399,
   "lng": -46.657111,
@@ -7493,7 +7495,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xcbedce4d8d4eb4c4"
  },
  {
-  "name": "Parque Villa-Lobos",
+  "name": "Villa-Lobos Park",
   "address": "Av. Prof. Fonseca Rodrigues, 2001 - Alto de Pinheiros, São Paulo - SP, 05317-020, Brasil",
   "lat": -23.5463088,
   "lng": -46.7253758,
@@ -7530,12 +7532,12 @@
   "url": "https://www.google.com/maps/place/Pico+do+Jaragu%C3%A1/data=!4m2!3m1!1s0x94cefc6a13818a0f:0x9d5f49196027cd5b"
  },
  {
-  "name": "Planetário do Ibirapuera Aristóteles Orsini",
+  "name": "Ibirapuera Planetary",
   "address": "Av. Pedro Álvares Cabral, s/n - Portão 10 - Ibirapuera, São Paulo - SP, 04094-000, Brasil",
   "lat": -23.5843334,
   "lng": -46.6609137,
   "visited": true,
-  "rating": 4,
+  "rating": 3,
   "price": "",
   "price_usd": "",
   "review": "A great and cheap thing to do in town; the surroundings are great and the visit itself is fascinating. The only letdown is the waiting line, which may get big.",
@@ -7564,24 +7566,6 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xc2c122eafc723560"
- },
- {
-  "name": "Saraiva",
-  "address": "Tv. Casalbuono, 120 - Vila Guilherme, São Paulo - SP, 02049-000, Brasil",
-  "lat": -23.5149704,
-  "lng": -46.6168603,
-  "visited": true,
-  "rating": 5,
-  "price": "",
-  "price_usd": "",
-  "review": "Great book shop, good prices, has a cafe and space for events too.",
-  "category": "Bookstore",
-  "categories": [
-   "Bookstore"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x3c12196c7feb9f88"
  },
  {
   "name": "Shopping Cidade São Paulo",
@@ -7798,5 +7782,445 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xaf275766b5b5bcda"
+ },
+ {
+  "name": "Livraria Martins Fontes",
+  "address": "Avenida Paulista, 509, São Paulo, 01311-000",
+  "lat": -23.5681059,
+  "lng": -46.6486744,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Bookstore",
+  "categories": [
+   "Bookstore"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/Jdwf5MMJi8AAkers9"
+ },
+ {
+  "name": "Pacaembu - Mercado Livre Arena",
+  "address": "Praça Charles Miller, São Paulo, 01234-010",
+  "lat": -23.5485834,
+  "lng": -46.6657651,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Football Stadiums",
+  "categories": [
+   "Football Stadiums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/Y6mNgfgyzYKSEzuBA"
+ },
+ {
+  "name": "Morumbi - Estádio Cícero Pompeu de Toledo",
+  "address": "Praça Roberto Gomes Pedrosa, 1, São Paulo, 05653-070",
+  "lat": -23.6010078,
+  "lng": -46.7200394,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Football Stadiums",
+  "categories": [
+   "Football Stadiums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/AyX49Go7E9C2wtLs7"
+ },
+ {
+  "name": "Nubank Parque",
+  "address": "Rua Palestra Itália, 1840, São Paulo, 05005-000",
+  "lat": -23.5276207,
+  "lng": -46.6784662,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Football Stadiums",
+  "categories": [
+   "Football Stadiums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/AcQx4asjnnQgdvpG9"
+ },
+ {
+  "name": "Itaquera - Neo Quimica Arena",
+  "address": "Avenida Miguel Inácio Curi, 111, São Paulo, 08295-005",
+  "lat": -23.5452624,
+  "lng": -46.4742313,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Football Stadiums",
+  "categories": [
+   "Football Stadiums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/xthxkd7KrNubHPxbA"
+ },
+ {
+  "name": "Café Mestiço",
+  "address": "",
+  "lat": -23.5683626,
+  "lng": -46.6487867,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Bakery & café"
+  ],
+  "dishes": [
+   "Coffee"
+  ],
+  "url": "https://maps.app.goo.gl/Re5ZoAFWxvQhejqq6"
+ },
+ {
+  "name": "Caminho do Lago de Cristal",
+  "address": "",
+  "lat": -23.7798674,
+  "lng": -46.3824551,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Hikes",
+  "categories": [
+   "Hikes"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/vx5oXYnPVsjXG77S6"
+ },
+ {
+  "name": "Pinacoteca de São Paulo",
+  "address": "Praça da Luz, 2, São Paulo, 01120-010",
+  "lat": -23.5343612,
+  "lng": -46.633676,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "One of the best fine arts collection in São Paulo stored in a restored old building full of charm. Right beside the Luz metro station.",
+  "category": "Museums",
+  "categories": [
+   "Museums",
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/CX26Un9ELzgyJuZ88"
+ },
+ {
+  "name": "Museu Catavento",
+  "address": "Avenida Mercúrio, São Paulo, 03007-000",
+  "lat": -23.5444078,
+  "lng": -46.6273522,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Known as the best museum to go with kids.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/3X6tyyksgrGCiogM8"
+ },
+ {
+  "name": "Jardim da Luz Park",
+  "address": "Rua Ribeiro de Lima, 99, São Paulo, 01122-000",
+  "lat": -23.5331519,
+  "lng": -46.6353761,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "An European-esque park nice for walks, natural hub for exploring the nearby museums and restaurants. Can get a bit sketchy after dark.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/6GjwirMJxouTTq54A"
+ },
+ {
+  "name": "Centro Cultural Banco do Brasil",
+  "address": "Rua Álvares Penteado, 112, São Paulo, 01012-000",
+  "lat": -23.5474352,
+  "lng": -46.6346075,
+  "visited": false,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "1901 building well preserved. Has some modern art expos.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/cVD9zJKQ6LocUy7n7"
+ },
+ {
+  "name": "Farol Santander",
+  "address": "Rua João Brícola, 24, São Paulo, 01014-900",
+  "lat": -23.545691,
+  "lng": -46.6340306,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "The highest elevation in the city. You can access a platform and view the 4 São Paulo zones almost entirely. It was home for the São Paulo state bank. This place also has a café and some cool expositions, as well as a bar inside the bank vault - need to make reservations for the bar as seats here are always in high demand.",
+  "category": "Museums",
+  "categories": [
+   "Museums",
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/HLAZFuudMx17iTwq7"
+ },
+ {
+  "name": "Pateo do Collegio",
+  "address": "Pateo do Collegio, São Paulo, 01016-040",
+  "lat": -23.5479871,
+  "lng": -46.6326193,
+  "visited": false,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "Place where the city was \"founded\". Historically important, but not much besides it.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/VSgbrcvswj3CP9oE8"
+ },
+ {
+  "name": "Football Museum",
+  "address": "Praça Charles Miller, São Paulo, 01234-010",
+  "lat": -23.5475335,
+  "lng": -46.665287,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Place full of the rarest football memorabilia and nice, interactive expositions. Worthy even if you're not a fan of the sport.",
+  "category": "Museums",
+  "categories": [
+   "Museums",
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/gy1Kt59TVve5BeX96"
+ },
+ {
+  "name": "Tomie Ohtake Museum",
+  "address": "Rua Coropé, 88, São Paulo, 05426-010",
+  "lat": -23.5611041,
+  "lng": -46.6942455,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Contemporary-art museum. ",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/EgyiT5rQiZ6MP6vN9"
+ },
+ {
+  "name": "Ipiranga Museum",
+  "address": "Avenida Nazaré, São Paulo, 04218-970",
+  "lat": -23.585578,
+  "lng": -46.609679,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Built as a monument for the Brazilian Republic foundation, this building has art and memorabilia depicting and showcasing key moments and figures from the colony, empire and early republican eras. At the othe end of the park, you can visit the mausoleum where Dom Pedro I and  his wife, Maria Leopoldina of Austria - the mausoleum entry is free.",
+  "category": "Museums",
+  "categories": [
+   "Museums",
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/NaAXgJSb29XXSNYB7"
+ },
+ {
+  "name": "Sala Tiradentes - São Paulo Sacred Art Museum",
+  "address": "",
+  "lat": -23.5310769,
+  "lng": -46.6320137,
+  "visited": false,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "Sacred art museum, more underground than its pair, the Pinacoteca.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/avFJavUg9ymt3SVNA"
+ },
+ {
+  "name": "Instituto Moreira Salles",
+  "address": "Avenida Paulista, 2424, São Paulo, 01310-300",
+  "lat": -23.5561618,
+  "lng": -46.6620674,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "Dedicated to Photography and contemporary art exhibitions. Expositions here are more erratic, consult their programme before going.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/j8ZKdYpT6z88o49n7"
+ },
+ {
+  "name": "Afro Brasil Museum",
+  "address": "Avenida Pedro Álvares Cabral, São Paulo, 04094-050",
+  "lat": -23.5837837,
+  "lng": -46.6591203,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Dedicated to the African diaspora in Brazil, has a wide variety of art. Sits inside the Ibirapuera park.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/ueDEUaLBzcm6wBq58"
+ },
+ {
+  "name": "MAC - Contemporary Art Museum",
+  "address": "Avenida Pedro Álvares Cabral, 1301, São Paulo, 04094-050",
+  "lat": -23.5889906,
+  "lng": -46.6509962,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Dedicated to contemporary art. Beautiful building, also has Vista, a fancy restaurant with view to the park.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/siNV3YA4PDPE4jsF9"
+ },
+ {
+  "name": "MAM - Modern Art Museum",
+  "address": "Avenida Pedro Álvares Cabral, São Paulo, 04002-010",
+  "lat": -23.5876285,
+  "lng": -46.6556208,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "A very small museum that has erratic expositions. Worthy if you're already in the Ibirapuera park.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/wZoFBUPVPkiSBQt39"
+ },
+ {
+  "name": "Lasar Segall Museum",
+  "address": "Rua Berta, 111, São Paulo, 04120-040",
+  "lat": -23.5947099,
+  "lng": -46.6355059,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "A place for fans of Lasar Segall, modern Lithuanian-Brazilian artist. He lived in this house.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/5XC6LCTnMW6aPYfs7"
+ },
+ {
+  "name": "MDS - Sexual Diversity Museum",
+  "address": "",
+  "lat": -23.5430052,
+  "lng": -46.6439961,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Here you'll learn how sexual diversity evolved in the town, people and facts important in this process and how the urban landscape helped shape our current society.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/mkqfqRgVjdAJSY2o7"
+ },
+ {
+  "name": "MuBE - Brazilian Museum of Sculpture and Ecology",
+  "address": "Rua Alemanha, São Paulo, 01446-020",
+  "lat": -23.5731785,
+  "lng": -46.6768968,
+  "visited": false,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "Dedicated to sculptures and how we relate and commune with space.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/KxancQDD1V2zQvHM6"
  }
 ]
