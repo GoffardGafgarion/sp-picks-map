@@ -7,8 +7,9 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 - `preview/index.html`: loads the newest draft, meaning the open pull request with the latest commit, or main when none is open. Share its one fixed address: https://raw.githack.com/GoffardGafgarion/sp-picks-map/a689f0f1ae2a0e3a2d3cf2a73c22e32a2603e50c/preview/index.html
 - `data/places.json`: São Paulo places from Google Maps reviews, saved lists and the cuisine tagging doc. Coordinates come from Google reviews or OpenStreetMap lookups.
   `rating` is the stars given after a visit, or the expected stars when `visited` is false.
-- `data/stations.json`: metro and train stations (name, lat, lng) from OpenStreetMap (ODbL), December 2026. Used to rank places that are easy to reach without a car.
+- `data/transit.json`: metro and train lines (real tracks, colours) and stations, from OpenStreetMap (ODbL), December 2026. Drawn on the map, and used to rank places that are easy to reach without a car. Built by `tools/build_transit.py`, which also holds the station order: add new stations there when they open.
+- `transit.js`: draws those lines and the station symbols on the map, and runs the "Metro and train" switch, on by default.
 
-When `app.css`, `app.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
+When `app.css`, `app.js`, `transit.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
 
 Restaurants share one until they get their own.
