@@ -7250,8 +7250,9 @@
   "price": "",
   "price_usd": "",
   "review": "Standard shopping with cool spaces. Accessibility is not nice, since the Emerald Train Line is always crowded.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7442,7 +7443,7 @@
  },
  {
   "name": "Ibirapuera Park",
-  "address": "",
+  "address": "Avenida Pedro Álvares Cabral, São Paulo, 04094-050",
   "lat": -23.5877126,
   "lng": -46.6585214,
   "visited": true,
@@ -7541,8 +7542,9 @@
   "price": "",
   "price_usd": "",
   "review": "Nice shopping center, although it's far from the subway station.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7559,8 +7561,9 @@
   "price": "",
   "price_usd": "",
   "review": "Newest shopping on town. Usually crowded because of its good localization.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7577,8 +7580,9 @@
   "price": "",
   "price_usd": "",
   "review": "",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7595,8 +7599,9 @@
   "price": "",
   "price_usd": "",
   "review": "Great place full of varieties. It probably has anything you'll need to raise plants in an urban environment. It also has lots of decorations. Things are kinda pricy, and I think it suits the concept of the store. Overall good experience.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7613,8 +7618,9 @@
   "price": "",
   "price_usd": "",
   "review": "Ok shopping. Quite big, meaning big walks. Popular stores, not too elitist.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7631,8 +7637,9 @@
   "price": "",
   "price_usd": "",
   "review": "High class shopping. Some beautiful views, expensive stores.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7649,8 +7656,9 @@
   "price": "",
   "price_usd": "",
   "review": "Good shopping, side by side with a train station. Upper-class though, so expect expensive shops.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7667,8 +7675,9 @@
   "price": "",
   "price_usd": "",
   "review": "Small shopping center, Linked tô the metro And a bus terminal. Canal get really crowded. Has a good cinema. Hasn't many places to sit If you're not going to eat.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7685,8 +7694,9 @@
   "price": "",
   "price_usd": "",
   "review": "Standard malls with a metro alongside. Has a great Fini store, which is a rare sight in malls nowadays. Little traffic overall, which makes the place look quite dead.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7703,8 +7713,9 @@
   "price": "",
   "price_usd": "",
   "review": "Quite empty.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7721,8 +7732,9 @@
   "price": "",
   "price_usd": "",
   "review": "Good shopping with great ambiance and lots of food options on any price range. Good accessibility with a Subway station nearby.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7739,8 +7751,9 @@
   "price": "",
   "price_usd": "",
   "review": "Super crowded and overpriced place. Has some cool japanese stores, but finding something cheap is a hard task.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7757,8 +7770,9 @@
   "price": "",
   "price_usd": "",
   "review": "Cool but small shopping center.",
-  "category": "Shopping",
+  "category": "Mall",
   "categories": [
+   "Mall",
    "Shopping"
   ],
   "cuisine": [],
@@ -7857,7 +7871,7 @@
  },
  {
   "name": "Café Mestiço",
-  "address": "",
+  "address": "Avenida Paulista, 509, São Paulo, 01311-000",
   "lat": -23.5683626,
   "lng": -46.6487867,
   "visited": true,
@@ -8063,7 +8077,7 @@
  },
  {
   "name": "Sala Tiradentes - São Paulo Sacred Art Museum",
-  "address": "",
+  "address": "Tiradentes metro station, Avenida Tiradentes, São Paulo, 01102-000",
   "lat": -23.5310769,
   "lng": -46.6320137,
   "visited": false,
@@ -8171,7 +8185,7 @@
  },
  {
   "name": "MDS - Sexual Diversity Museum",
-  "address": "",
+  "address": "República metro station, Rua do Arouche, 24, São Paulo, 01219-001",
   "lat": -23.5430052,
   "lng": -46.6439961,
   "visited": true,
@@ -8207,7 +8221,7 @@
  },
  {
   "name": "Cantareira State Park - Núcleo Pedra Grande",
-  "address": "",
+  "address": "Estrada da Chapada, São Paulo, 02636-000",
   "lat": -23.4546902,
   "lng": -46.6358381,
   "visited": false,
@@ -8226,9 +8240,9 @@
  },
  {
   "name": "Mooca Park",
-  "address": "",
-  "lat": -23.5714074,
-  "lng": -46.590214,
+  "address": "Rua Taquari, São Paulo, 03166-000",
+  "lat": -23.5505816,
+  "lng": -46.5983759,
   "visited": true,
   "rating": 4,
   "price": "",
@@ -8240,11 +8254,11 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/V3hytxU5S2ZLbLUk6"
+  "url": "https://maps.app.goo.gl/iiSiknyJMkE2rXnb8"
  },
  {
   "name": "CERET",
-  "address": "",
+  "address": "Rua Canuto de Abreu, s/n, São Paulo",
   "lat": -23.5596647,
   "lng": -46.557685,
   "visited": false,
@@ -8298,7 +8312,7 @@
  },
  {
   "name": "Toronto City Park",
-  "address": "",
+  "address": "Avenida Cardeal Mota, 84, São Paulo, 05101-195",
   "lat": -23.5037561,
   "lng": -46.7276201,
   "visited": true,
@@ -8316,7 +8330,7 @@
  },
  {
   "name": "Lina and Paulo Raia Park",
-  "address": "Vila Guarani, São Paulo, 04344-020",
+  "address": "Rua Volkswagen, s/n, São Paulo, 04344-020",
   "lat": -23.6362387,
   "lng": -46.6426538,
   "visited": true,
@@ -8425,7 +8439,7 @@
  },
  {
   "name": "Dom Pedro II Park",
-  "address": "",
+  "address": "Parque Dom Pedro II, Sé, São Paulo",
   "lat": -23.54604,
   "lng": -46.627653,
   "visited": true,
@@ -8461,7 +8475,7 @@
  },
  {
   "name": "Obelisk to the 1932 Heroes",
-  "address": "",
+  "address": "Avenida Pedro Álvares Cabral, São Paulo, 04094-050",
   "lat": -23.5847124,
   "lng": -46.6547474,
   "visited": false,
@@ -8535,7 +8549,7 @@
  },
  {
   "name": "Praia do Sol Park",
-  "address": "",
+  "address": "Avenida Atlântica, 3100, São Paulo, 04772-001",
   "lat": -23.696076,
   "lng": -46.7164446,
   "visited": false,
@@ -8550,5 +8564,28 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/aiDZwfmKQmQPaV5U8"
+ },
+ {
+  "name": "Chocolateria da Serra",
+  "address": "Avenida Doutor Luís Felippe França Ramos, Mairiporã",
+  "lat": -23.4048424,
+  "lng": -46.6384713,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Other"
+  ],
+  "dishes": [
+   "Desserts",
+   "Chocolate"
+  ],
+  "url": "https://maps.app.goo.gl/NK1ToJk87LsJeZUZ9"
  }
 ]
