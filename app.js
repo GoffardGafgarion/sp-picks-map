@@ -238,8 +238,9 @@
     if(!popup)return;
     const r=popup.getElement().getBoundingClientRect(),top=$("bar").getBoundingClientRect().bottom+10,pin=topic&&innerWidth<720?142:98;
     const {left,right,bottom}=map.getContainer().getBoundingClientRect();
-    const dx=r.left<left+12?r.left-left-12:r.right>right-12?r.right-right+12:0;
     const dy=r.top<top?r.top-top:r.bottom+pin>bottom?r.bottom+pin-bottom:0;
+    const side=$("switches").getBoundingClientRect(),edge=innerWidth>=720&&r.bottom-dy>side.top-12?side.left-12:right-12;   // clear of the round buttons; phones hide them
+    const dx=r.left<left+12?r.left-left-12:r.right>edge?r.right-edge:0;
     if(dx||dy)map.panBy([dx,dy],{animate:!calm,duration:300});
   }
 

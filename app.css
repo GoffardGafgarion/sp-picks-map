@@ -23,25 +23,18 @@ h1:focus{outline:none}
 #picking .link{color:#fff}
 .is-picking #switches,.is-picking #bar,.is-picking #count,.is-picking .pin{display:none}
 
-/* Switches for what the map shows besides the places */
-#switches{position:fixed;z-index:2;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
-@media (max-width:719px){#switches{bottom:calc(32px + env(safe-area-inset-bottom))}}   /* clear of the map credit */
+/* Round buttons on the right, above the map credit: metro lines, areas to avoid, the info page */
+#switches{position:fixed;z-index:2;right:12px;bottom:calc(36px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+@media (max-width:719px){.has-popup #switches{visibility:hidden}}   /* an open place needs the room */
 /* The map credit, on the bottom edge. OpenMapTiles and OpenStreetMap must stay; OpenFreeMap is optional. */
 .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom)}
 .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact{margin:0;border-radius:12px 0 0 0}
 .maplibregl-ctrl-attrib a[href*="openfreemap.org"]{display:none}
-#switches button{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 7px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 10px #0002;font-weight:600}
-#switches svg{flex:none;width:30px;height:30px;border-radius:50%}
-#switches button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-
-/* The way to the info page. On narrow screens it sits above the switches, on the right.
-   With room for all three it joins their row, clear of the credit's "i". On wide screens it rises while the credit is open. */
-#about-link{position:absolute;right:0;bottom:calc(100% + 8px);display:grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 10px #0002;font-weight:600;text-decoration:none;color:var(--ink);pointer-events:auto}
-@media (min-width:480px) and (max-width:719px){#about-link{right:20px;bottom:0}}
-@media (min-width:720px){body:not(.has-topic) #about-link{right:20px;bottom:0;transform:translateY(-16px);transition:transform .35s ease-in-out}}
-@media (min-width:860px){.has-topic #about-link{right:20px;bottom:0;transform:translateY(-16px);transition:transform .35s ease-in-out}}
-@media (min-width:720px){body:has(.maplibregl-compact:not(.maplibregl-compact-show)) #about-link{transform:none}}
-@media (prefers-reduced-motion:reduce){#about-link{transition:none!important}}
+#switches button,#about-link{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 10px #0003;color:var(--ink);font-size:20px;font-weight:700;text-decoration:none}
+#switches [hidden]{display:none}
+#switches svg{width:48px;height:48px;border-radius:50%}
+#switches button[aria-pressed=false] svg{filter:grayscale(1);opacity:.55}   /* off: grey */
+#switches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink),0 2px 10px #0003}   /* on: in colour, with a dark ring */
 
 /* Info page (/about): the author's pin on top, then one pin per section */
 .about,html:has(.about){height:auto;overflow:auto}
@@ -65,8 +58,8 @@ h1:focus{outline:none}
 @media(min-width:700px){.about main{padding-top:48px}.about h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){.about .me{animation:none}}
 
-/* Areas to avoid: the colour key, above the switches */
-#areas-key{position:absolute;left:0;bottom:calc(100% + 8px);margin:0;padding:8px 14px;border-radius:12px;background:#fffffff0;font-size:14px;line-height:1.6}
+/* Areas to avoid: the colour key, beside its button */
+#areas-key{position:absolute;right:calc(100% + 12px);bottom:54px;white-space:nowrap;margin:0;padding:8px 14px;border-radius:12px;background:#fffffff0;font-size:14px;line-height:1.6}
 #areas-key span{display:flex;align-items:center;gap:8px}
 #areas-key span::before{content:"";width:16px;height:16px;border-radius:4px}
 #areas-key .red::before{background:#e5322d66;border:1px solid #c4201b}
@@ -98,7 +91,7 @@ h1:focus{outline:none}
   #topic.dragging{transition:none}
   .list-open #topic-toggle svg{transform:rotate(180deg)}
   .has-topic .maplibregl-ctrl-bottom-right{bottom:calc(44px + env(safe-area-inset-bottom))}
-  .has-topic #switches{bottom:calc(76px + env(safe-area-inset-bottom))}
+  .has-topic #switches{bottom:calc(80px + env(safe-area-inset-bottom))}
 }
 @media (min-width:720px){
   #topic{top:0;right:auto;width:360px;height:auto;box-shadow:0 0 10px #0002}
@@ -106,7 +99,7 @@ h1:focus{outline:none}
   #topic-close{float:right;margin:-10px -12px 0 8px}
   .has-topic:not(.list-closed) #topic-toggle,.has-topic:not(.list-closed) #count{display:none}
   .has-topic:not(.list-closed) #map,.has-topic:not(.list-closed) #picking{left:360px}
-  .has-topic:not(.list-closed) #bar,.has-topic:not(.list-closed) #switches{left:372px}
+  .has-topic:not(.list-closed) #bar{left:372px}
   /* Closed: the map fills the screen, and a small arrow on the left brings the list back */
   .list-closed #topic{width:44px;box-shadow:none}
   .list-closed #topic-body{display:none}
