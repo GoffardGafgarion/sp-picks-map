@@ -828,28 +828,6 @@
   "url": "https://www.google.com/maps/place/Borger+Burger/@-23.5466734,-46.650228,17z/data=!4m5!3m4!1s0x94ce59081af2b457:0x62684ccaded0d055!8m2!3d-23.5466734!4d-46.650228"
  },
  {
-  "name": "Botanikafe",
-  "address": "",
-  "lat": -23.561224,
-  "lng": -46.7085879,
-  "visited": true,
-  "rating": 5,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Bakery & café"
-  ],
-  "dishes": [
-   "Brunch"
-  ],
-  "url": "https://www.google.com/maps/place/Botanikafe/@-23.561224,-46.7085879,17z/data=!4m5!3m4!1s0x94ce57a4e6b08ea9:0x1c80853e02f1f629!8m2!3d-23.561224!4d-46.7085879"
- },
- {
   "name": "Boteco Boa Praça",
   "address": "Av. Brig. Faria Lima, 3183 - Itaim Bibi, São Paulo - SP, 01453-050, Brasil",
   "lat": -23.584154,
@@ -1426,28 +1404,6 @@
   "url": "https://www.google.com/maps/place/Cantina+Babbo+Am%C3%A9rico+%28Santos%29/@-23.9620299,-46.3326553,17z/data=!4m5!3m4!1s0x94ce030e14615555:0xe027e38a7eb3c402!8m2!3d-23.9620299!4d-46.3326553"
  },
  {
-  "name": "Cantina San Marco",
-  "address": "Rua Orville Derby, 232 - Mooca, São Paulo - SP, 03112-030, Brasil",
-  "lat": -23.557276,
-  "lng": -46.603697,
-  "visited": true,
-  "rating": 5,
-  "price": "R$ 60–80",
-  "price_usd": "US$ 10–50",
-  "review": "A real roots cantina in Mooca, the place has a Neapolitan decoration with flags and photos hanging on a barely lit wall. It's clear the restaurant belongs to the same family still. The menu is like any other cantina's, and I've tried the lunch Bolognese lasagna. Great surprise, as it was greatly baked with a very tasty tomato sauce. They were generous on the cheese as a separate topping as well. I also had a canoli (they have cream or chocolate, I tried the cream, it was great). The price was fair for this weekdays only lunch menu, but expect to pay more during weekends. Definitely recommend this place for Italian food lovers.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Italian"
-  ],
-  "dishes": [
-   "Pasta"
-  ],
-  "url": "https://www.google.com/maps/place/Cantina+San+Marco/@-23.557276,-46.603697,17z/data=!4m5!3m4!1s0x94ce5947e57d22bb:0xa4c04c1d707327a9!8m2!3d-23.557276!4d-46.603697"
- },
- {
   "name": "Carlos Pizza",
   "address": "",
   "lat": -23.5593008,
@@ -1945,28 +1901,6 @@
   "url": "https://www.google.com/maps/place/Corrutela/@-23.5553445,-46.6855928,17z/data=!4m5!3m4!1s0x94ce5797479a9edb:0x8b02e9bb58387a4e!8m2!3d-23.5553445!4d-46.6855928"
  },
  {
-  "name": "Costazul Seafood (Santos)",
-  "address": "Av. Senador Pinheiro Machado, 763 - Campo Grande, Santos - SP, 11075-003, Brasil",
-  "lat": -23.9599315,
-  "lng": -46.3446459,
-  "visited": true,
-  "rating": 4,
-  "price": "R$ 140–160",
-  "price_usd": "US$ 10–50",
-  "review": "This one was a real letdown price-wise. I was charged an absurd amount by a \"seafood barbecue\" that was supposed to be the house specialty. However, the octopus had a terrible rubber texture and the scallop was clearly not fresh. We had an unwanted salad from the plate, which couldn't be exchanged by rice. The chef, seeing our bad experience, sent us a bowl of rice and a new octopus cut, which were both great. The chicha morada was good as well. However, we will not be back as the price was too high for an inconsistent experience.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Peruvian"
-  ],
-  "dishes": [
-   "Seafood"
-  ],
-  "url": "https://www.google.com/maps/place/Costazul+Seafood+%28Santos%29/@-23.9599315,-46.3446459,17z/data=!4m5!3m4!1s0x94ce03616f941307:0x7dc9e3c4eff238e0!8m2!3d-23.9599315!4d-46.3446459"
- },
- {
   "name": "Costela de Ouro",
   "address": "",
   "lat": -23.6222003,
@@ -2010,28 +1944,6 @@
    "Pasta"
   ],
   "url": "https://www.google.com/maps/place/Cozinha+dos+Ferrari/@-23.5465044,-46.5848967,17z/data=!4m5!3m4!1s0x94ce5f0480b6c9d9:0x61c3c559ac3aaa4e!8m2!3d-23.5465044!4d-46.5848967"
- },
- {
-  "name": "Croma Burguers (São Caetano do Sul)",
-  "address": "Av. Pres. Kennedy, 899 - Santa Paula, São Caetano do Sul - SP, 09560-010, Brasil",
-  "lat": -23.6200688,
-  "lng": -46.5559569,
-  "visited": true,
-  "rating": 3,
-  "price": "R$ 60–80",
-  "price_usd": "US$ 10–50",
-  "review": "Food here has low quality. Although they offer different types of burgers, all of them have a heavy bread and the ingredients are clearly not that good. They also serve pizza, with an almost raw base, and different types of finger foods, all of them fried to an unhealthy point. Waiters were attentive (shout out to Luis) and price was not high, but wouldn't come back.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Burger"
-  ],
-  "dishes": [
-   "Burger"
-  ],
-  "url": "https://www.google.com/maps/place/Croma+Burguers+%28S%C3%A3o+Caetano+do+Sul%29/@-23.6200688,-46.5559569,17z/data=!4m5!3m4!1s0x94ce5d588f373aff:0x170f969f46101550!8m2!3d-23.6200688!4d-46.5559569"
  },
  {
   "name": "CTN",
@@ -3115,28 +3027,6 @@
   "url": "https://www.google.com/maps/place/Gua.co/@-23.5644272,-46.6548296,17z/data=!4m5!3m4!1s0x94ce599dfd38213f:0xa071197bcfe88b4a!8m2!3d-23.5644272!4d-46.6548296"
  },
  {
-  "name": "Habibs (Vila Mariana)",
-  "address": "Av. Jabaquara, 2436 - Mirandópolis, São Paulo - SP, 04046-400, Brasil",
-  "lat": -23.6256132,
-  "lng": -46.6411644,
-  "visited": true,
-  "rating": 3,
-  "price": "",
-  "price_usd": "",
-  "review": "Place is only good for esfihas. Other foods aren't that great. Waiters are not attentive and waiting time is above normal.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Middle Eastern"
-  ],
-  "dishes": [
-   "Esfiha"
-  ],
-  "url": "https://www.google.com/maps/place/Habibs+%28Vila+Mariana%29/@-23.6256132,-46.6411644,17z/data=!4m5!3m4!1s0x94ce5a57f2f45bc5:0x3b343b07de1108c!8m2!3d-23.6256132!4d-46.6411644"
- },
- {
   "name": "Habib’s - Vila Clementino",
   "address": "R. Domingos de Morais, 2400 - Vila Clementino, São Paulo - SP, 04036-000, Brasil",
   "lat": -23.597306,
@@ -3622,29 +3512,6 @@
   "url": "https://www.google.com/maps/place/Jiquitaia/@-23.5762365,-46.6458279,17z/data=!4m5!3m4!1s0x94ce59ccc605a509:0x3d07d0a16077ef40!8m2!3d-23.5762365!4d-46.6458279"
  },
  {
-  "name": "Joaquim Portucale Bistrô Português",
-  "address": "R. Conselheiro João Alfredo, 349 - Lj 02 - Mooca, São Paulo - SP, 03106-060, Brasil",
-  "lat": -23.5574333,
-  "lng": -46.6134455,
-  "visited": true,
-  "rating": 4,
-  "price": "R$ 100–120",
-  "price_usd": "US$ 10–50",
-  "review": "Fui a este restaurante próximo da hora de fechar a cozinha para o jantar. O horário certamente influenciou minha experiência - com uma casa vazia, a almo-janta ficou decadente. Apesar de bem atendido, foi difícil ignorar o espaço ao meu redor. Falando do prato em específico - um arroz com bacalhau e especiarias, achei um pouco insosso, por incrível que pareça. O sabor marcante do bacalhau sumiu e tive que exagerar o azeite para dar mais graça à refeição. O preço foi ok para os padrões paulistanos.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Portuguese"
-  ],
-  "dishes": [
-   "Fish",
-   "Risotto"
-  ],
-  "url": "https://www.google.com/maps/place/Joaquim+Portucale+Bistr%C3%B4+Portugu%C3%AAs/@-23.5574333,-46.6134455,17z/data=!4m5!3m4!1s0x94ce591a62c12bcd:0x52e527eb822a6e23!8m2!3d-23.5574333!4d-46.6134455"
- },
- {
   "name": "Jojo Lamen",
   "address": "R. Dr. Rafael de Barros, 262, São Paulo, 04003-041",
   "lat": -23.5726795,
@@ -4114,28 +3981,6 @@
   "url": "https://www.google.com/maps/place/Laguna%E2%80%99s/@-23.5543723,-46.6028061,17z/data=!4m5!3m4!1s0x94ce593786ed089f:0xd73f9a36cc839a2!8m2!3d-23.5543723!4d-46.6028061"
  },
  {
-  "name": "Lahmajun",
-  "address": "Praça da Alimentação - R. Frei Caneca, 569 - 2º andar - Consolação, São Paulo - SP, 01307-001, Brasil",
-  "lat": -23.5538161,
-  "lng": -46.6529963,
-  "visited": true,
-  "rating": 5,
-  "price": "R$ 40–60",
-  "price_usd": "US$ 0–10",
-  "review": "Great place to eat pidé, a Turkish plate - I recommend the ricotta one, which is a bit lighter, and the pepperoni one as well. They have decent esfihas as well. To drink, please order the hibiscus tea.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Middle Eastern"
-  ],
-  "dishes": [
-   "Esfiha"
-  ],
-  "url": "https://www.google.com/maps/place/Lahmajun/@-23.5538161,-46.6529963,17z/data=!4m5!3m4!1s0x94ce59ca53fc1ddf:0x9a9281c1107a748c!8m2!3d-23.5538161!4d-46.6529963"
- },
- {
   "name": "Lamen-Açu",
   "address": "Rua Guaraú, 120, São Paulo",
   "lat": -23.61069101911912,
@@ -4427,50 +4272,6 @@
    "Pizza"
   ],
   "url": "https://www.google.com/maps/place/Mans%C3%A3o+da+Pizza/@-23.5849455,-46.6186662,17z/data=!4m5!3m4!1s0x94ce5bdef3d38831:0x59f25652a826b91a!8m2!3d-23.5849455!4d-46.6186662"
- },
- {
-  "name": "Maoz (Augusta)",
-  "address": "R. Augusta, 1523 - Consolação, São Paulo - SP, 01305-100, Brasil",
-  "lat": -23.5568715,
-  "lng": -46.658705,
-  "visited": true,
-  "rating": 4,
-  "price": "",
-  "price_usd": "",
-  "review": "The falafel here is very good. All the ingredients were fresh and I could eat a lot. The letdown is the price, but then again, it's common in the region.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Middle Eastern"
-  ],
-  "dishes": [
-   "Veggie"
-  ],
-  "url": "https://www.google.com/maps/place/Maoz+%28Augusta%29/@-23.5568715,-46.658705,17z/data=!4m5!3m4!1s0x94ce59cd2c454f51:0x668438b5e513fdc8!8m2!3d-23.5568715!4d-46.658705"
- },
- {
-  "name": "Maria Pitanga Torteria",
-  "address": "Av. Irerê, 1961 - Planalto Paulista, São Paulo - SP, 04064-004, Brasil",
-  "lat": -23.6276196,
-  "lng": -46.6456433,
-  "visited": true,
-  "rating": 4,
-  "price": "",
-  "price_usd": "",
-  "review": "Some buffet options, but there's also some customizable pasta that's great. Nice and different ambients.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Bakery & café"
-  ],
-  "dishes": [
-   "Desserts"
-  ],
-  "url": "https://www.google.com/maps/place/Maria+Pitanga+Torteria/@-23.6276196,-46.6456433,17z/data=!4m5!3m4!1s0x94ce5a58bada55c7:0x28d4d78c47b134d0!8m2!3d-23.6276196!4d-46.6456433"
  },
  {
   "name": "Master Curry",
@@ -4981,28 +4782,6 @@
    "Risotto"
   ],
   "url": "https://www.google.com/maps/place/O+Gato+Que+Ri/@-23.5413893,-46.6446868,17z/data=!4m5!3m4!1s0x94ce5845c976dbeb:0xfa0b90c77b983ea1!8m2!3d-23.5413893!4d-46.6446868"
- },
- {
-  "name": "O Mineiro (Maresias)",
-  "address": "R. Nova Iguaçu, 841 - Maresias, São Sebastião - SP, 11628-222, Brasil",
-  "lat": -23.7844005,
-  "lng": -45.5601238,
-  "visited": true,
-  "rating": 4,
-  "price": "R$ 20–40",
-  "price_usd": "US$ 0–10",
-  "review": "Honest per kilo food restaurant, also has other types of services. Ambient is nice and staff people were attentive. Food was good, specially considering the low price.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Brazilian"
-  ],
-  "dishes": [
-   "Rice & Beans"
-  ],
-  "url": "https://www.google.com/maps/place/O+Mineiro+%28Maresias%29/@-23.7844005,-45.5601238,17z/data=!4m5!3m4!1s0x94d281ebd6b0fc63:0x211cef7ee3088605!8m2!3d-23.7844005!4d-45.5601238"
  },
  {
   "name": "O Pedaço da Pizza",
@@ -6497,28 +6276,6 @@
   "url": "https://maps.app.goo.gl/x4p4ytqA2xJiEbDJ8"
  },
  {
-  "name": "Tea Connection",
-  "address": "Alameda Lorena, 1271 - Jardim Paulista, São Paulo - SP, 01424-001, Brasil",
-  "lat": -23.565539,
-  "lng": -46.6643143,
-  "visited": true,
-  "rating": 3,
-  "price": "R$ 100–120",
-  "price_usd": "US$ 10–50",
-  "review": "I went with high expectations for the food and the drink. I ordered a tangerine iced tea, tapioca cubes and a salmon with spaghetti and orange vegetables. The drink had a very weird taste at the beginning, but at the end was passable. Tapioca cubes came good, but the sauce was too liquid. Food was totally subpar for the price I paid. Would come back for a second chance but only for hot teas.",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Bakery & café"
-  ],
-  "dishes": [
-   "Brunch"
-  ],
-  "url": "https://maps.google.com/?cid=17752937110363742190"
- },
- {
   "name": "Temakeria e Cia",
   "address": "",
   "lat": -23.5662779,
@@ -7005,28 +6762,6 @@
    "Meat"
   ],
   "url": "https://maps.app.goo.gl/3u7veP5wDBkU4NnZ8"
- },
- {
-  "name": "Yankees American Bar e Hookah",
-  "address": "Rua Serra de Juréa, 550, São Paulo",
-  "lat": -23.5464751,
-  "lng": -46.5716555,
-  "visited": true,
-  "rating": 3,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Restaurants",
-  "categories": [
-   "Restaurants"
-  ],
-  "cuisine": [
-   "Burger"
-  ],
-  "dishes": [
-   "Burger"
-  ],
-  "url": "https://maps.google.com/?cid=4456258018207827178"
  },
  {
   "name": "Z Deli",
