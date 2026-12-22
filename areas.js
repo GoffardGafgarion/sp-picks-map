@@ -1,10 +1,11 @@
-// The "Areas to avoid" switch: the largest favela groups, Cracolândia and Glicério in red, districts with the most phone robberies per km² in yellow.
+// The "Areas to avoid" switch: the largest favela groups and the zones picked by hand in red, districts with the most phone robberies per km² in yellow.
 // The data comes from data/areas.json, built by tools/build_areas.py. Off until the visitor turns it on.
 const AREAS=(()=>{
   const COLOR={yellow:["#f5c400",.22,"#c79a00"],red:["#e5322d",.32,"#c4201b"]};
-  const about={
-    red:p=>p.why?["Avoid this area",p.why]:[`Favela${p.others?` and ${p.others} smaller ${p.others===1?"one":"ones"} next to it`:""}, ${p.city}`,"Don't go in without a local guide."],
-    yellow:p=>["Many phone robberies",`Keep your phone out of sight on the street. ${p.robberies.toLocaleString("en-US")} phone robberies recorded ${p.police?`by the ${p.police} police district, `:"in "}${p.period}.`]
+  // One message per colour, the same everywhere.
+  const ABOUT={
+    red:["Avoid this area","You'd be vulnerable here without knowing your surroundings."],
+    yellow:["Watch your phone","Phone theft is common here, so keep it out of sight on the street."]
   };
   let popup;
 
@@ -29,9 +30,9 @@ const AREAS=(()=>{
       if(!on||blocked())return;
       const hit=map.queryRenderedFeatures(e.point,{layers:["areas-red","areas-yellow"]})[0];
       if(!hit)return;
-      const p=hit.properties,[title,text]=about[p.kind](p),box=document.createElement("div");
+      const box=document.createElement("div");
       box.className="pop";
-      for(const [tag,value] of [["h2",p.name||title],...(p.name?[["p",title]]:[]),["p",text]]){const el=document.createElement(tag);el.textContent=value;box.append(el)}
+      ABOUT[hit.properties.kind].forEach((text,i)=>{const el=document.createElement(i?"p":"h2");el.textContent=text;box.append(el)});
       popup=new maplibregl.Popup({maxWidth:`${Math.min(300,innerWidth-24)}px`}).setLngLat(e.lngLat).setDOMContent(box).addTo(map);
     });
     button.hidden=false;
