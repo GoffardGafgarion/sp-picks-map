@@ -1148,6 +1148,26 @@
   "url": "https://maps.app.goo.gl/gB36kBxw9Z74EG8h7"
  },
  {
+  "name": "Macondo Raízes Colombianas La Casa",
+  "address": "Rua Cardeal Arcoverde, 1361, São Paulo",
+  "lat": -23.5597151,
+  "lng": -46.6849862,
+  "visited": false,
+  "rating": null,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Colombian"
+  ],
+  "dishes": [],
+  "url": "https://maps.google.com/?cid=1608737965403382926"
+ },
+ {
   "name": "Ça-Va Café",
   "address": "",
   "lat": -23.5920639,
