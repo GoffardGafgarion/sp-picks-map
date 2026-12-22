@@ -108,7 +108,7 @@
     if(topic){
       if(!single)for(const p of places)listed.get(p.url)?.addEventListener("click",e=>{
         if(e.ctrlKey||e.metaKey||e.shiftKey)return;   // a new tab opens the place's own page
-        e.preventDefault();if(phone.matches)openList(false);goTo(p);openPopup(p);
+        e.preventDefault();if(phone.matches)openList(false);TRACK.place(p);goTo(p);openPopup(p);
       });
       show();
       // On phones the list is closed, so the pop-up says what this place is.
@@ -130,7 +130,7 @@
     p.w=w;p.h=w*54/44;
     for(const [k,v] of [["--w",p.w],["--h",p.h],["--dot",dot]])el.style.setProperty(k,v+"px");
     b.innerHTML=PINS.pin(c,p.visited,c==="Restaurants"&&foodType(p))+PINS.dot(c,p.visited);
-    b.addEventListener("click",e=>{e.stopPropagation();openPopup(p)});
+    b.addEventListener("click",e=>{e.stopPropagation();TRACK.place(p);openPopup(p)});
     el.append(b);p.el=el;p.button=b;
     p.marker=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat([p.lng,p.lat]);
   }
@@ -329,7 +329,7 @@
   function go(n){if(n>2)return finish();step=n;paintAsk();$("ask-title").focus()}
   function finish(){
     if(!draft.types.includes("Restaurants"))draft.cuisines=[];
-    search=copy(draft);first=false;apply(ask);
+    TRACK.search(draft,search);search=copy(draft);first=false;apply(ask);
   }
   $("ask-next").addEventListener("click",()=>go(step+1));
   $("ask-back").addEventListener("click",()=>go(step-1));
@@ -437,7 +437,7 @@
   $("open-filters").addEventListener("click",()=>{if(!types.length)return;draft=copy(search);popup?.remove();paintFilters();filters.showModal()});
   $("filters-close").addEventListener("click",()=>filters.close());
   $("f-clear").addEventListener("click",()=>{Object.assign(draft,{types:[],budget:null,seen:"all",cuisines:[]});paintFilters()});
-  $("f-show").addEventListener("click",()=>{search=copy(draft);apply(filters)});
+  $("f-show").addEventListener("click",()=>{TRACK.search(draft,search);search=copy(draft);apply(filters)});
   closeOnBackdrop(filters,()=>true);
   for(const f of document.querySelectorAll("dialog form"))f.addEventListener("submit",e=>e.preventDefault());
 }
