@@ -90,7 +90,7 @@
     }
     types=PINS.categories.filter(c=>places.some(p=>p.types.includes(c)));
     search.types=search.types.filter(t=>types.includes(t));
-    if(topic){for(const p of places)listed.get(p.url)?.addEventListener("click",()=>{openList(false);goTo(p);openPopup(p)});show();return}
+    if(topic){for(const p of places)listed.get(p.url)?.addEventListener("click",()=>{if(phone.matches)openList(false);goTo(p);openPopup(p)});show();return}
     repairStay();
     if(saved&&search.types.length)show();
     else{show(false);openAsk(true)}
@@ -205,18 +205,20 @@
 
   /* ---------- Topic pages ---------- */
 
-  // On phones the list is hidden until the arrow is tapped or swiped up. On computers it is always there.
+  // On phones the list is hidden until the arrow is tapped or swiped up. On computers it is open until it's closed.
+  const phone=matchMedia("(max-width:719px)"),isOpen=()=>phone.matches?document.body.classList.contains("list-open"):!document.body.classList.contains("list-closed");
+  function paintToggle(){const b=$("topic-toggle"),on=isOpen();b.setAttribute("aria-expanded",on);b.setAttribute("aria-label",on?"Hide the list":"Show the list")}
   function openList(on){
-    document.body.classList.toggle("list-open",on);
-    const b=$("topic-toggle");b.setAttribute("aria-expanded",on);b.setAttribute("aria-label",on?"Hide the list":"Show the list");
-    if(on)popup?.remove();
+    if(phone.matches){document.body.classList.toggle("list-open",on);if(on)popup?.remove()}
+    else{document.body.classList.toggle("list-closed",!on);map.resize();layoutPins();$(on?"topic-close":"topic-toggle").focus({preventScroll:true})}
+    paintToggle();
   }
   // The list follows the finger: up from the arrow, down from the arrow or from the top of the list.
   function swipeList(){
-    const body=$("topic-body"),phone=matchMedia("(max-width:719px)");
+    const body=$("topic-body");
     let start=null,moved=0;
     topic.addEventListener("touchstart",e=>{
-      start=phone.matches&&e.touches.length===1?{y:e.touches[0].clientY,arrow:$("topic-toggle").contains(e.target),open:document.body.classList.contains("list-open")}:null;moved=0;
+      start=phone.matches&&e.touches.length===1?{y:e.touches[0].clientY,arrow:$("topic-toggle").contains(e.target),open:isOpen()}:null;moved=0;
     },{passive:true});
     topic.addEventListener("touchmove",e=>{
       if(!start)return;
@@ -243,7 +245,7 @@
     const {x,y}=map.project([p.lng,p.lat]),{clientWidth:w,clientHeight:h}=map.getContainer();
     if(x<0||x>w||y<0||y>h)map.jumpTo({center:[p.lng,p.lat]});
   }
-  if(topic){$("topic-toggle").addEventListener("click",()=>openList(!document.body.classList.contains("list-open")));swipeList()}
+  if(topic){$("topic-toggle").addEventListener("click",()=>openList(!isOpen()));$("topic-close").addEventListener("click",()=>openList(false));phone.addEventListener("change",paintToggle);paintToggle();swipeList()}
   // A new search leaves the topic for the full map.
   function apply(dlg){save();dlg.close();if(topic)location.href="./";else show()}
 
