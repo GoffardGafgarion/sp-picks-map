@@ -24,12 +24,8 @@
   function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates"])delete s[k];/* saved while the questions still asked for dates */if(!BUDGETS.some(b=>b[0]===s.budget))s.budget=null;/* a range that no longer exists */return {...blank(),...s}}catch{return null}}
   function save(){try{localStorage.setItem(STORE,JSON.stringify(search))}catch{/* private mode: the search just isn't remembered */}}
 
-  // Topic pages (tools/build_pages.py) list their places in a panel, and the map shows exactly those.
-  const topic=$("topic"),listed=topic&&new Map([...topic.querySelectorAll("[data-url]")].map(b=>[b.dataset.url,b]));
-
   const saved=load();
   let search=saved||blank();   // what the map shows
-  if(topic)search={...blank(),types:[topic.dataset.bar],stay:search.stay,rides:search.rides};
   let draft=copy(search);      // what an open screen is editing
   let places=[],stations=[],types=[],popup=null,stayMarker=null;
 
@@ -90,7 +86,6 @@
     }
     types=PINS.categories.filter(c=>places.some(p=>p.types.includes(c)));
     search.types=search.types.filter(t=>types.includes(t));
-    if(topic){for(const p of places)listed.get(p.url)?.addEventListener("click",()=>{topicMap(true);goTo(p);openPopup(p)});show();return}
     repairStay();
     if(saved&&search.types.length)show();
     else{show(false);openAsk(true)}
@@ -112,7 +107,7 @@
   let shown=[];
   function show(move=true){
     popup?.remove();
-    const hit=rank(places.filter(p=>listed?listed.has(p.url):matches(p,search)),search),on=new Set(hit);
+    const hit=rank(places.filter(p=>matches(p,search)),search),on=new Set(hit);
     for(const p of places)if(!on.has(p))p.marker.remove();
     for(const p of hit)if(!shown.includes(p))p.marker.addTo(map);
     shown=hit;
@@ -136,7 +131,7 @@
   // Full pins where there's room, dots elsewhere, best-ranked first.
   // Places outside the screen count too, so moving the map never changes which ones are pins.
   function layoutPins(){
-    const taken=[],{clientWidth:W,clientHeight:H}=map.getContainer(),need=shown.length>FEW?starsNeeded(map.getZoom()):0;
+    const taken=[],W=innerWidth,H=innerHeight,need=shown.length>FEW?starsNeeded(map.getZoom()):0;
     if(search.stay){const s=map.project([search.stay.lng,search.stay.lat]);taken.push({x:s.x,y:s.y+20,w:44,h:54})}
     shown.forEach(p=>{
       const {x,y}=map.project([p.lng,p.lat]),w=p.w*scale,h=p.h*scale;
@@ -154,7 +149,7 @@
   map.on("moveend",layoutPins);
   function frame(){
     const pad={top:130,bottom:50,left:40,right:40},opt={padding:pad,animate:!calm,duration:700};
-    if(search.stay&&!topic){map.easeTo({center:[search.stay.lng,search.stay.lat],zoom:13.5,animate:!calm,duration:700});return}
+    if(search.stay){map.easeTo({center:[search.stay.lng,search.stay.lat],zoom:13.5,animate:!calm,duration:700});return}
     if(!shown.length)return;
     // Ignore the farthest tenth on each side, so one place at the coast doesn't zoom the city out.
     const cut=k=>{const v=shown.map(p=>p[k]).sort((a,b)=>a-b),n=v.length>9?Math.floor(v.length/10):0;return [v[n],v[v.length-1-n]]};
@@ -197,28 +192,10 @@
   function keepInView(){
     if(!popup)return;
     const r=popup.getElement().getBoundingClientRect(),top=$("bar").getBoundingClientRect().bottom+10,pin=98;
-    const {left,right,bottom}=map.getContainer().getBoundingClientRect();
-    const dx=r.left<left+12?r.left-left-12:r.right>right-12?r.right-right+12:0;
-    const dy=r.top<top?r.top-top:r.bottom+pin>bottom?r.bottom+pin-bottom:0;
+    const dx=r.left<12?r.left-12:r.right>innerWidth-12?r.right-innerWidth+12:0;
+    const dy=r.top<top?r.top-top:r.bottom+pin>innerHeight?r.bottom+pin-innerHeight:0;
     if(dx||dy)map.panBy([dx,dy],{animate:!calm,duration:300});
   }
-
-  /* ---------- Topic pages ---------- */
-
-  // On phones the list shares the screen with the map. Opening a place gives the map the whole screen, and the button brings the list back.
-  function topicMap(on){
-    document.body.classList.toggle("topic-map",on);
-    $("topic-toggle").textContent=on?"Back to the list":"Show the map";
-    map.resize();
-  }
-  // A place picked in the list can be far off the screen: bring it into view before its pop-up opens.
-  function goTo(p){
-    const {x,y}=map.project([p.lng,p.lat]),{clientWidth:w,clientHeight:h}=map.getContainer();
-    if(x<0||x>w||y<0||y>h)map.jumpTo({center:[p.lng,p.lat]});
-  }
-  if(topic)$("topic-toggle").addEventListener("click",()=>{popup?.remove();topicMap(!document.body.classList.contains("topic-map"));frame()});
-  // A new search leaves the topic for the full map.
-  function apply(dlg){save();dlg.close();if(topic)location.href="./";else show()}
 
   /* ---------- Search bar ---------- */
 
@@ -275,7 +252,7 @@
   function go(n){if(n>2)return finish();step=n;paintAsk();$("ask-title").focus()}
   function finish(){
     if(!draft.types.includes("Restaurants"))draft.cuisines=[];
-    search=copy(draft);first=false;apply(ask);
+    search=copy(draft);save();first=false;ask.close();show();
   }
   $("ask-next").addEventListener("click",()=>go(step+1));
   $("ask-back").addEventListener("click",()=>go(step-1));
@@ -383,7 +360,7 @@
   $("open-filters").addEventListener("click",()=>{if(!types.length)return;draft=copy(search);popup?.remove();paintFilters();filters.showModal()});
   $("filters-close").addEventListener("click",()=>filters.close());
   $("f-clear").addEventListener("click",()=>{Object.assign(draft,{types:[],budget:null,seen:"all",cuisines:[]});paintFilters()});
-  $("f-show").addEventListener("click",()=>{search=copy(draft);apply(filters)});
+  $("f-show").addEventListener("click",()=>{search=copy(draft);save();filters.close();show()});
   closeOnBackdrop(filters,()=>true);
   for(const f of document.querySelectorAll("dialog form"))f.addEventListener("submit",e=>e.preventDefault());
 }
