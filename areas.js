@@ -1,9 +1,9 @@
-// The "Areas to avoid" switch: favelas in red, districts with many phone robberies in yellow.
+// The "Areas to avoid" switch: the largest favelas, Cracolândia and Glicério in red, districts with many phone robberies in yellow.
 // The data comes from data/areas.json, built by tools/build_areas.py. Off until the visitor turns it on.
 const AREAS=(()=>{
   const COLOR={yellow:["#f5c400",.22,"#c79a00"],red:["#e5322d",.32,"#c4201b"]};
   const about={
-    red:p=>[`Favela, ${p.city}`,"Don't go in without a local guide."],
+    red:p=>p.why?["Avoid this area",p.why]:[`Favela, ${p.city}`,`Don't go in without a local guide. ${p.residents.toLocaleString("en-US")} residents (2022 Census).`],
     yellow:p=>["Many phone robberies",`Keep your phone out of sight on the street. ${p.robberies.toLocaleString("en-US")} phone robberies recorded ${p.police?`by the ${p.police} police district, `:"in "}${p.period}.`]
   };
   let popup;
