@@ -7158,9 +7158,9 @@
   "price": "",
   "price_usd": "",
   "review": "",
-  "category": "Football Stadiums",
+  "category": "Stadiums",
   "categories": [
-   "Football Stadiums"
+   "Stadiums"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7433,7 +7433,8 @@
   "review": "One of the only places in São Paulo where nature is still respected. Surrounded by Aboriginal shelters, this place hosts a cool, friendly park at the bottom and, if you've got the courage (or a car, because there's a road going up too), you can hike the mountain among trees and wildlife. At the top, a rewarding view of northern São Paulo awaits you. There's also a huge antenna tower and you can climb to it's base through a long stairway for an even better view. The hike has an easy difficulty, except for the end, which has a sequence intricate stairs/stones.",
   "category": "Parks",
   "categories": [
-   "Parks"
+   "Parks",
+   "Landmarks"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7448,7 +7449,7 @@
   "rating": 5,
   "price": "",
   "price_usd": "",
-  "review": "",
+  "review": "The quintessential São Paulo Park, it hosts many Oscar Niemeyer architecture gems, lots of green, gathers all tribes, has Futsal, Football, Basketball, Tennis, Beach Volley courts, big grass fields, a lake, some msueums and a racing/cycling track that goes around it. You didn't visit São Paulo if you didn't come here.",
   "category": "Parks",
   "categories": [
    "Parks",
@@ -7477,7 +7478,7 @@
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0xd8cac2fbf200334a"
  },
  {
-  "name": "Trianon park",
+  "name": "Trianon Park",
   "address": "Rua Peixoto Gomide, 949 - Cerqueira César, São Paulo - SP, 01409-001, Brasil",
   "lat": -23.5615399,
   "lng": -46.657111,
@@ -7511,25 +7512,6 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x6f6b8e0ec9daadd1"
- },
- {
-  "name": "Pico do Jaraguá",
-  "address": "",
-  "lat": -23.4584254,
-  "lng": -46.7670295,
-  "visited": true,
-  "rating": 5,
-  "price": "",
-  "price_usd": "",
-  "review": "",
-  "category": "Hikes",
-  "categories": [
-   "Hikes",
-   "Landmarks"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://www.google.com/maps/place/Pico+do+Jaragu%C3%A1/data=!4m2!3m1!1s0x94cefc6a13818a0f:0x9d5f49196027cd5b"
  },
  {
   "name": "Ibirapuera Planetary",
@@ -7811,9 +7793,9 @@
   "price": "",
   "price_usd": "",
   "review": "",
-  "category": "Football Stadiums",
+  "category": "Stadiums",
   "categories": [
-   "Football Stadiums"
+   "Stadiums"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7829,9 +7811,9 @@
   "price": "",
   "price_usd": "",
   "review": "",
-  "category": "Football Stadiums",
+  "category": "Stadiums",
   "categories": [
-   "Football Stadiums"
+   "Stadiums"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7847,9 +7829,9 @@
   "price": "",
   "price_usd": "",
   "review": "",
-  "category": "Football Stadiums",
+  "category": "Stadiums",
   "categories": [
-   "Football Stadiums"
+   "Stadiums"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7865,9 +7847,9 @@
   "price": "",
   "price_usd": "",
   "review": "",
-  "category": "Football Stadiums",
+  "category": "Stadiums",
   "categories": [
-   "Football Stadiums"
+   "Stadiums"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7896,7 +7878,7 @@
   "url": "https://maps.app.goo.gl/Re5ZoAFWxvQhejqq6"
  },
  {
-  "name": "Caminho do Lago de Cristal",
+  "name": "Crystal Lake Path",
   "address": "",
   "lat": -23.7798674,
   "lng": -46.3824551,
@@ -7904,7 +7886,7 @@
   "rating": 4,
   "price": "",
   "price_usd": "",
-  "review": "",
+  "review": "A hard hike that's officially forbidden to visit, but I went anyways. If you're really hardcore on hiking, you can climb the mountains down to Cubatão and reach the beaches and maybe come back afterwards - that's a 3 days hike minimum, but I know people that did it. I just stuck on the first lake I found.",
   "category": "Hikes",
   "categories": [
    "Hikes"
@@ -8241,5 +8223,332 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/FAaYdkg1SsBDVuH36"
+ },
+ {
+  "name": "Mooca Park",
+  "address": "",
+  "lat": -23.5714074,
+  "lng": -46.590214,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "Small park dedicated to the neighborhood. Has some football and futsal pitches, a public pool, a small library and some government buildings. Nice for a quick stroll if you're around. I made a photoshoot here once!",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/V3hytxU5S2ZLbLUk6"
+ },
+ {
+  "name": "CERET",
+  "address": "",
+  "lat": -23.5596647,
+  "lng": -46.557685,
+  "visited": false,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "A club accessible to the public, famous for its pools and basketball.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/ypYcsHVr2xwTWL447"
+ },
+ {
+  "name": "São Paulo Zoo",
+  "address": "Avenida Miguel Estefno, 4241, São Paulo, 04301-905",
+  "lat": -23.6508651,
+  "lng": -46.6204576,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Well, a standard zoo.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/sRaSMR3yFkEVxiVw6"
+ },
+ {
+  "name": "Sambodromo do Anhembi",
+  "address": "Avenida Olavo Fontoura, 1209, São Paulo, 02012-021",
+  "lat": -23.5162634,
+  "lng": -46.6432255,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "The place where the official Carnival parade takes place. Access is made through metro + shuttle or bus. I suggest you bring lots of energy and a raincoat!",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/c26UuqudNUYCj7P89"
+ },
+ {
+  "name": "Toronto City Park",
+  "address": "",
+  "lat": -23.5037561,
+  "lng": -46.7276201,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Top 3 parks in São Paulo IMO. has a nice lake in it, both secluded and open areas, lots of people walking cute dogs.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/g1uSsEArL1fFVmBT9"
+ },
+ {
+  "name": "Lina and Paulo Raia Park",
+  "address": "Vila Guarani, São Paulo, 04344-020",
+  "lat": -23.6362387,
+  "lng": -46.6426538,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "A very small park close to the Itau bank site. Nice for a quick stroll if you're around.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/TZmfeirgo9ufhaZa8"
+ },
+ {
+  "name": "Bicycles Park",
+  "address": "Alameda Iraé, São Paulo, 04075-000",
+  "lat": -23.5995116,
+  "lng": -46.6566846,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "Literal place for cyclists, has a track for them. Less crowded than Ibirapuera.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/dMWdqCY6gNPq9r3PA"
+ },
+ {
+  "name": "Ibirapuera Arena",
+  "address": "Rua Manuel da Nóbrega, 1361, São Paulo, 04001-140",
+  "lat": -23.5775382,
+  "lng": -46.6563889,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Old but decently preserved arena that hosts big matches of Volleyball, Basketball and more niche stuff like UFC and League of Legends. The main reference of indoor arena in the city.",
+  "category": "Stadiums",
+  "categories": [
+   "Stadiums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/d2gsK5Z97ieLRgrs6"
+ },
+ {
+  "name": "Municipal Market",
+  "address": "Rua da Cantareira, 306, São Paulo, 01024-900",
+  "lat": -23.5420217,
+  "lng": -46.6294111,
+  "visited": true,
+  "rating": 3,
+  "price": "",
+  "price_usd": "",
+  "review": "The official scamming hub in São Paulo. Don't buy fruits here. Food stalls are super expensive. Come, see the architecture, eat the mortadella sandwich and that's it.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks",
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/FoZ7jSYkLjiBKMfGA"
+ },
+ {
+  "name": "Sé Cathedral",
+  "address": "Praça da Sé, São Paulo, 01001-000",
+  "lat": -23.5512802,
+  "lng": -46.6343427,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "This church is in front of São Paulo's ground zero. It has an eccletic gothic style and holds regular masses. It's free to enter, although you can take a tour to reach its high corridors and even have a brunch here.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/boStFEmmE4jYbJAB8"
+ },
+ {
+  "name": "Santa Ifigênia Street",
+  "address": "Rua Santa Ifigênia, São Paulo, 01207-010",
+  "lat": -23.5389585,
+  "lng": -46.6388113,
+  "visited": true,
+  "rating": 2,
+  "price": "",
+  "price_usd": "",
+  "review": "The place in the city to shop for electronics and other home appliance stuff. Only come here if you must.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/p2swg2RowGXP2Mo87"
+ },
+ {
+  "name": "Dom Pedro II Park",
+  "address": "",
+  "lat": -23.54604,
+  "lng": -46.627653,
+  "visited": true,
+  "rating": 1,
+  "price": "",
+  "price_usd": "",
+  "review": "Great place to meet fellow crackheads.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/x9S8YY3dM5mFc8mf6"
+ },
+ {
+  "name": "25th March Street",
+  "address": "Rua 25 de Março, São Paulo, 01015-020",
+  "lat": -23.5436238,
+  "lng": -46.6325199,
+  "visited": true,
+  "rating": 1,
+  "price": "",
+  "price_usd": "",
+  "review": "The most crowded place on Earth after Social Security building. Simply don't come.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/f4KcF9KwHZtFKxgN6"
+ },
+ {
+  "name": "Obelisk to the 1932 Heroes",
+  "address": "",
+  "lat": -23.5847124,
+  "lng": -46.6547474,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "A place where the remains of the 1932 revolution martyrs lie. Tricky to have a guided tour, but worthy.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/5P2XmFnDTjywzC5j6"
+ },
+ {
+  "name": "Zu Lai Temple",
+  "address": "Estrada Fernando Nobre, 1461, Cotia, 06705-490",
+  "lat": -23.5856617,
+  "lng": -46.8824662,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "Ther main Buddhist temple in Brazil, likely. Quite far, but there are both direct buses from downtown or buses departing from São Paulo-Morumbi station + 15 mins walk.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/kcKehW9Rq8b8qJEC6"
+ },
+ {
+  "name": "Arts Plaza",
+  "address": "Largo 21 de Abril, Embu das Artes",
+  "lat": -23.6494862,
+  "lng": -46.8524648,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "A place near São Paulo where you can get small town vibes, with nice artisanal goods for sale and cozy restaurants.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping",
+   "Landmarks",
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/g6xBLD7vH8opmekr8"
+ },
+ {
+  "name": "Interlagos Autodrome",
+  "address": "Avenida Senador Teotônio Vilela, 261, São Paulo, 04801-010",
+  "lat": -23.7045881,
+  "lng": -46.6992652,
+  "visited": true,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "The place for racing in São Paulo, holds F1, Stock Car, Formula Truck, Porsche Cup and many other races throughout the year. Accessible through train + walk.",
+  "category": "Stadiums",
+  "categories": [
+   "Stadiums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/TV9VJBSxqC5akqen9"
+ },
+ {
+  "name": "Praia do Sol Park",
+  "address": "",
+  "lat": -23.696076,
+  "lng": -46.7164446,
+  "visited": false,
+  "rating": 4,
+  "price": "",
+  "price_usd": "",
+  "review": "Riverside park that's very far from downtown, but a decent option if you're close.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/aiDZwfmKQmQPaV5U8"
  }
 ]
