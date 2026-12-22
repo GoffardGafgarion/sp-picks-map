@@ -269,7 +269,7 @@ def about_page(home, places):
     on_map = [p for p in places if p["lat"] is not None]
     for key, value in {
         "places": len(on_map), "visited": sum(p["visited"] for p in on_map), "tip": escape(TIP_LINK),
-        **{key: re.search(file + r"\?v=\d+", home)[0] for key, file in {"css": "app.css", "pins": "pins.js", "food": "food.js"}.items()},
+        **{key: re.search(file + r"\?v=\d+", home)[0] for key, file in {"css": "app.css", "pins": "pins.js", "food": "food.js", "track": "track.js"}.items()},
     }.items():
         html = html.replace("{" + key + "}", str(value))
     if "data-gap" in html:

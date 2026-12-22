@@ -15,6 +15,8 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 
 - `about.html`: the info page, with the tip button. Built by `tools/build_pages.py` from `tools/about.html`. `TIP_LINK` in that script is the public address of a Stripe payment link. While it is empty, the page has no tip section. Never put a Stripe key in this repository.
 
-When `app.css`, `app.js`, `transit.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
+- `track.js`: visit statistics with Umami Cloud, on every page: page views, places opened, and the types, cuisines and budgets searched. Never the stay or anything typed. `WEBSITE` is the public website id; while it is empty, nothing is sent. Open the map once with `#ignore-me` at the end of its address to leave a browser out.
+
+When `app.css`, `app.js`, `transit.js`, `track.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
 
 Restaurants share one until they get their own.
