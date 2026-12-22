@@ -1,6 +1,6 @@
 {
-  // Tags in the data that aren't a category of their own on the site.
-  const ALIAS={"Bookstore":"Shopping"};
+  // Bookstores have their own button and still show up under Shopping.
+  const ALSO={"Bookstore":["Shopping"]};
   const BUDGETS=[["0-10","US$ 0–10",0,10],["10-50","US$ 10–50",10,50],["50-100","US$ 50–100",50,100],["100+","US$ 100+",100,Infinity]];
   // [pin width, dot width] in px by star rating. Places without stars get the 3-star size.
   const SIZE={5:[54,16],4:[46,14],3:[38,12],2:[32,10],1:[28,9]};
@@ -67,7 +67,7 @@
     places=P.filter(p=>p.lat!=null);
     for(const p of places){
       p.categories=p.categories||[p.category];
-      p.types=[...new Set(p.categories.map(c=>ALIAS[c]||c))].filter(c=>PINS.categories.includes(c));
+      p.types=[...new Set(p.categories.flatMap(c=>[c,...ALSO[c]||[]]))].filter(c=>PINS.categories.includes(c));
       p.range=priceRange(p);
       p.station=nearest(p);
       addPin(p);
