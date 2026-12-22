@@ -7442,7 +7442,7 @@
  },
  {
   "name": "Ibirapuera Park",
-  "address": "",
+  "address": "Avenida Pedro Álvares Cabral, São Paulo, 04094-050",
   "lat": -23.5877126,
   "lng": -46.6585214,
   "visited": true,
@@ -7857,7 +7857,7 @@
  },
  {
   "name": "Café Mestiço",
-  "address": "",
+  "address": "Avenida Paulista, 509, São Paulo, 01311-000",
   "lat": -23.5683626,
   "lng": -46.6487867,
   "visited": true,
@@ -8063,7 +8063,7 @@
  },
  {
   "name": "Sala Tiradentes - São Paulo Sacred Art Museum",
-  "address": "",
+  "address": "Tiradentes metro station, Avenida Tiradentes, São Paulo, 01102-000",
   "lat": -23.5310769,
   "lng": -46.6320137,
   "visited": false,
@@ -8171,7 +8171,7 @@
  },
  {
   "name": "MDS - Sexual Diversity Museum",
-  "address": "",
+  "address": "República metro station, Rua do Arouche, 24, São Paulo, 01219-001",
   "lat": -23.5430052,
   "lng": -46.6439961,
   "visited": true,
@@ -8207,7 +8207,7 @@
  },
  {
   "name": "Cantareira State Park - Núcleo Pedra Grande",
-  "address": "",
+  "address": "Estrada da Chapada, São Paulo, 02636-000",
   "lat": -23.4546902,
   "lng": -46.6358381,
   "visited": false,
@@ -8244,7 +8244,7 @@
  },
  {
   "name": "CERET",
-  "address": "",
+  "address": "Rua Canuto de Abreu, s/n, São Paulo",
   "lat": -23.5596647,
   "lng": -46.557685,
   "visited": false,
@@ -8298,7 +8298,7 @@
  },
  {
   "name": "Toronto City Park",
-  "address": "",
+  "address": "Avenida Cardeal Mota, 84, São Paulo, 05101-195",
   "lat": -23.5037561,
   "lng": -46.7276201,
   "visited": true,
@@ -8316,7 +8316,7 @@
  },
  {
   "name": "Lina and Paulo Raia Park",
-  "address": "Vila Guarani, São Paulo, 04344-020",
+  "address": "Rua Volkswagen, s/n, São Paulo, 04344-020",
   "lat": -23.6362387,
   "lng": -46.6426538,
   "visited": true,
@@ -8425,7 +8425,7 @@
  },
  {
   "name": "Dom Pedro II Park",
-  "address": "",
+  "address": "Parque Dom Pedro II, Sé, São Paulo",
   "lat": -23.54604,
   "lng": -46.627653,
   "visited": true,
@@ -8461,7 +8461,7 @@
  },
  {
   "name": "Obelisk to the 1932 Heroes",
-  "address": "",
+  "address": "Avenida Pedro Álvares Cabral, São Paulo, 04094-050",
   "lat": -23.5847124,
   "lng": -46.6547474,
   "visited": false,
@@ -8535,7 +8535,7 @@
  },
  {
   "name": "Praia do Sol Park",
-  "address": "",
+  "address": "Avenida Atlântica, 3100, São Paulo, 04772-001",
   "lat": -23.696076,
   "lng": -46.7164446,
   "visited": false,
@@ -8550,5 +8550,28 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/aiDZwfmKQmQPaV5U8"
+ },
+ {
+  "name": "Chocolateria da Serra",
+  "address": "Avenida Doutor Luís Felippe França Ramos, Mairiporã",
+  "lat": -23.4048424,
+  "lng": -46.6384713,
+  "visited": true,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Other"
+  ],
+  "dishes": [
+   "Desserts",
+   "Chocolate"
+  ],
+  "url": "https://maps.app.goo.gl/NK1ToJk87LsJeZUZ9"
  }
 ]
