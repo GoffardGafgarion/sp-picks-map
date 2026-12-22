@@ -7154,7 +7154,7 @@
   "lat": -23.5532921,
   "lng": -46.6048538,
   "visited": true,
-  "rating": 0,
+  "rating": 5,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -7445,7 +7445,7 @@
   "lat": -23.5877126,
   "lng": -46.6585214,
   "visited": true,
-  "rating": null,
+  "rating": 5,
   "price": "",
   "price_usd": "",
   "review": "",
@@ -7456,7 +7456,7 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": ""
+  "url": "https://maps.app.goo.gl/yR2xarwnmJz1YLnH8"
  },
  {
   "name": "Independence Park",
@@ -7467,7 +7467,7 @@
   "rating": 5,
   "price": "",
   "price_usd": "",
-  "review": "One of the most historical parks in São Paulo. Hosts a big Palace (which I couldn't visit due to maintenance restrictions), some museums and a mausoleum with the supposed tomb of the founder of the Brazilian Republic and his wife. If you want to reach it via public transportation, the nearest metro is very far, so buses are the best option.",
+  "review": "One of the most historical parks in São Paulo. Has a big palace that serves as the independence museum, fountains, grass that's ideal for picnics, a mausoleum with the remains of Dom Pedro I and his wife and a market with a variety of stalls during weekends. One of the best places to chill in the city.",
   "category": "Parks",
   "categories": [
    "Parks"
@@ -8222,5 +8222,24 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/KxancQDD1V2zQvHM6"
+ },
+ {
+  "name": "Cantareira State Park - Núcleo Pedra Grande",
+  "address": "",
+  "lat": -23.4546902,
+  "lng": -46.6358381,
+  "visited": false,
+  "rating": 5,
+  "price": "",
+  "price_usd": "",
+  "review": "",
+  "category": "Parks",
+  "categories": [
+   "Parks",
+   "Hikes"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/FAaYdkg1SsBDVuH36"
  }
 ]
