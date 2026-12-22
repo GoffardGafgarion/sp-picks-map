@@ -21,3 +21,5 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 When `app.css`, `app.js`, `transit.js`, `track.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
 
 Restaurants share one until they get their own.
+
+`googleca31f91fe1210426.html` proves to Google Search Console that the owner controls this address. Never delete it.
