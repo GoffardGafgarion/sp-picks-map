@@ -262,14 +262,14 @@ def place_page(home, p, places):
 
 
 def about_page(home, places):
-    """tools/about.html with today's numbers. It uses the same version of app.css as the map."""
+    """tools/about.html with today's numbers. It uses the same versions of the shared files as the map."""
     html = (ROOT / "tools/about.html").read_text(encoding="utf-8")
     if not TIP_LINK:
         html = swap(html, r"<!-- tip -->.*?<!-- /tip -->\n", "")
     on_map = [p for p in places if p["lat"] is not None]
     for key, value in {
         "places": len(on_map), "visited": sum(p["visited"] for p in on_map), "tip": escape(TIP_LINK),
-        "css": re.search(r"app\.css\?v=\d+", home)[0],
+        **{key: re.search(file + r"\?v=\d+", home)[0] for key, file in {"css": "app.css", "pins": "pins.js", "food": "food.js"}.items()},
     }.items():
         html = html.replace("{" + key + "}", str(value))
     if "data-gap" in html:
