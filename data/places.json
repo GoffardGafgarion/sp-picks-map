@@ -5,7 +5,7 @@
   "lat": -23.577052,
   "lng": -46.6455169,
   "visited": true,
-  "rating": 5,
+  "rating": 4,
   "price_usd": "US$ 20–40",
   "review": "",
   "category": "Restaurants",
@@ -62,7 +62,7 @@
   "url": "https://www.google.com/maps/place/Al+Capone+Restaurante+Bar+e+Espetaria/@-23.6271901,-46.6388721,17z/data=!4m5!3m4!1s0x94ce5af8651fbfb3:0x76e4568e6c6f8cfc!8m2!3d-23.6271901!4d-46.6388721"
  },
  {
-  "name": "Al Kabir (Santos)",
+  "name": "Al Kabir",
   "address": "R. Jorge Tibiriçá, 28 - Gonzaga, Santos - SP, 11055-250, Brasil",
   "lat": -23.968076,
   "lng": -46.330199,
@@ -239,7 +239,7 @@
   "lat": -23.5583984,
   "lng": -46.6344212,
   "visited": true,
-  "rating": 5,
+  "rating": 3,
   "price_usd": "US$ 10–20",
   "review": "Cheap but Very tasty food. Good options And Nice ambiance. Some waiting time and little to none cold Air are the downsides.",
   "category": "Restaurants",
@@ -281,7 +281,7 @@
   "lat": -23.5691022,
   "lng": -46.6501573,
   "visited": true,
-  "rating": 5,
+  "rating": 4,
   "price_usd": "US$ 20–40",
   "review": "Authentic Indian food, with a lot of flavour and scent. We asked for naans, masala plates (mushroom and chicken variants), basmati rice and samosas, and it was all delicious. The lassi was also good. The waiters were attentive but the waiting time was a bit too long, so don't go there if you are in a super hurry.",
   "category": "Restaurants",
@@ -304,7 +304,7 @@
   "lat": -23.5989102,
   "lng": -46.6848217,
   "visited": true,
-  "rating": 5,
+  "rating": 4,
   "price_usd": "US$ 20–40",
   "review": "Great pizza, all you can eat style. It has lots of different flavors, and my favorite was pepperoni. The highlight is that the sweet pizzas are included on the base price, and they're all good as well. The ambient is good and the price is very fair for the amount of food one can eat. Waiters were very attentive as well.",
   "category": "Restaurants",
@@ -454,7 +454,7 @@
   "lat": -23.5540259,
   "lng": -46.6036845,
   "visited": true,
-  "rating": 5,
+  "rating": 4,
   "price_usd": "US$ 1–10",
   "review": "",
   "category": "Bars",
@@ -621,7 +621,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 10–20",
-  "review": "Standard bakery, but the lunch is Really great: all you can eat for 25 bucks with great food and grilled meat.",
+  "review": "Standard bakery, but the lunch is Really great: all you can eat for a very cheap price.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -690,7 +690,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 60+",
-  "review": "",
+  "review": "This place offers Korean food. It is quite expensive but the food surely has lots of quality. Ambiance and service were fine.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -709,7 +709,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 20–40",
-  "review": "",
+  "review": "This is a Tarantino-themed burger restaurant. The burgers are all well prepared and the meat tastes great. Many options in the menu are bacon-based. Queues can get long during peak time and weekends.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -728,7 +728,7 @@
   "lat": -23.5401909,
   "lng": -46.6431015,
   "visited": true,
-  "rating": 5,
+  "rating": 4,
   "price_usd": "US$ 10–20",
   "review": "",
   "category": "Restaurants",
@@ -1248,7 +1248,7 @@
   "lat": -23.5692008,
   "lng": -46.6494325,
   "visited": true,
-  "rating": 5,
+  "rating": 4,
   "price_usd": "US$ 1–10",
   "review": "Authentic Brazilian food at a very cheap price. I work around this bar and eat there every Wednesday. We usually order Feijoada, but I already ate Beef and Parmegiana there, everything was good. Don't expect fanciness, but nice waiters and good food.",
   "category": "Restaurants",
@@ -1316,7 +1316,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 20–40",
-  "review": "This is a great pizza place. The dough is well cooked and the fillings had good quality. The price was fine and service was great. I also had a papaya cream with cassis, which was great.",
+  "review": "This is a great pizza place. The dough is well cooked and the fillings had good quality. The price was fine and service was great. I also had a papaya cream with cassis, also great.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -1445,7 +1445,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 10–20",
-  "review": "Very fair price for the food offered. I've been here some times, both alone and accompanied, and the food has been consistently good and relatively cheap for the surroundings' standard. I also recommend the vegetarian plate, which is actually cheap for the quality offered.",
+  "review": "Very fair price for the food offered. I've been here some times, both alone and accompanied, and the food has been consistently good and relatively cheap for the surroundings' standard. I also recommend the vegetarian plate, which is really cheap for the quality offered.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -7785,7 +7785,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 10–20",
-  "review": "",
+  "review": "A chocolate place amidst the mountains, it has good produce and also offer decent coffee. Definitely recommend if you're nearby.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -7807,7 +7807,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 1–10",
-  "review": "",
+  "review": "The best meal around for its cost benefit. You can get very well prepared food that will fill you for 7-8 dollars. I'd eat here every day of my life if I could.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
