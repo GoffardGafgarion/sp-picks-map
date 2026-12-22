@@ -307,11 +307,11 @@
 
   /* ---------- Shared controls ---------- */
 
-  const chips=(box,items,isOn,pick)=>{
-    box.innerHTML=items.map(([k,l])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${isOn(k)}">${esc(l)}</button>`).join("");
+  const chips=(box,items,isOn,pick)=>{   // items: key, label and, if it has one, a drawing
+    box.innerHTML=items.map(([k,l,icon=""])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${isOn(k)}">${icon}${esc(l)}</button>`).join("");
     box.onclick=e=>{const b=e.target.closest("button");if(!b)return;pick(b.dataset.k);for(const x of box.children)x.setAttribute("aria-pressed",isOn(x.dataset.k))};
   };
-  const budgetChips=(box,after=()=>{},items=[["","Any budget"],...BUDGETS])=>chips(box,items,k=>(draft.budget||"")===k,k=>{draft.budget=k||null;after()});
+  const budgetChips=(box,after=()=>{},items=[["","Any budget"],...BUDGETS.map(([k,l])=>[k,l])])=>chips(box,items,k=>(draft.budget||"")===k,k=>{draft.budget=k||null;after()});
   // Clicking the dimmed map closes a screen, except on the first visit.
   const closeOnBackdrop=(dlg,ok)=>dlg.addEventListener("click",e=>{if(e.target===dlg&&ok())dlg.close()});
 
@@ -445,11 +445,11 @@
     budgetChips($("f-budget"),paintShow);
     chips($("f-seen"),[["all","All"],["went","I went"],["want","Not visited yet"]],k=>draft.seen===k,k=>{draft.seen=k;paintShow()});
     const all=[...new Set(places.flatMap(p=>p.cuisine||[]))].sort((a,b)=>(a==="Other")-(b==="Other")||a.localeCompare(b));
-    chips($("f-cuis"),all.map(c=>[c,c]),k=>draft.cuisines.includes(k),k=>{draft.cuisines=toggle(draft.cuisines,k);paintShow()});
+    chips($("f-cuis"),all.map(c=>[c,c,PINS.icon("food "+c)]),k=>draft.cuisines.includes(k),k=>{draft.cuisines=toggle(draft.cuisines,k);paintShow()});
     paintShow();
   }
   function paintShow(){
-    const food=!draft.types.length||draft.types.includes("Restaurants");
+    const food=draft.types.includes("Restaurants");
     $("f-cuis-box").hidden=!food;if(!food)draft.cuisines=[];
     const n=places.filter(p=>matches(p,draft)).length;
     $("f-show").textContent=n?`Show ${n} ${n===1?"place":"places"}`:"No places match";
