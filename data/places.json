@@ -7420,25 +7420,6 @@
   "url": "https://maps.app.goo.gl/yyF3faQKFWmE6sDHA"
  },
  {
-  "name": "Shopping Mundial",
-  "address": "R. Aurora, 306 - Centro Histórico de São Paulo, São Paulo - SP, 01209-000, Brasil",
-  "lat": -23.5393695,
-  "lng": -46.6395101,
-  "visited": true,
-  "rating": 3,
-  "price": "",
-  "price_usd": "",
-  "review": "Quite empty.",
-  "category": "Mall",
-  "categories": [
-   "Mall",
-   "Shopping"
-  ],
-  "cuisine": [],
-  "dishes": [],
-  "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x0:0x7c40f6bf8cf9cfa0"
- },
- {
   "name": "Shopping Pátio Paulista",
   "address": "R. Treze de Maio, 1947 - Bela Vista, São Paulo - SP, 01327-900, Brasil",
   "lat": -23.5707613,
