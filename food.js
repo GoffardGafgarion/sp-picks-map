@@ -104,14 +104,22 @@ const FOOD=(()=>{
     "Nepalese":dish(many([[20,14],[14,19],[26,19],[16.5,25.3],[23.5,25.3]],(x,y)=>dumpling(x,y,"#fff4e0","#cfa878"))+c(20,20,2.9,"#fff")+c(20,20,2.2,RED),BLUE),
     // Gua bao
     "Taiwanese":hashi(p("#e6d3b4","M11.5 22a8.5 9 0 0 1 17 0q-8.5-3.5-17 0z")+p("#fff8ea","M11.5 20.5a8.5 8.5 0 0 1 17 0q-8.5-3-17 0z")+r(13,19.5,14,3.2,1.5,MEAT)+l("#58b348",1.9,"M12.5 23.5q2-1.5 3.8 0t3.8 0 3.8 0 3.5 0")+p("#fff8ea","M12 24.3q8 2 16 0c.3 2.5-2.5 4-8 4s-8.3-1.5-8-4z"),BLUE),
+    // Bowl of ramen, for Japanese places with noodles
+    "Japanese noodles":bg+bowl("#c93a2b","#a52a1e",steam+e(20,19.5,13,4.8,"#f0b860")+l("#fff0c0",1.4,"M9.5 19q2.5-2.5 5 0t5 0 5 0M11 21.3q2.5-2 5 0t5 0")+p("#2f4a40","M24.5 9.5l7 1.5-1.5 9-6.5-1z")+g("rotate(-8 14 17)",e(14,17,4,3.4,"#fff")+c(14.2,17,1.9,"#ffa62b"))+c(21.5,17.8,2.7,"#fff")+l("#ff7fa8",1.1,"M20.3 18a1.3 1.3 0 1 1 1.5 1.2"))+l("#ffd9a0",1.3,"M10 27q2.5-2 5 0t5 0 5 0 5 0"),
+    // Skewer and beer
+    "Izakaya":alone(e(21,33.7,14,1.3,"#eeb57e")+g("translate(10.5 6.8) scale(.8)",l("#f7f0e6",2.8,"M26 17h3.5a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5H26")+p("#f5a81c","M11 13h16v18.5a1.5 1.5 0 0 1-1.5 1.5h-13a1.5 1.5 0 0 1-1.5-1.5z")+l("#ffd066",1.8,"M15.5 19v9M19 19v9M22.5 19v9")+p("#fff","M9.5 14a3.5 3.5 0 0 1 3-5 4.5 4.5 0 0 1 8-1.5 4 4 0 0 1 6.5 3 2.8 2.8 0 0 1 .5 5z"))+g("rotate(-14 12 20)",l("#c58a4e",1.6,"M12 4V36")+many([[7,1],[13.5,0],[17.7,1]],(q,m)=>m?r(8,q,8,6.2,2.2,"#b5562c")+l("#7a3216",1.2,`M10 ${q+2}l4 2`):r(8.8,q,6.4,3.8,1.2,"#5fae4a")+r(8.8,q,6.4,1.3,.6,"#a8d878"))+r(8.8,24.2,6.4,3.8,1.2,"#5fae4a")+r(8.8,24.2,6.4,1.3,.6,"#a8d878")))
   };
 })();
 
-// The type that gives a restaurant its drawing, in the owner's order: with several types, the first one in this list wins.
+// The drawing a restaurant gets, in the owner's order: with several types, the first one in this list wins.
 // It only decides the pin: the filters still find a restaurant by any of its types.
 // "*" stands for every type not named here. Between those, the first one in the data wins.
 const foodType=(()=>{
   const ORDER=["Bar","Fancy","Argentinian","Korean","Barbecue","*","Italian","Brazilian","Other"];
   const rank=t=>ORDER.indexOf(ORDER.includes(t)?t:"*");
-  return cuisines=>(cuisines||[]).filter(t=>FOOD[t]).sort((a,b)=>rank(a)-rank(b))[0];
+  return ({name,cuisine=[],dishes=[]})=>{
+    if(/izakaya/i.test(name)||cuisine.includes("Bar")&&cuisine.includes("Japanese"))return "Izakaya";
+    const type=cuisine.filter(t=>FOOD[t]).sort((a,b)=>rank(a)-rank(b))[0];
+    return type==="Japanese"&&dishes.includes("Noodles")?"Japanese noodles":type;
+  };
 })();
