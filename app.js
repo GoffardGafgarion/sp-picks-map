@@ -4,6 +4,12 @@
   const BUDGETS=[["0-10","US$ 0–10",0,10],["10-50","US$ 10–50",10,50],["50-100","US$ 50–100",50,100],["100+","US$ 100+",100,Infinity]];
   // [pin width, dot width] in px by star rating. Places without stars get the 3-star size.
   const SIZE={5:[54,16],4:[46,14],3:[38,12],2:[32,10],1:[28,9]};
+  // Pins and dots shrink as the map zooms out: full size from street level, just over half with the whole city in view.
+  const FAR=10,NEAR=14.5,SMALLEST=.55;
+  const zoomScale=z=>SMALLEST+(1-SMALLEST)*Math.min(1,Math.max(0,(z-FAR)/(NEAR-FAR)));
+  // Fewest stars a place needs for a full pin at each zoom. The rest stay on the map as dots that open the same pop-up.
+  const starsNeeded=z=>z<11.5?5:z<13?4:z<14.5?3:0;
+  const FEW=15;   // with this many results or fewer, any of them can get a full pin at any zoom
   const RIDES={metro:"metro and train",car:"Uber or taxi",walk:"on foot"};
   const STORE="sp-picks.search.v1";
   const SP_BOX="-47.0,-23.85,-46.3,-23.3";
@@ -54,11 +60,16 @@
     if(!s.rides.includes("metro")||!stations.length)return direct;
     return Math.min(direct,nearest(s.stay).d+p.station.d+direct*.1);
   }
-  // Order in which places claim a full pin: visited and liked first, then not visited, then visited but rated 1-2 stars.
+  const stars=p=>p.rating||3;
+  const kind=p=>p.types[0]==="Restaurants"?foodType(p)||"Restaurants":p.types[0];
+  // Order in which places claim a full pin: more stars first, then visited before not visited.
+  // Among equals, one of each kind before a second of any, the closest to the stay (or to a station) first.
   function rank(list,s){
-    const tier=p=>p.visited?(p.rating&&p.rating<3?2:0):1;
-    for(const p of list)p.score=s.stay?effort(p,s):-(p.rating||0);
-    return list.sort((a,b)=>tier(a)-tier(b)||a.score-b.score);
+    const group=p=>stars(p)*2+!!p.visited,seen={};
+    for(const p of list)p.score=s.stay?effort(p,s):p.station.d;
+    list.sort((a,b)=>group(b)-group(a)||a.score-b.score);
+    for(const p of list){const k=group(p)+kind(p);p.turn=seen[k]=(seen[k]||0)+1}
+    return list.sort((a,b)=>group(b)-group(a)||a.turn-b.turn||a.score-b.score);
   }
 
   Promise.all(["data/places.json","data/transit.json","data/areas.json"].map(u=>fetch(u,{cache:"no-cache"})).map(r=>r.then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}))).then(([P,network,areas])=>{
@@ -109,21 +120,32 @@
     if(move)frame();
     layoutPins();
   }
+  let scale=1;
+  function sizePins(){
+    scale=Math.round(zoomScale(map.getZoom())*50)/50;
+    map.getContainer().style.setProperty("--scale",scale);
+    popup?.setOffset(popupGap(popup.place));
+  }
+  // The open pin is drawn 1.2 times bigger, and the pop-up sits on top of it.
+  const popupGap=p=>p.h*scale*1.2+1;
   // Full pins where there's room, dots elsewhere, best-ranked first.
+  // Places outside the screen count too, so moving the map never changes which ones are pins.
   function layoutPins(){
-    const taken=[],W=innerWidth,H=innerHeight;
+    const taken=[],W=innerWidth,H=innerHeight,need=shown.length>FEW?starsNeeded(map.getZoom()):0;
     if(search.stay){const s=map.project([search.stay.lng,search.stay.lat]);taken.push({x:s.x,y:s.y+20,w:44,h:54})}
-    shown.forEach((p,i)=>{
-      const {x,y}=map.project([p.lng,p.lat]);
+    shown.forEach(p=>{
+      const {x,y}=map.project([p.lng,p.lat]),w=p.w*scale,h=p.h*scale;
       const open=p===popup?.place;
-      const room=open||(x>-20&&x<W+20&&y>0&&y<H+40&&!taken.some(t=>Math.abs(t.x-x)<(t.w+p.w)/2+2&&y-p.h<t.y+2&&t.y-t.h<y+2));
-      if(room)taken.push({x,y,w:p.w,h:p.h});
+      const room=open||(stars(p)>=need&&!taken.some(t=>Math.abs(t.x-x)<(t.w+w)/2+2&&y-h<t.y+2&&t.y-t.h<y+2));
+      if(room)taken.push({x,y,w,h});
       p.el.classList.toggle("mini",!room);
       p.el.classList.toggle("on",open);
       p.el.style.zIndex=open?4:room?3:1;
-      p.button.tabIndex=room?0:-1;
+      p.button.tabIndex=room&&x>-20&&x<W+20&&y>0&&y<H+40?0:-1;
     });
   }
+  sizePins();
+  map.on("zoom",sizePins);
   map.on("moveend",layoutPins);
   function frame(){
     const pad={top:130,bottom:50,left:40,right:40},opt={padding:pad,animate:!calm,duration:700};
@@ -153,7 +175,7 @@
       ${near.length?`<p>${esc(near.join(" · "))} <span class="dim">(straight line)</span></p>`:""}
       ${p.review?`<p class="take">${esc(p.review)}</p><button type="button" class="more" hidden>Read more</button>`:""}
       <div class="acts">${links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>`;
-    popup=new maplibregl.Popup({anchor:"bottom",offset:p.h*1.2+1,maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
+    popup=new maplibregl.Popup({anchor:"bottom",offset:popupGap(p),maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
     popup.place=p;
     document.body.classList.add("has-popup");
     const mine=popup;

@@ -41,9 +41,10 @@ h1:focus{outline:none}
 .pin{width:0;height:0}
 .pin button{position:absolute;border:0;padding:0;background:none;transform-origin:50% 100%}
 .pin svg{display:block;pointer-events:none}
-.pin .full{width:var(--w);height:var(--h)}
-.pin .dot{display:none;width:var(--dot);height:var(--dot)}
-.pin button{left:calc(var(--w)/-2);top:calc(var(--h)*-1);width:var(--w);height:var(--h);filter:drop-shadow(0 2px 2px #0003);transition:transform .15s}
+.pin .full{width:100%;height:100%}
+.pin .dot{display:none;width:calc(var(--dot)*var(--scale,1));height:calc(var(--dot)*var(--scale,1))}
+.pin{--pw:calc(var(--w)*var(--scale,1));--ph:calc(var(--h)*var(--scale,1))}
+.pin button{left:calc(var(--pw)/-2);top:calc(var(--ph)*-1);width:var(--pw);height:var(--ph);filter:drop-shadow(0 2px 2px #0003);transition:transform .15s}
 .pin.mini button{left:-12px;top:-12px;width:24px;height:24px;filter:none;transform-origin:center}
 .pin.mini .full{display:none}
 .pin.mini .dot{display:block;margin:auto}
