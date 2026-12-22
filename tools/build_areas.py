@@ -10,7 +10,7 @@ The cutoff is the size of Parque das Flores, one of IBGE's 20 largest favelas in
 that list that is still smaller. The narrow space between the
 favelas of a group is painted too, so the group reads as one place.
 
-Red, zones: Cracolândia, Glicério and the zones around Diadema and Parque do Carmo have no official border. ZONES holds a rough shape of each, and the result is
+Red, zones: Cracolândia, Glicério and the zones around Diadema, Jabaquara and Parque do Carmo have no official border. ZONES holds a rough shape of each, and the result is
 every census block whose middle falls inside it, so the edges follow real streets.
 
 Yellow: districts with at least as many phone robberies per square kilometre as Santa Cecília.
@@ -39,6 +39,8 @@ ZONES = {
     "Glicério": [(-46.6312, -23.5425), (-46.6265, -23.5425), (-46.6235, -23.5590), (-46.6300, -23.5600), (-46.6318, -23.5530)],
     # Drawn by Gigico on 22 Dec 2026. It holds Favela da Alba, which the census map only shows in small pieces.
     "Diadema and Cidade Ademar": [(-46.6693, -23.6564), (-46.6645, -23.6513), (-46.6606, -23.6515), (-46.6533, -23.6513), (-46.6489, -23.6527), (-46.6438, -23.6554), (-46.6354, -23.6606), (-46.6357, -23.6618), (-46.6332, -23.6648), (-46.6337, -23.6685), (-46.6331, -23.6716), (-46.6317, -23.6728), (-46.6295, -23.672), (-46.6271, -23.6692), (-46.6268, -23.6652), (-46.6254, -23.6632), (-46.6218, -23.6616), (-46.6188, -23.6586), (-46.6155, -23.6575), (-46.6139, -23.6558), (-46.6133, -23.6511), (-46.6133, -23.646), (-46.6122, -23.6452), (-46.6027, -23.6448), (-46.5998, -23.6497), (-46.5961, -23.6564), (-46.5929, -23.6638), (-46.5861, -23.6736), (-46.5836, -23.68), (-46.5811, -23.686), (-46.5789, -23.6941), (-46.5753, -23.7035), (-46.5729, -23.7135), (-46.571, -23.7236), (-46.5707, -23.7305), (-46.5858, -23.7313), (-46.6012, -23.7306), (-46.613, -23.7303), (-46.6218, -23.7291), (-46.6284, -23.727), (-46.6331, -23.7245), (-46.6423, -23.7229), (-46.6523, -23.7213), (-46.6592, -23.7176), (-46.6639, -23.7129), (-46.6677, -23.7048), (-46.6699, -23.6988), (-46.6709, -23.6914), (-46.6712, -23.6833), (-46.6713, -23.6712), (-46.6718, -23.6652), (-46.6706, -23.6605)],
+    # Its west side is Favela da Alba, already red.
+    "Jabaquara": [(-46.6597, -23.6401), (-46.6554, -23.6469), (-46.6550, -23.6473), (-46.6528, -23.6511), (-46.6523, -23.6512), (-46.6522, -23.6518), (-46.6518, -23.6519), (-46.6517, -23.6522), (-46.6512, -23.6524), (-46.6495, -23.6524), (-46.6486, -23.6519), (-46.6473, -23.6498), (-46.6463, -23.6486), (-46.6452, -23.6437), (-46.6429, -23.6391), (-46.6422, -23.6374), (-46.6416, -23.6341), (-46.6438, -23.6334), (-46.6447, -23.6328), (-46.6457, -23.6317), (-46.6460, -23.6317), (-46.6465, -23.6342), (-46.6473, -23.6351), (-46.6516, -23.6370), (-46.6555, -23.6390), (-46.6576, -23.6397), (-46.6594, -23.6397), (-46.6597, -23.6398)],
     "Around Parque do Carmo": [(-46.4961, -23.5511), (-46.4962, -23.5541), (-46.4957, -23.5581), (-46.4960, -23.5632), (-46.4959, -23.5883), (-46.4953, -23.5902), (-46.4938, -23.5917), (-46.4904, -23.5939), (-46.4862, -23.5957), (-46.4806, -23.5973), (-46.4735, -23.5987), (-46.4687, -23.5986), (-46.4585, -23.6009), (-46.4511, -23.6019), (-46.4418, -23.6020), (-46.4347, -23.6011), (-46.4331, -23.5918), (-46.4331, -23.5869), (-46.4333, -23.5771), (-46.4344, -23.5675), (-46.4344, -23.5613), (-46.4339, -23.5578), (-46.4336, -23.5517), (-46.4346, -23.5489), (-46.4351, -23.5459), (-46.4449, -23.5453), (-46.4575, -23.5452), (-46.4587, -23.5461), (-46.4607, -23.5492), (-46.4621, -23.5506), (-46.4688, -23.5522), (-46.4752, -23.5520), (-46.4768, -23.5514), (-46.4782, -23.5500), (-46.4795, -23.5496), (-46.4875, -23.5495), (-46.4933, -23.5487), (-46.4953, -23.5489)],
 }
 # The park inside that last zone, as Gigico drew it. Nothing in it is painted.
@@ -156,14 +158,25 @@ def red_areas():
             joined = unary_union([shapes[i] for i in ids]).buffer(GAP / 2 + 1).buffer(-GAP / 2 - 1)
             joined = unary_union([joined, *(shapes[i] for i in ids)])
             out.append(({"name": keys[start][1]}, tidy(metres(joined, back=True))))
-    # Some blocks beside the park are so large that their middle falls outside the line, so the drawing itself is painted too.
-    park, carmo = Polygon(PARK), "Around Parque do Carmo"
-    zones[carmo].append(rough[carmo])
+    park = Polygon(PARK)
+    # Some blocks here are so large that their middle falls outside the line, so the drawing itself is painted too.
+    for name in ("Around Parque do Carmo", "Jabaquara"):
+        zones[name].append(rough[name])
     zones["Glicério"] = [unary_union(zones["Glicério"]).difference(Polygon(ONLY_YELLOW))]
     zones = {n: tidy(unary_union(v).difference(park)) for n, v in zones.items()}
+    zones["Jabaquara"] = tidy(zones["Jabaquara"].difference(zones["Diadema and Cidade Ademar"]))
     whole = unary_union([park, *zones.values()])
-    # A favela inside a zone is already painted. Cut the zones and the park out of the groups, so the red never doubles.
-    out = [(p, tidy(g.difference(whole))) for p, g in out if g.difference(whole).area > g.area * 0.02]
+    # A favela inside a zone is already painted. What sticks out of the zone joins it, so the red never doubles.
+    groups, out = out, []
+    for p, g in groups:
+        rest = tidy(g.difference(whole))
+        if rest.area <= g.area * 0.02:
+            continue
+        zone = max(zones, key=lambda n: zones[n].intersection(g).area)
+        if zones[zone].intersection(g).area > 0:
+            zones[zone] = tidy(unary_union([zones[zone], rest]))
+        else:
+            out.append((p, rest))
     return out + [({"name": n}, g) for n, g in zones.items()]
 
 
