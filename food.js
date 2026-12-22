@@ -107,9 +107,10 @@ const FOOD=(()=>{
   };
 })();
 
-// The type that gives a restaurant its drawing. With several types the most specific wins, so those listed here
-// give way to any other, the last ones first. Between equals, the first one in the data wins.
+// The type that gives a restaurant its drawing, in the owner's order: with several types, the first one in this list wins.
+// "*" stands for every type not named here. Between those, the first one in the data wins.
 const foodType=(()=>{
-  const YIELDS=["Italian","Barbecue","Brazilian","Bar","Fancy","Other"];
-  return cuisines=>(cuisines||[]).filter(t=>FOOD[t]).sort((a,b)=>YIELDS.indexOf(a)-YIELDS.indexOf(b))[0];
+  const ORDER=["Bar","Fancy","Barbecue","*","Italian","Brazilian","Other"];
+  const rank=t=>ORDER.indexOf(ORDER.includes(t)?t:"*");
+  return cuisines=>(cuisines||[]).filter(t=>FOOD[t]).sort((a,b)=>rank(a)-rank(b))[0];
 })();
