@@ -1,7 +1,7 @@
 {
   // Bookstores have their own button and still show up under Shopping.
   const ALSO={"Bookstore":["Shopping"]};
-  const BUDGETS=[["1-10","US$ 1–10",1,10],["10-20","US$ 10–20",10,20],["20-50","US$ 20–50",20,50],["50-100","US$ 50–100",50,100],["100+","US$ 100+",100,Infinity]];
+  const BUDGETS=[["1-10","US$ 1–10",1,10],["10-20","US$ 10–20",10,20],["20-50","US$ 20–50",20,50],["50+","US$ 50+",50,Infinity]];
   // [pin width, dot width] in px by star rating. Places without stars get the 3-star size.
   const SIZE={5:[54,16],4:[46,14],3:[38,12],2:[32,10],1:[28,9]};
   // Pins and dots shrink as the map zooms out: full size from street level, just over half with the whole city in view.
