@@ -63,7 +63,7 @@
 
   Promise.all(["data/places.json","data/transit.json","data/areas.json"].map(u=>fetch(u,{cache:"no-cache"})).map(r=>r.then(x=>{if(!x.ok)throw new Error(x.status);return x.json()}))).then(([P,network,areas])=>{
     stations=network.stations;
-    styled.then(()=>TRANSIT.draw(map,network,km)).catch(console.error);
+    styled.then(()=>TRANSIT.draw(map,network,km,$("transit"))).catch(console.error);
     styled.then(()=>AREAS.draw(map,areas,$("areas"),$("areas-key"),()=>picking)).catch(console.error);
     places=P.filter(p=>p.lat!=null);
     for(const p of places){
