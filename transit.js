@@ -50,12 +50,12 @@ const TRANSIT=(()=>{
     map.addLayer({id:"transit-edge",type:"line",source:"transit-lines",layout,paint:{"line-color":"#fff","line-width":zoom(9,2.5,12,5,16,8),"line-offset":offset}},under);
     map.addLayer({id:"transit-lines",type:"line",source:"transit-lines",layout,paint:{"line-color":["get","color"],"line-width":zoom(9,1.5,12,3,16,5),"line-offset":offset}},under);
 
-    const {far,near}=points(stations,km),SPLIT=14.5;
-    for(const [id,features,range] of [["far",far,{minzoom:10,maxzoom:SPLIT}],["near",near,{minzoom:SPLIT}]]){
+    const {far,near}=points(stations,km),FAR=11.75,SPLIT=14.5;   // zoomed out past FAR, only the lines show
+    for(const [id,features,range] of [["far",far,{minzoom:FAR,maxzoom:SPLIT}],["near",near,{minzoom:SPLIT}]]){
       map.addSource("stations-"+id,data(features));
       map.addLayer({id:"stations-"+id,type:"symbol",source:"stations-"+id,...range,
         layout:{
-          "icon-image":["get","icon"],"icon-size":zoom(10,.45,12,.6,14,.8,16,1),"icon-padding":1,"symbol-sort-key":["get","rank"],
+          "icon-image":["get","icon"],"icon-size":zoom(FAR,.42,13,.6,14.5,.8,16,1),"icon-padding":1,"symbol-sort-key":["get","rank"],
           "text-field":["step",["zoom"],"",13,["get","name"]],"text-font":["Noto Sans Regular"],"text-size":zoom(13,11,16,13),"text-max-width":9,
           "text-variable-anchor":["top","bottom","left","right"],"text-radial-offset":1,"text-justify":"auto","text-optional":true
         },
