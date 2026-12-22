@@ -62,9 +62,8 @@ h1:focus{outline:none}
   #topic.dragging{transition:none}
   .list-open #topic-toggle svg{transform:rotate(180deg)}
   .has-topic .maplibregl-ctrl-bottom-right{bottom:calc(44px + env(safe-area-inset-bottom))}
-  .has-topic #switches{bottom:calc(90px + env(safe-area-inset-bottom))}
+  .has-topic #switches{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
-@media (max-width:360px){.has-topic #switches{bottom:calc(108px + env(safe-area-inset-bottom))}}
 @media (min-width:720px){
   #topic{top:0;right:auto;width:360px;height:auto;box-shadow:0 0 10px #0002}
   #topic-body{padding-top:24px;border-radius:0}
