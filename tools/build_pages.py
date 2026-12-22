@@ -9,6 +9,7 @@ Run it from the repository's root after every change to index.html or data/place
 """
 import json
 import math
+import os
 import re
 import unicodedata
 from html import escape
@@ -16,6 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://map.saopauloforforeigners.com/"
+
+# The public address of a Stripe payment link, for the tip button on /about. Empty: no tip section. Never a Stripe key.
+TIP_LINK = os.environ.get("TIP_LINK", "")
 
 # Said on every list with places from both groups.
 MIXED = "\"I went\" marks the ones I've visited. For the rest, the stars are what I expect."
@@ -257,6 +261,22 @@ def place_page(home, p, places):
     return re.sub(r'(href|src)="(?![a-z]+:|#)(?:\./)?', r'\1="../', html)
 
 
+def about_page(home, places):
+    """tools/about.html with today's numbers. It uses the same version of app.css as the map."""
+    html = (ROOT / "tools/about.html").read_text(encoding="utf-8")
+    if not TIP_LINK:
+        html = swap(html, r"<!-- tip -->.*?<!-- /tip -->\n", "")
+    on_map = [p for p in places if p["lat"] is not None]
+    for key, value in {
+        "places": len(on_map), "visited": sum(p["visited"] for p in on_map), "tip": escape(TIP_LINK),
+        "css": re.search(r"app\.css\?v=\d+", home)[0],
+    }.items():
+        html = html.replace("{" + key + "}", str(value))
+    if "<mark>" in html:
+        print("about.html still has marked gaps: don't publish it")
+    return html
+
+
 def main():
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     places = json.loads((ROOT / "data/places.json").read_text(encoding="utf-8"))
@@ -265,6 +285,7 @@ def main():
         if f'href="{topic["slug"]}"' not in home:
             raise SystemExit(f'index.html has no link to {topic["slug"]}: Google finds the page through it')
         (ROOT / f'{topic["slug"]}.html').write_text(page(home, topic, places), encoding="utf-8")
+    (ROOT / "about.html").write_text(about_page(home, places), encoding="utf-8")
     folder = ROOT / "places"
     folder.mkdir(exist_ok=True)
     for old in folder.glob("*.html"):   # pages of places that were removed or renamed
@@ -272,7 +293,7 @@ def main():
             old.unlink()
     for p in places:
         (folder / f'{p["slug"]}.html').write_text(place_page(home, p, places), encoding="utf-8")
-    urls = "".join(f"  <url><loc>{SITE}{s}</loc></url>\n" for s in ["", *(t["slug"] for t in TOPICS if len(places_of(t, places)) >= FEWEST_FOR_GOOGLE), *(f'places/{p["slug"]}' for p in places if p["review"].strip())])
+    urls = "".join(f"  <url><loc>{SITE}{s}</loc></url>\n" for s in ["", "about", *(t["slug"] for t in TOPICS if len(places_of(t, places)) >= FEWEST_FOR_GOOGLE), *(f'places/{p["slug"]}' for p in places if p["review"].strip())])
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n",
         encoding="utf-8")

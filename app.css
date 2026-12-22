@@ -34,14 +34,22 @@ h1:focus{outline:none}
 #switches svg{flex:none;width:30px;height:30px;border-radius:50%}
 #switches button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* The tip card, in the place of the switches */
-#tip{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(32px + env(safe-area-inset-bottom));max-width:360px;margin:auto;padding:16px;border-radius:16px;background:#fff;box-shadow:0 6px 28px #0003}
-#tip p{margin:0 36px 12px 0}
-#tip .x{position:absolute;top:4px;right:4px}
-#tip .main{display:grid;place-items:center;text-decoration:none}
-.has-tip #switches,.is-picking #tip{display:none}
-@media (max-width:719px){.has-topic #tip{bottom:calc(76px + env(safe-area-inset-bottom))}}
-#tip-more p{margin:0}
+/* The way to the info page, above the switches on the right */
+#about-link{position:absolute;right:0;bottom:calc(100% + 8px);display:grid;place-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 2px 10px #0002;font-weight:600;text-decoration:none;color:var(--ink);pointer-events:auto}
+
+/* Info page (/about): a full screen of text, not a map */
+.about,html:has(.about){height:auto;overflow:auto}
+.about main{max-width:640px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+.about header{display:flex;align-items:center;justify-content:space-between}
+.about h1{margin:0;font-size:28px;line-height:1.15}
+.about h2{margin:32px 0 8px;font-size:20px;line-height:1.25}
+.about p,.about ul{margin:0 0 12px}
+.about ul{padding-left:20px}
+.about li{margin-bottom:8px}
+.about a.x{display:grid;place-items:center;margin-right:-12px;text-decoration:none}
+.about a.main{display:inline-grid;place-items:center;text-decoration:none}
+.about a.link{display:inline-grid;place-items:center;padding:0;color:inherit}
+.about mark{background:#ffe08a;color:inherit;border-radius:4px;padding:0 4px}
 
 /* Areas to avoid: the colour key, above the switches */
 #areas-key{position:absolute;left:0;bottom:calc(100% + 8px);margin:0;padding:8px 14px;border-radius:12px;background:#fffffff0;font-size:14px;line-height:1.6}
@@ -84,7 +92,7 @@ h1:focus{outline:none}
   #topic-close{float:right;margin:-10px -12px 0 8px}
   .has-topic:not(.list-closed) #topic-toggle,.has-topic:not(.list-closed) #count{display:none}
   .has-topic:not(.list-closed) #map,.has-topic:not(.list-closed) #picking{left:360px}
-  .has-topic:not(.list-closed) #bar,.has-topic:not(.list-closed) #switches,.has-topic:not(.list-closed) #tip{left:372px}
+  .has-topic:not(.list-closed) #bar,.has-topic:not(.list-closed) #switches{left:372px}
   /* Closed: the map fills the screen, and a small arrow on the left brings the list back */
   .list-closed #topic{width:44px;box-shadow:none}
   .list-closed #topic-body{display:none}
