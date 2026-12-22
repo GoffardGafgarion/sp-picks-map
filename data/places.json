@@ -8562,5 +8562,56 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/nMCtvhoXrsdBagMM6"
+ },
+ {
+  "name": "Formosa Hi-Fi",
+  "address": "Rua Coronel Xavier de Toledo, 23 - República, São Paulo - SP, 01048-100",
+  "lat": -23.5476173,
+  "lng": -46.6392154,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/tZ3dSKbKiy4dLZwS9"
+ },
+ {
+  "name": "Barbarosa",
+  "address": "Rua Harmonia, 71 - Vila Madalena, São Paulo - SP",
+  "lat": -23.5572115,
+  "lng": -46.6868541,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/z7Zou1m5eYqqbAeA8"
+ },
+ {
+  "name": "Ephigenia",
+  "address": "Viaduto Santa Ifigênia, 66 - Santa Ifigênia, São Paulo - SP, 01033-050",
+  "lat": -23.5431681,
+  "lng": -46.6348295,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/wmGui6btkJ1pMab58"
  }
 ]
