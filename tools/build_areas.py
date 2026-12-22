@@ -43,6 +43,8 @@ ZONES = {
 }
 # The park inside that last zone, as Gigico drew it. Nothing in it is painted.
 PARK = [(-46.4894, -23.5812), (-46.4900, -23.5830), (-46.4891, -23.5835), (-46.4886, -23.5849), (-46.4862, -23.5869), (-46.4844, -23.5874), (-46.4814, -23.5874), (-46.4797, -23.5893), (-46.4774, -23.5905), (-46.4726, -23.5921), (-46.4678, -23.5929), (-46.4647, -23.5954), (-46.4615, -23.5961), (-46.4603, -23.5961), (-46.4567, -23.5945), (-46.4508, -23.5941), (-46.4452, -23.5929), (-46.4436, -23.5917), (-46.4421, -23.5888), (-46.4421, -23.5873), (-46.4428, -23.5860), (-46.4434, -23.5861), (-46.4451, -23.5872), (-46.4489, -23.5873), (-46.4534, -23.5864), (-46.4545, -23.5857), (-46.4561, -23.5839), (-46.4566, -23.5805), (-46.4585, -23.5778), (-46.4586, -23.5732), (-46.4592, -23.5714), (-46.4615, -23.5689), (-46.4643, -23.5670), (-46.4662, -23.5663), (-46.4675, -23.5665), (-46.4686, -23.5695), (-46.4699, -23.5708), (-46.4782, -23.5753), (-46.4796, -23.5766), (-46.4810, -23.5788), (-46.4832, -23.5798), (-46.4886, -23.5806)]
+# Inside the Glicério shape, but only yellow: next to Sé, above Rua Tabatinguera. Drawn by Gigico on 22 Dec 2026.
+ONLY_YELLOW = [(-46.63293, -23.55196), (-46.63285, -23.55227), (-46.63033, -23.55238), (-46.62997, -23.55219), (-46.62913, -23.55216), (-46.62806, -23.55195), (-46.62811, -23.55149), (-46.62873, -23.55063), (-46.62959, -23.54878), (-46.63045, -23.54776), (-46.63097, -23.54785), (-46.63144, -23.54804), (-46.63190, -23.54849), (-46.63228, -23.54905), (-46.63255, -23.54964), (-46.63264, -23.55103), (-46.63272, -23.55149)]
 CENSUS = "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/setores/shp/UF/SP_setores_CD2022.zip"
 
 FINE = [
@@ -67,6 +69,8 @@ YELLOW = {
     "Santa Cecília": (358, "Santa Cecília", SSP),
     "República": (881, None, SDP), "Bela Vista": (816, None, SDP),
 }
+# Gigico wants the part of Santo Amaro outside the green areas in yellow, though its rate is below the cutoff.
+KEEP = {"Santo Amaro"}
 
 
 def simplify(ring, tol=0.00012):
@@ -155,6 +159,7 @@ def red_areas():
     # Some blocks beside the park are so large that their middle falls outside the line, so the drawing itself is painted too.
     park, carmo = Polygon(PARK), "Around Parque do Carmo"
     zones[carmo].append(rough[carmo])
+    zones["Glicério"] = [unary_union(zones["Glicério"]).difference(Polygon(ONLY_YELLOW))]
     zones = {n: tidy(unary_union(v).difference(park)) for n, v in zones.items()}
     whole = unary_union([park, *zones.values()])
     # A favela inside a zone is already painted. Cut the zones and the park out of the groups, so the red never doubles.
@@ -178,11 +183,12 @@ def main(outlines=None):
     yellow = []
     for name, g in districts.items():
         mostly_fine = g.intersection(fine).area > g.area / 2
-        kept = density[name] >= density["Santa Cecília"] and not mostly_fine
-        print(f"{name}: {density[name]:.0f} per km2{', fine' if mostly_fine else ''}{', yellow' if kept else ''}")
+        kept = name in KEEP or density[name] >= density["Santa Cecília"] and not mostly_fine
+        print(f"{name}: {density[name]:.0f} per km2{', mostly fine' if mostly_fine else ''}{', yellow' if kept else ''}")
         if kept:
-            # Cut out the red, so the two colours never mix.
-            yellow.append({"name": name, "shape": polygons(mapping(tidy(g.difference(fine).difference(painted))))})
+            # Cut out the red, so the two colours never mix, and drop scraps under 0.1 square kilometres.
+            rest = tidy(g.difference(fine).difference(painted))
+            yellow.append({"name": name, "shape": polygons(mapping(MultiPolygon([p for p in rest.geoms if metres(p).area > 1e5])))})
     data = {"red": [{**p, "shape": polygons(mapping(g))} for p, g in red], "yellow": yellow}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
