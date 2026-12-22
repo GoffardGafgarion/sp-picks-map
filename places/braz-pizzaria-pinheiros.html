@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../app.css?v=18">
+<link rel="stylesheet" href="../app.css?v=19">
 </head>
 <body class="has-topic">
 <div id="map"></div>
@@ -24,7 +24,7 @@
 <p>Braz&#x27;s pizza is quite good. The ingredients used are clearly fresh and of good quality. The dough is well cooked and balanced to stay light and avoid the sourness of an overly cooked dough. The mocktails we had during our stay were great as well. The problem with this restaurant is the price - We paid over R$120 for an 8 piece pizza with very basic flavours - spicy calabrese and margheritta. I understand quality is expensive, but when expensiveness is standardized for plain stuff it becomes banal.</p>
 <p>US$ 20–40 per person</p>
 <p class="dim">R. Vupabussu, 271 - Pinheiros, São Paulo - SP, 05429-040</p>
-<p class="links"><a href="https://www.google.com/maps/place/Br%C3%A1z+Pizzaria+-+Pinheiros/@-23.5601089,-46.698589,17z/data=!4m5!3m4!1s0x94ce57ba988914f5:0xda326d2de19c90ff!8m2!3d-23.5601089!4d-46.698589" target="_blank" rel="noopener">Google Maps</a></p>
+<p class="links"><a class="to-maps" href="https://www.google.com/maps/place/Br%C3%A1z+Pizzaria+-+Pinheiros/@-23.5601089,-46.698589,17z/data=!4m5!3m4!1s0x94ce57ba988914f5:0xda326d2de19c90ff!8m2!3d-23.5601089!4d-46.698589" target="_blank" rel="noopener" title="Directions on Google Maps" aria-label="Directions on Google Maps"><svg aria-hidden="true"><use href="#directions"/></svg></a></p>
 <h2 class="near">Nearby on the map</h2>
 <p class="dim">Distances are in a straight line.</p>
 <ul>
@@ -37,6 +37,7 @@
 <nav aria-label="Lists"><a href="../">All places on the map</a><a href="../restaurants">Restaurants in São Paulo</a></nav>
 </div>
 </main>
+<svg hidden><symbol id="directions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.900 2.500a1.600 1.600 0 0 1 2.200 0l8.400 8.400a1.600 1.600 0 0 1 0 2.200l-8.400 8.400a1.600 1.600 0 0 1-2.200 0l-8.400-8.400a1.600 1.600 0 0 1 0-2.200z"/><path d="M9 15v-2.500a1.500 1.500 0 0 1 1.500-1.500H15M12.800 8.500L15.300 11l-2.500 2.500"/></symbol></svg>
 
 <header id="bar">
   <button id="trip" type="button" aria-label="Change your search">
@@ -126,6 +127,6 @@
 <script src="../pins.js?v=9"></script>
 <script src="../transit.js?v=3"></script>
 <script src="../areas.js?v=6"></script>
-<script src="../app.js?v=22"></script>
+<script src="../app.js?v=23"></script>
 </body>
 </html>
