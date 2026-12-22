@@ -1,4 +1,9 @@
 {
+  // The focus ring shows for the keyboard only, not after a click or a tap.
+  const root=document.documentElement;
+  addEventListener("pointerdown",()=>root.classList.add("by-pointer"),true);
+  addEventListener("keydown",e=>{if(!e.ctrlKey&&!e.metaKey)root.classList.remove("by-pointer")},true);
+
   // Bookstores have their own button and still show up under Shopping.
   const ALSO={"Bookstore":["Shopping"]};
   const BUDGETS=[["1-10","US$ 1–10",1,10],["10-20","US$ 10–20",10,20],["20-40","US$ 20–40",20,40],["40-60","US$ 40–60",40,60],["60+","US$ 60+",60,Infinity]];
@@ -238,9 +243,9 @@
     if(!popup)return;
     const r=popup.getElement().getBoundingClientRect(),top=$("bar").getBoundingClientRect().bottom+10,pin=topic&&innerWidth<720?142:98;
     const {left,right,bottom}=map.getContainer().getBoundingClientRect();
-    const dy=r.top<top?r.top-top:r.bottom+pin>bottom?r.bottom+pin-bottom:0;
-    const side=$("switches").getBoundingClientRect(),edge=innerWidth>=720&&r.bottom-dy>side.top-12?side.left-12:right-12;   // clear of the round buttons; phones hide them
-    const dx=r.left<left+12?r.left-left-12:r.right>edge?r.right-edge:0;
+    const dx=r.left<left+12?r.left-left-12:r.right>right-12?r.right-right+12:0;
+    const low=bottom-pin-((r.left+r.right)/2-dx>$("switches").getBoundingClientRect().left-30?60:0);   // a pin on the right stays above the round buttons
+    const dy=r.top<top?r.top-top:Math.min(r.bottom>low?r.bottom-low:0,r.top-top);
     if(dx||dy)map.panBy([dx,dy],{animate:!calm,duration:300});
   }
 
