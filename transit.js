@@ -42,12 +42,12 @@ const TRANSIT=(()=>{
     const data=features=>({type:"geojson",data:{type:"FeatureCollection",features}});
     for(const [id,systems] of [["metro",["metro"]],["train",["train"]],["both",["metro","train"]]])map.addImage("station-"+id,symbol(systems),{pixelRatio:SCALE});
 
-    map.addSource("transit-lines",data(lines.flatMap(l=>l.parts.map(p=>({type:"Feature",geometry:{type:"LineString",coordinates:p.path},properties:{color:l.color,side:p.side,wide:l.thin?.5:1,keep:l.thin?p.side:0}})))));
+    map.addSource("transit-lines",data(lines.flatMap(l=>l.parts.map(p=>({type:"Feature",geometry:{type:"LineString",coordinates:p.path},properties:{color:l.color,side:p.side,wide:l.thin?.5:1}})))));
     const under=map.getStyle().layers.find(l=>l.type==="symbol")?.id;   // keep street and area names readable
     const layout={"line-join":"round","line-cap":"round"};
-    // Lines sharing a corridor sit side by side, until the zoom is close enough to show their real tracks.
-    const at=w=>["*",["get","side"],w],offset=zoom(9,at(2),12,at(4),14.5,at(4),16,["*",["get","keep"],5]);
-    // The Airport Express is a thin line that stays beside the lines whose tracks it uses.
+    // Lines sharing a corridor sit side by side at every zoom: each place is a little wider than a line.
+    const at=w=>["*",["get","side"],w],offset=zoom(9,at(2),12,at(4),16,at(6.5));
+    // The Airport Express is thinner than the other lines.
     const wide=w=>["*",["get","wide"],w];
     map.addLayer({id:"transit-edge",type:"line",source:"transit-lines",layout,paint:{"line-color":"#fff","line-width":zoom(9,wide(2.5),12,wide(5),16,wide(8)),"line-offset":offset}},under);
     map.addLayer({id:"transit-lines",type:"line",source:"transit-lines",layout,paint:{"line-color":["get","color"],"line-width":zoom(9,wide(1.5),12,wide(3),16,wide(5)),"line-offset":offset}},under);

@@ -42,12 +42,22 @@ LINES = [
 ]
 # Spellings tidied for the map.
 SHOW = {"Santo André-Prefeito Celso Daniel": "Santo André - Prefeito Celso Daniel", "Palmeiras-Barra Funda": "Palmeiras - Barra Funda", "Jurubatuba- Senac": "Jurubatuba - Senac"}
-# Lines that share a corridor are drawn side by side: (line, from, to, place across the corridor).
-SIDE = [(10, "Palmeiras", "Brás", -.5), (11, "Palmeiras", "Brás", .5), (9, "Osasco", "Presidente Altino", .5), (8, "Presidente Altino", "Osasco", .5),
-        (3, "Brás", "Tatuapé", 1), (11, "Brás", "Tatuapé", 0), (12, "Brás", "Tatuapé", -1), (3, "Tatuapé", "Corinthians", 1), (11, "Tatuapé", "Corinthians", 0), (12, "Tatuapé", "Engenheiro Goulart", -1),
-        (7, "Palmeiras", "Lapa", .5), (8, "Palmeiras", "Lapa - Senac", -.5), (8, "Júlio Prestes", "Palmeiras", -1.5), (17, "Morumbi", "Chucri", 1),
-        (1, "Paraíso", "Ana Rosa", .5), (2, "Paraíso", "Ana Rosa", -.5),
-        (EXPRESS, "Palmeiras", "Brás", -1.5), (EXPRESS, "Brás", "Engenheiro Goulart", -2), (EXPRESS, "Engenheiro Goulart", "Aeroporto Guarulhos", -1.25)]
+# Lines that share a corridor are drawn side by side, all measured from one track so they stay parallel.
+# (line, line whose track it takes, from, to)
+FOLLOW = [(10, 11, "Palmeiras", "Brás"), (12, 11, "Brás", "Engenheiro Goulart"), (12, 11, "Aracaré", "Calmon"), (13, 12, "Engenheiro Goulart", "Guarulhos-Cecap"),
+          (8, 11, "Júlio Prestes", "Palmeiras"), (8, 7, "Palmeiras", "Lapa - Senac"), (9, 8, "Osasco", "Ceasa"), (17, 9, "Morumbi", "Chucri"), (2, 1, "Paraíso", "Santos"),
+          (EXPRESS, 11, "Palmeiras", "Tatuapé"), (EXPRESS, 12, "Tatuapé", "Engenheiro Goulart"), (EXPRESS, 13, "Engenheiro Goulart", "Aeroporto Guarulhos")]
+# (line, from, to, place across the corridor, in line widths to the right of the way the stations are listed).
+# The Airport Express is thinner, so it sits .8 from its neighbour instead of 1.
+SIDE = [(3, "Palmeiras", "Marechal", 2.5), (3, "Brás", "Corinthians", .5), (10, "Palmeiras", "Brás", .5), (11, "Palmeiras", "Estudantes", -.5),
+        (12, "Brás", "Engenheiro Goulart", -1.5), (12, "Engenheiro Goulart", "Aracaré", -.5), (12, "Aracaré", "Calmon", -1.5),
+        (13, "Engenheiro Goulart", "Guarulhos-Cecap", -1.5), (13, "Guarulhos-Cecap", "Aeroporto Guarulhos", -.5),
+        (EXPRESS, "Palmeiras", "Brás", -1.3), (EXPRESS, "Brás", "Guarulhos-Cecap", -2.3), (EXPRESS, "Guarulhos-Cecap", "Aeroporto Guarulhos", -1.3),
+        (7, "Palmeiras", "Lapa", .5), (8, "Júlio Prestes", "Palmeiras", -1.5), (8, "Palmeiras", "Lapa - Senac", -.5), (8, "Imperatriz", "Osasco", .5),
+        (9, "Osasco", "Ceasa", .5), (9, "Berrini", "Granja", .5), (17, "Morumbi", "Vila Cordeiro", 1), (1, "Vergueiro", "Vila Mariana", .5), (2, "Brigadeiro", "Chácara Klabin", -.5)]
+SHIFT = 400  # metres a line takes to move from one place to the next
+STEPS = 40
+AFTER = {(1, "Vila Mariana"), (2, "Chácara Klabin"), (3, "Marechal"), (10, "Brás"), (8, "Palmeiras"), (8, "Lapa - Senac"), (7, "Lapa"), (8, "Osasco")}  # changes place after the station
 
 KX = 111320 * math.cos(math.radians(23.5))
 metres = lambda a, b: math.hypot((a[0] - b[0]) * 110740, (a[1] - b[1]) * KX)
@@ -130,34 +140,94 @@ def graph(tracks, kind):
     return edges
 
 
-def route(edges, a, b):
-    """Shortest way along the tracks between two station points, starting from any track within 250 m."""
-    best, back, heap = {}, {}, []
-    for p in edges:
-        d = metres(p, a)
-        if d < 250:
-            best[p] = d * 2; heapq.heappush(heap, (d * 2, p))
-    goals = {p: metres(p, b) * 2 for p in edges if metres(p, b) < 250}
-    end = (math.inf, None)
-    while heap:
-        d, p = heapq.heappop(heap)
-        if d > end[0]:
-            break
-        if d > best[p]:
-            continue
-        if p in goals and d + goals[p] < end[0]:
-            end = d + goals[p], p
-        for q, w in edges[p]:
-            if d + w < best.get(q, math.inf):
-                best[q] = d + w; back[q] = p; heapq.heappush(heap, (d + w, q))
-    assert end[1], f"no track between {a} and {b}"
-    path = [end[1]]
-    while path[-1] in back:
-        path.append(back[path[-1]])
-    return path[::-1]
+def route(edges, stops):
+    """Shortest way along the tracks past every station point, without changing tracks at the stations.
+
+    Returns the path and the position in it of each station."""
+    near = lambda s: {p: metres(p, s) * 2 for p in edges if metres(p, s) < 250}
+    cost, backs = near(stops[0]), []
+    for a, b in zip(stops, stops[1:]):
+        best, back, left, limit = dict(cost), {}, near(b), math.inf
+        goals, extra, heap = {}, dict(left), [(d, p) for p, d in cost.items()]
+        heapq.heapify(heap)
+        while heap:
+            d, p = heapq.heappop(heap)
+            if d > limit:
+                break
+            if d > best[p]:
+                continue
+            if p in extra:
+                goals[p] = d + extra[p]
+                limit = min(limit, goals[p] + 600)  # other tracks at this station may suit the next stretch better
+            for q, w in edges[p]:
+                if d + w < best.get(q, math.inf):
+                    best[q] = d + w; back[q] = p; heapq.heappush(heap, (d + w, q))
+        assert goals, f"no track between {a} and {b}"
+        cost = goals; backs.append(back)
+    path = [min(cost, key=cost.get)]
+    at = [0]
+    for back in reversed(backs):
+        while path[-1] in back:
+            path.append(back[path[-1]])
+        at.append(len(path) - 1)
+    return path[::-1], [len(path) - 1 - i for i in reversed(at)]
 
 
-def simplify(pts, tol=3):
+def lengths(pts):
+    out = [0]
+    for a, b in zip(pts, pts[1:]):
+        out.append(out[-1] + metres(a, b))
+    return out
+
+
+def smooth(pts, step=10, reach=80):
+    """Points every 10 m, each the average of its surroundings, so a change of track is a gentle curve."""
+    far = lengths(pts)
+    n = max(2, round(far[-1] / step))
+    even, k = [], 0
+    for i in range(n + 1):
+        d = far[-1] * i / n
+        while k < len(pts) - 2 and far[k + 1] < d:
+            k += 1
+        t = (d - far[k]) / (far[k + 1] - far[k]) if far[k + 1] > far[k] else 0
+        even.append(tuple(pts[k][c] + (pts[k + 1][c] - pts[k][c]) * t for c in (0, 1)))
+    for _ in range(2):
+        out = []
+        for i in range(len(even)):
+            r = min(reach // step, i, len(even) - 1 - i)
+            out.append(tuple(sum(q[c] for q in even[i - r:i + r + 1]) / (2 * r + 1) for c in (0, 1)))
+        even = out
+    return even
+
+
+def closest(p, pts):
+    return min(range(len(pts)), key=lambda i: metres(p, pts[i]))
+
+
+def project(p, pts):
+    """The point of the line pts nearest to p."""
+    k, best = closest(p, pts), (math.inf, None)
+    for a, b in zip(pts[max(0, k - 1):k + 1], pts[max(0, k - 1) + 1:k + 2]):
+        ax, ay, bx, by = 0, 0, (b[1] - a[1]) * KX, (b[0] - a[0]) * 110740
+        x, y = (p[1] - a[1]) * KX, (p[0] - a[0]) * 110740
+        t = max(0, min(1, (x * bx + y * by) / (bx * bx + by * by or 1)))
+        q = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        best = min(best, (metres(p, q), q))
+    return best
+
+
+def follow(pts, master, i, j, full):
+    """Moves pts[i..j] onto the master line where the two are within full metres, with a gradual way in and out."""
+    ease = lambda t: (lambda t: t * t * (3 - 2 * t))(max(0, min(1, t)))
+    out = list(pts)
+    for k in range(max(0, i - 30), min(len(pts), j + 31)):
+        d, q = project(pts[k], master)
+        w = ease((120 - d) / (120 - full)) * ease(1 - max(i - k, k - j, 0) / 30)
+        out[k] = tuple(pts[k][c] + (q[c] - pts[k][c]) * w for c in (0, 1))
+    return out
+
+
+def simplify(pts, tol=.3):
     keep, stack = {0, len(pts) - 1}, [(0, len(pts) - 1)]
     while stack:
         i, j = stack.pop()
@@ -186,40 +256,51 @@ def main():
         gap = lambda s: min((metres(p, s[1:]) for p in graphs[kind]), default=9e9)
         return hits[0] if len(hits) == 1 else min(hits, key=lambda s: (gap(s) + (metres(s[1:], prev) / 100 if prev else 0)))
 
-    lines, stations = [], {}
+    lines, stations, drawn = [], {}, {}
     for ref, name, system, kind, color, stretches in LINES:
-        parts = []
+        drawn[ref] = []
         for stretch in stretches:
             shorts, found = stretch.split("|"), []
             for s in shorts:
                 found.append(find(s, kind, found[-1][1:] if found else None))
-            segs = [route(graphs[kind], a[1:], b[1:]) for a, b in zip(found, found[1:])]
-            for i, seg in enumerate(segs):
-                ratio = sum(metres(a, b) for a, b in zip(seg, seg[1:])) / metres(found[i][1:], found[i + 1][1:])
+            path, at = route(graphs[kind], [s[1:] for s in found])
+            for i in range(len(at) - 1):
+                ratio = lengths(path[at[i]:at[i + 1] + 1])[-1] / metres(found[i][1:], found[i + 1][1:])
                 if ratio > 1.35:
                     print(f"check line {ref}: {shorts[i]} to {shorts[i + 1]} is {ratio:.2f} times the straight line")
-            # Consecutive stretches must meet: both ends move to the station's point on the track.
-            for i, s in enumerate(found):
-                at = segs[i][0] if i < len(segs) else segs[-1][-1]
-                if 0 < i < len(segs):
-                    segs[i - 1].append(at)
-                if ref == EXPRESS:  # every station it uses is already on another line
-                    continue
-                key = SHOW.get(s[0], s[0]), system
-                stations.setdefault(key, []).append((ref, at))
-            side = [0] * len(segs)
-            for r, a, b, place in SIDE:
+            points = [path[i] for i in at]
+            path = smooth(path)
+            drawn[ref].append([shorts, found, path, [closest(p, path) for p in points]])
+
+    order = {ref: n for n, ref in enumerate((11, 7, 1, 8, 9, 10, 12, 13, 17, 2, EXPRESS))}  # a line is ready before others follow it
+    for ref, other, a, b in sorted(FOLLOW, key=lambda f: order[f[0]]):
+        row = drawn[ref][0]
+        shorts, _, path, at = row
+        row[2] = follow(path, drawn[other][0][2], at[shorts.index(a)], at[shorts.index(b)], 60 if ref == 2 else 20)  # the tunnels of 1 and 2 cross each other
+
+    for ref, name, system, kind, color, stretches in LINES:
+        parts = []
+        for shorts, found, path, at in drawn[ref]:
+            if ref != EXPRESS:  # every station it uses is already on another line
+                for s, i in zip(found, at):
+                    stations.setdefault((SHOW.get(s[0], s[0]), system), []).append((ref, path[i]))
+            place = [0] * (len(at) - 1)
+            for r, a, b, side in SIDE:
                 if r == ref and a in shorts and b in shorts:
                     i, j = shorts.index(a), shorts.index(b)
-                    side[i:j] = [place] * (j - i)
-            i = 0
-            while i < len(segs):
-                j = i
-                run = list(segs[i])
-                while j + 1 < len(segs) and side[j + 1] == side[i]:
-                    j += 1; run += segs[j][1:]
-                parts.append({"side": side[i], "path": [[round(p[1], 5), round(p[0], 5)] for p in simplify(run)]})
-                i = j + 1
+                    place[i:j] = [side] * (j - i)
+            # A line changes place little by little, before the station where the new place starts.
+            far, cuts = lengths(path), []
+            for i in range(1, len(place)):
+                if place[i] != place[i - 1]:
+                    end = far[at[i]] + (SHIFT if (ref, shorts[i]) in AFTER else 0)
+                    for n in range(STEPS):
+                        d = end - SHIFT * (1 - n / STEPS)
+                        cuts.append((next(k for k, f in enumerate(far) if f >= d), place[i - 1] + (place[i] - place[i - 1]) * (n + 1) / STEPS))
+            cuts = [(0, place[0]), *cuts, (len(path) - 1, None)]
+            for (i, side), (j, _) in zip(cuts, cuts[1:]):
+                if j > i:
+                    parts.append({"side": round(side, 3), "path": [[round(p[1], 6), round(p[0], 6)] for p in simplify(path[i:j + 1])]})
         lines.append({"ref": ref, "name": name, "system": system, "color": color, **({"thin": True} if ref == EXPRESS else {}), "parts": parts})
     out = []
     for (name, system), at in stations.items():
