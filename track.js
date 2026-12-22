@@ -3,7 +3,7 @@
 // Never send where someone is staying, or anything they typed: that can be a home address.
 // On the free plan each event counts once, plus once for each detail sent with it.
 const TRACK={
-  WEBSITE:"",
+  WEBSITE:"41f156c2-552e-4c7b-bbe8-81c9d905035d",
   // Opening the map once with #ignore-me at the end of the address stops counting that browser.
   start(){
     if(location.hash==="#ignore-me")try{localStorage.setItem("umami.disabled",1)}catch{/* private mode: nothing to remember */}
