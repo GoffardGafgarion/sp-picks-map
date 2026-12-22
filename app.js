@@ -206,9 +206,8 @@
   function openPopup(p){
     popup?.remove();
     const price=p.price_usd?`${p.price_usd} per person`:"Price not listed";
-    const links=[],to=`${p.lat},${p.lng}`;
+    const links=[];
     const ride=["Ride with Uber","https://m.uber.com/ul/?action=setPickup&pickup=my_location"+`&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}&dropoff[nickname]=${encodeURIComponent(p.name)}`];
-    if(search.rides.includes("metro"))links.push(["Transit directions","https://www.google.com/maps/dir/?api=1&travelmode=transit&destination="+to+(search.stay?`&origin=${search.stay.lat},${search.stay.lng}`:"")]);
     if(search.rides.includes("car"))links.push(ride);
     if(/^https:\/\/www\.instagram\.com\//.test(p.instagram||""))links.push(["Instagram",p.instagram]);
     links.push([MAPS,/^https:\/\//.test(p.url||"")?p.url:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", São Paulo")]);
