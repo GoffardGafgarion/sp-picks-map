@@ -4303,11 +4303,10 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Argentinian",
-   "Barbecue"
+   "Argentinian"
   ],
   "dishes": [
-   "Empanadas"
+   "Sides"
   ],
   "url": "https://www.google.com/maps/place/Moocaires/@-23.558182,-46.5906609,17z/data=!4m5!3m4!1s0x94ce5eb3a1a1849f:0x3d5cab170547a8ed!8m2!3d-23.558182!4d-46.5906609"
  },
@@ -9416,5 +9415,56 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/oUDojMdLwH6K3CqG9"
+ },
+ {
+  "name": "Palmeiras Trophy Room",
+  "address": "Rua Palestra Itália, 200 (Gate A, Nubank Parque) - Água Branca, São Paulo - SP, 05001-200",
+  "lat": -23.5283127,
+  "lng": -46.6790062,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Nubank+Parque+Tour/@-23.5283127,-46.6790062,17z/data=!4m6!3m5!1s0x94ce57a78de1bf13:0x84706778479aab04!8m2!3d-23.5283127!4d-46.6790062!16s%2Fg%2F11h6cl2890"
+ },
+ {
+  "name": "São Paulo FC Memorial",
+  "address": "Praça Roberto Gomes Pedrosa, 1 (Gate 2, Morumbi stadium), São Paulo - SP, 05653-070",
+  "lat": -23.59906,
+  "lng": -46.719717,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Passaporte+FC+%28Port%C3%A3o+02%29/@-23.59906,-46.719717,17z/data=!4m6!3m5!1s0x94ce56c2c1f0ffff:0xde4715606eff3922!8m2!3d-23.59906!4d-46.719717!16s%2Fg%2F1ptymsccj"
+ },
+ {
+  "name": "Corinthians Memorial",
+  "address": "Rua São Jorge, 777 (Parque São Jorge) - Vila Moreira, São Paulo - SP, 03086-035",
+  "lat": -23.5270606,
+  "lng": -46.5658326,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://www.google.com/maps/place/Corinthians+Memorial/@-23.5270606,-46.5658326,17z/data=!4m6!3m5!1s0x94ce5ee24582b159:0xe086004e3083324e!8m2!3d-23.5270606!4d-46.5658326!16s%2Fg%2F11d_23h2zq"
  }
 ]
