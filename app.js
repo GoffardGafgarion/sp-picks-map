@@ -293,7 +293,24 @@
     const {x,y}=map.project([p.lng,p.lat]),{clientWidth:w,clientHeight:h}=map.getContainer();
     if(x<0||x>w||y<0||y>h)map.jumpTo({center:[p.lng,p.lat]});
   }
-  if(topic){$("topic-toggle").addEventListener("click",()=>openList(!isOpen()));$("topic-close").addEventListener("click",()=>openList(false));phone.addEventListener("change",paintToggle);paintToggle();swipeList()}
+  // Long reviews show two lines. A tap on "Read more" opens the rest, and no button is offered where nothing is cut.
+  function shortenReviews(){
+    const takes=[...topic.querySelectorAll("li .take")];
+    if(!takes.length)return;
+    for(const take of takes){
+      const more=document.createElement("button");
+      more.type="button";more.className="more";more.textContent="Read more";more.hidden=true;
+      more.setAttribute("aria-label",`Read more about ${take.closest("li").querySelector("h2").textContent}`);
+      more.addEventListener("click",()=>{take.classList.add("all");more.remove();take.tabIndex=-1;take.focus({preventScroll:true})});
+      take.after(more);
+    }
+    const check=()=>{
+      const cut=takes.map(t=>t.scrollHeight>t.clientHeight+2);
+      takes.forEach((t,i)=>{if(!t.classList.contains("all"))t.nextElementSibling.hidden=!cut[i]});
+    };
+    new ResizeObserver(check).observe(topic.querySelector("ol"));document.fonts?.ready.then(check);
+  }
+  if(topic){shortenReviews();$("topic-toggle").addEventListener("click",()=>openList(!isOpen()));$("topic-close").addEventListener("click",()=>openList(false));phone.addEventListener("change",paintToggle);paintToggle();swipeList()}
   // Coming from the Lists in the Filters screen, the list is open on phones too.
   if(topic&&phone.matches&&location.hash==="#list")openList(true);
   // A new search leaves the topic for the full map.
