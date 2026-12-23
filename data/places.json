@@ -7738,8 +7738,7 @@
   "category": "Shopping",
   "categories": [
    "Shopping",
-   "Landmarks",
-   "Day Trips"
+   "Landmarks"
   ],
   "cuisine": [],
   "dishes": [],
@@ -9152,14 +9151,14 @@
   "instagram": "https://www.instagram.com/paradasp/"
  },
  {
-  "name": "São Silvestre Half Marathon",
+  "name": "São Silvestre Run",
   "address": "Avenida Paulista, São Paulo - SP",
   "lat": -23.558323,
   "lng": -46.659795,
   "visited": false,
   "rating": 5,
   "price_usd": "",
-  "review": "São Paulo's main running event is the São Silvestre Half Marathon. It happens every 31st of December for over 100 years and amasses tens of thousands of participants (55.000 in 2025).",
+  "review": "São Paulo's main running event is the São Silvestre Run - 15km. It happens every 31st of December for over 100 years and amasses tens of thousands of participants (55.000 in 2025).",
   "category": "Seasonals",
   "categories": [
    "Seasonals"
@@ -9203,5 +9202,111 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/Kas7imsk68RyapQn7"
+ },
+ {
+  "name": "Oktoberfest",
+  "address": "Ibirapuera Park, São Paulo - SP",
+  "lat": -23.584626,
+  "lng": -46.659761,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "São Paulo holds its own Oktoberfest every... October. Don't expect the same vibes and infrastructure of a German event - just lots of food and beer stalls and some shows.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/wgKmmAtzM2n5J1vr7",
+  "instagram": "https://www.instagram.com/saopaulooktoberfest/"
+ },
+ {
+  "name": "Reveillon Party",
+  "address": "Avenida Paulista, São Paulo - SP",
+  "lat": -23.556504,
+  "lng": -46.66193,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "São Paulo has a Reveillon party every New Year's Eve. It's usually a mega show with major artists and over a million people, with silent fireworks. If you feel like being cramped or pickpocketed, that's your spot. Went once, never again.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/KzkNdMZQjkE7N9Vz8"
+ },
+ {
+  "name": "São Paulo International Marathon",
+  "address": "Ibirapuera Park, São Paulo - SP",
+  "lat": -23.585133,
+  "lng": -46.655494,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "São Paulo has a full marathon that happens every April. Runners begin here and traverse lots of streets until the Western zone of SP to later return and finish at the park. Probably the best event for you if you like running.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/6GG64MN2FSZFQgXYA"
+ },
+ {
+  "name": "Sakura Blooming Festival",
+  "address": "Carmo Park, São Paulo - SP",
+  "lat": -23.5746436,
+  "lng": -46.4646236,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Around the beginning of August, Carmo Park's Sakura trees blossom and become as pink as the ones you see in photos of Japan. It's a beautiful setting and thus become quite full of people. There's also some food stalls during the festival and you can use this day to enjoy the park.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/EduMpxghgTEUfQiW9",
+  "instagram": "https://www.instagram.com/festadascerejeiras/"
+ },
+ {
+  "name": "Santa Achiropita Fest",
+  "address": "Bela Vista, São Paulo - SP",
+  "lat": -23.5573095,
+  "lng": -46.6473916,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "Every August, around the 15th, São Paulo hosts a festival for Santa Achiropita. This is a party brought by southern italian immigrants that lasted until today for over 100 years. During this fest, lots of food stalls are installed on the vicinity serving supposedly good food and there are parties all around. When I went, I didn't find the food that good and it was quite cramped, but maybe I'm biased.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/WdpGHELN4Qn8qtPU6",
+  "instagram": "https://www.instagram.com/festadaachiropitaoficial/"
+ },
+ {
+  "name": "Lollapalooza",
+  "address": "Interlagos Autodrome, São Paulo - SP",
+  "lat": -23.6981691,
+  "lng": -46.6926637,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "Lollapalooza Brazil happens every March in the Autodrome. It's an opportunity to have festival vibes and see lots of international artists, although at quite steep prices.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/zD3Ni2Vg7bqaAZzR6",
+  "instagram": "https://www.instagram.com/lollapaloozabr/"
  }
 ]

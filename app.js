@@ -193,7 +193,7 @@
     shown.forEach(p=>{
       const {x,y}=map.project([p.lng,p.lat]),w=p.w*scale,h=p.h*scale;
       const open=p===popup?.place,trip=trips&&isTrip(p);
-      const room=open||(stars(p)>=need(p)&&!taken.some(t=>trip&&t.trip?Math.abs(t.x-x)<(t.w+w)/4&&Math.abs(t.y-y)<(t.h+h)/4:Math.abs(t.x-x)<(t.w+w)/2+2&&y-h<t.y+2&&t.y-t.h<y+2));
+      const room=open||(stars(p)>=need(p)&&!taken.some(t=>trip&&t.trip?Math.hypot(t.x-x,t.y-y)<w/4:Math.abs(t.x-x)<(t.w+w)/2+2&&y-h<t.y+2&&t.y-t.h<y+2));
       if(room)taken.push({x,y,w,h,trip});
       p.el.classList.toggle("mini",!room);
       p.el.classList.toggle("on",open);
