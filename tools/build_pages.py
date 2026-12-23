@@ -21,9 +21,6 @@ SITE = "https://map.saopauloforforeigners.com/"
 # The public address of a Stripe payment link, for the tip button on /about. Empty: no sentence about tips and no button. Never a Stripe key.
 TIP_LINK = os.environ.get("TIP_LINK", "https://buy.stripe.com/dRm28schI74w5hiaLu0Fi00")
 
-# Said on every list with places from both groups.
-MIXED = "\"I went\" marks the ones I've visited. For the rest, the stars are what I expect."
-
 # slug: the address. link: the short name on links to it. categories: a place with any of them is listed.
 # bar: the category the search bar shows.
 TOPICS = [
@@ -32,35 +29,35 @@ TOPICS = [
         "title": "Restaurants in São Paulo: A Local's Map and Reviews",
         "description": "{n} restaurants and cafés in São Paulo on one map, rated by a local, with prices per person in US$.",
         "heading": "Restaurants in São Paulo",
-        "intro": "{n} restaurants and cafés, best first. " + MIXED,
+        "intro": "{n} restaurants and cafés, best first.",
     },
     {
         "slug": "bars", "link": "Bars", "categories": {"Bars"}, "bar": "Bars",
         "title": "Bars in São Paulo: A Local's Map and Reviews",
         "description": "{n} bars in São Paulo on one map, from botecos to izakayas, rated by a local, with prices per person in US$.",
         "heading": "Bars in São Paulo",
-        "intro": "{n} bars, from botecos to izakayas, best first. Many are restaurants too. " + MIXED,
+        "intro": "{n} bars, from botecos to izakayas, best first. Many are restaurants too.",
     },
     {
         "slug": "museums", "link": "Museums", "categories": {"Museums"}, "bar": "Museums",
         "title": "Museums in São Paulo: A Local's Map and Reviews",
         "description": "{n} museums and cultural centers in São Paulo on one map, with a local's ratings and short reviews.",
         "heading": "Museums in São Paulo",
-        "intro": "{n} museums and cultural centers, best first. " + MIXED,
+        "intro": "{n} museums and cultural centers, best first.",
     },
     {
         "slug": "parks", "link": "Parks", "categories": {"Parks"}, "bar": "Parks",
         "title": "Parks in São Paulo: A Local's Map and Reviews",
         "description": "{n} parks in São Paulo on one map, with a local's ratings and short reviews.",
         "heading": "Parks in São Paulo",
-        "intro": "{n} parks, best first. " + MIXED,
+        "intro": "{n} parks, best first.",
     },
     {
         "slug": "landmarks", "link": "Landmarks", "categories": {"Landmarks"}, "bar": "Landmarks",
         "title": "Landmarks in São Paulo: A Local's Map and Reviews",
         "description": "{n} landmarks in and around São Paulo on one map, with a local's ratings and short reviews.",
         "heading": "Landmarks in São Paulo",
-        "intro": "{n} landmarks in and around the city, best first. " + MIXED,
+        "intro": "{n} landmarks in and around the city, best first.",
     },
     {
         "slug": "shopping", "link": "Shopping", "categories": {"Shopping", "Bookstore"}, "bar": "Shopping",
@@ -102,21 +99,21 @@ TOPICS = [
         "title": "Hikes in São Paulo: A Local's Map",
         "description": "Hikes in São Paulo on a map, with a local's notes.",
         "heading": "Hikes in São Paulo",
-        "intro": "The hikes on the map so far. " + MIXED,
+        "intro": "The hikes on the map so far.",
     },
     {
         "slug": "day-trips", "link": "Day trips", "categories": {"Day Trips"}, "bar": "Day Trips",
         "title": "Day Trips from São Paulo: A Local's Map",
         "description": "Day trips from São Paulo on a map, with a local's notes.",
         "heading": "Day trips from São Paulo",
-        "intro": "{n} day trips from the city, best first. " + MIXED,
+        "intro": "{n} day trips from the city, best first.",
     },
     {
         "slug": "seasonals", "link": "Seasonals", "categories": {"Seasonals"}, "bar": "Seasonals",
         "title": "Seasonal Events in São Paulo: A Local's Map",
         "description": "{n} seasonal picks in and around São Paulo on one map, from Carnival to Pride and the F1 race, with a local's notes.",
         "heading": "Seasonal events in São Paulo",
-        "intro": "{n} seasonal picks in and around the city, best first. " + MIXED,
+        "intro": "{n} seasonal picks in and around the city, best first.",
     },
 ]
 # Shorter lists get a page, but Google is asked to leave it out: near-empty pages count against the whole site.
@@ -139,7 +136,16 @@ def add_slugs(places):
 
 
 def item(p):
-    lines = [f'<h2><a href="places/{p["slug"]}" data-url="{escape(p["url"])}">{escape(p["name"])}</a></h2>', *facts(p)]
+    """A place on a list, kept short: the page of the place has the rest."""
+    badge, stars = marks(p)
+    lines = [f'<div class="name"><h2><a href="places/{p["slug"]}" data-url="{escape(p["url"])}">{escape(p["name"])}</a></h2> <span class="marks">{badge}{stars}</span></div>']
+    if p["review"].strip():
+        lines.append(f'<div class="review"><p class="take">{escape(p["review"].strip())}</p></div>')   # app.js adds "Read more" when it's cut
+    price = f'{escape(p["price_usd"])} per person' if p["price_usd"] else ""
+    line = " · ".join(filter(None, [price, escape(short_address(p["address"]))]))
+    if line:
+        lines.append(f'<p class="dim where">{line}</p>')   # app.js adds the distance from the visitor's stay
+    lines += outside_links(p)
     return "<li>" + "\n".join(lines) + "</li>"
 
 
@@ -153,34 +159,46 @@ def link(text, url):
     return f'<a href="{escape(url)}" target="_blank" rel="noopener">{text}</a>'
 
 
-def facts(p, full=False):
-    """The lines about a place. `full` adds what its own page shows."""
+def short_address(address):
+    """Without the postcode and, for places in the city, without the city: every list says São Paulo."""
+    address = re.sub(r",? \d{5}-\d{3}$", "", address.removesuffix(", Brasil"))
+    return re.sub(r", São Paulo(?: - SP)?$", "", address)
+
+
+def marks(p):
+    """The badge and the stars."""
     stars = ""
     if p["rating"]:
         n = p["rating"]
         stars = (f'{"" if p["visited"] else "Expected "}<span role="img" aria-label="{n} of 5 stars">'
                  f'{"★" * n}{"☆" * (5 - n)}</span>')
     badge = '<span class="badge went">I went</span>' if p["visited"] else '<span class="badge want">Not visited yet</span>'
-    lines = [f"<p>{badge}{stars}</p>"]
-    if full:
-        kinds = " · ".join(filter(None, [", ".join(p["categories"]), ", ".join(p["cuisine"])]))
-        lines.append(f'<p class="dim">{escape(kinds)}</p>')
+    return badge, stars
+
+
+def facts(p):
+    """The lines about a place on its own page."""
+    lines = [f'<p>{"".join(marks(p))}</p>']
+    kinds = " · ".join(filter(None, [", ".join(p["categories"]), ", ".join(p["cuisine"])]))
+    lines.append(f'<p class="dim">{escape(kinds)}</p>')
     if p["review"].strip():
         lines.append(f'<p>{escape(p["review"].strip())}</p>')
     if p["price_usd"]:
         lines.append(f'<p>{escape(p["price_usd"])} per person</p>')
     if p["address"]:
         lines.append(f'<p class="dim">{escape(p["address"].removesuffix(", Brasil"))}</p>')
+    return lines + outside_links(p, directions=True)
+
+
+def outside_links(p, directions=False):
     links = []
     if p.get("instagram", "").startswith("https://www.instagram.com/"):
         links.append(("Instagram", p["instagram"]))
     if p.get("website", "").startswith("https://"):
         links.append(("Website", p["website"]))
-    if full and p["url"].startswith("https://"):
+    if directions and p["url"].startswith("https://"):
         links.append((MAPS, p["url"]))
-    if links:
-        lines.append('<p class="links">' + "".join(link(t, u) for t, u in links) + "</p>")
-    return lines
+    return ['<p class="links">' + "".join(link(t, u) for t, u in links) + "</p>"] if links else []
 
 
 def swap(html, pattern, new):
@@ -261,7 +279,7 @@ def place_page(home, p, places):
     rows = "\n".join(f'<li><a href="places/{q["slug"]}" data-near="{escape(q["url"])}">{escape(q["name"])}</a> <span class="dim">{distance(km(p, q))}</span></li>' for q in near)
     mine = [t for t in TOPICS if t["categories"] & set(p["categories"])]
     lists = "".join(f'<a href="{t["slug"]}">{escape(t["heading"])}</a>' for t in mine)
-    lines = "\n".join(facts(p, full=True))
+    lines = "\n".join(facts(p))
     body = f'''<h1>{escape(name)}</h1>
 {lines}
 <h2 class="near">Nearby on the map</h2>

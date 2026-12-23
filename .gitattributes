@@ -1,3 +1,4 @@
 places/*.html linguist-generated
 /*.html linguist-generated
 index.html -linguist-generated
+data/roads.bin binary
