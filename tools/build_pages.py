@@ -174,6 +174,8 @@ def facts(p, full=False):
     links = []
     if p.get("instagram", "").startswith("https://www.instagram.com/"):
         links.append(("Instagram", p["instagram"]))
+    if p.get("website", "").startswith("https://"):
+        links.append(("Website", p["website"]))
     if full and p["url"].startswith("https://"):
         links.append((MAPS, p["url"]))
     if links:
