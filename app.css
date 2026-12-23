@@ -175,7 +175,7 @@ h1:focus{outline:none}
 .tiles button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button,.chips a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none;padding:0 16px;font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:999px;background:#fff}
-/* Filters: three chips per row. Icons line up in columns, and long names take two lines.
+/* Filters: three chips per row on phones, more on wider screens. Icons line up in columns, and long names take two lines.
    Sizes follow the width of the screen's content, so a scroll bar counts too. */
 #filters .body{container-type:inline-size}
 #filters .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -189,10 +189,11 @@ h1:focus{outline:none}
   #filters #f-cuis button{padding-left:5px;font-size:13px}
 }
 @container (min-width:560px){
-  #filters .chips{gap:8px}
+  #filters .chips{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  #filters #f-budget{grid-template-columns:repeat(6,minmax(0,1fr))}
   #filters .chips>*,#filters #f-types button{font-size:15px}
-  #filters #f-types button,#filters #f-cuis button{padding-left:7px}
-  #filters #f-types .icon{width:28px;height:28px;margin-right:8px}
+  #filters #f-types button,#filters #f-cuis button{padding-left:6px}
+  #filters #f-types .icon{width:26px;height:26px;margin-right:5px}
   #filters #f-cuis .icon{width:24px;height:24px;margin-right:8px}
 }
 @container (max-width:299px){
