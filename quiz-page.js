@@ -8,7 +8,7 @@
   let state=blank(),engine=null;
 
   const YOU={morning:"a morning person",night:"a night owl",vibes:"all about good vibes",posh:"sophisticated",roots:"into the grassroots side of things",
-    art:"an art lover",saver:"a money saver",history:"a history nerd",nature:"a tree hugger",thrill:"a thrill seeker",shop:"a shopaholic",building:"an architecture admirer",football:"a football fanatic"};
+    art:"an art lover",saver:"a money saver",history:"a history nerd",nature:"a tree hugger",thrill:"a thrill seeker",shop:"a shopaholic",building:"an architecture admirer",baller:"a baller"};
   const FOUND={grass:"on the grass",painting:"in front of a painting",stall:"digging through a shop",match:"yelling at a referee",
     photo:"somewhere high with a camera",bar:"at a bar",eat:"eating and drinking like a local"};
   const WHO={S:"going alone",D:"a date",F:"a group of friends",K:"kids"};

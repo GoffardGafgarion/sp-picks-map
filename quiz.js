@@ -6,7 +6,7 @@ const QUIZ=(()=>{
     {id:"types",title:"Which of these are you?",sub:"Pick up to 3.",max:3,options:[
       ["morning","Morning person",{m:1}],["night","Night owl",{n:1}],["picky","Picky eater",{}],["vibes","Good vibes only",{v:1}],
       ["posh","Sophisticated",{f:1}],["roots","Grassroots",{g:1}],["art","Art lover",{a:1}],["saver","Money saver",{}],
-      ["history","History nerd",{h:1}],["nature","Tree hugger",{t:1}],["thrill","Thrill seeker",{x:1}],["shop","Shopaholic",{s:1}],["building","Architecture admirer",{c:1}],["football","Football fanatic",{o:1}]]},
+      ["history","History nerd",{h:1}],["nature","Tree hugger",{t:1}],["thrill","Thrill seeker",{x:1}],["shop","Shopaholic",{s:1}],["building","Architecture admirer",{c:1}],["baller","Baller",{o:1}]]},
     // The last item of each food option is the drawing from food.js
     {id:"food",title:"What's your favorite food ever?",options:[
       ["fries","French fries",r=>has(r.cuisine,"Burger")||has(r.dishes,"Hot Dog"),"Burger"],

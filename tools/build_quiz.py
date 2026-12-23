@@ -23,7 +23,7 @@ if len(sys.argv) > 1:
 # Trait letters. A 2 after the letter means "this is what the place is about".
 #   m morning  n night  v good vibes  f sophisticated  g grassroots  a art  h history  t nature
 #   x adrenaline  s shopping  p sports (2 = matches to watch)  w views  b bars and mingling
-#   o football, which p also covers with every other sport
+#   o ball sports: football, volleyball, basketball (2 = big matches, a tour or the museum; 1 = courts to play on)
 #   c architecture (from general knowledge of the buildings and their architects, and the reviews)
 # After the bar, who it suits: S alone, D a date, F friends, K kids.
 TRAITS = {
@@ -71,16 +71,16 @@ TRAITS = {
     # Parks and trails
     "São Paulo Botanical Garden": "t2 v2 m | D K",
     "Aclimação Park": "t v2 m2 | S",
-    "Juventude Park": "t h p v m | F",
+    "Juventude Park": "t h p v m o | F",
     "Carmo Park": "t2 v g m | K",
     "Povo Park – Mário Pimenta Camargo": "p m2 v | S F",
     "Tietê Ecological Park": "t2 m x | F K",
     "Belém Park – Manoel Pitta": "t v2 g m | K",
     "Jaraguá State Park": "t2 w2 x m2 | F",
-    "Ibirapuera Park": "t v2 p a m2 c2 | S D F K",
+    "Ibirapuera Park": "t v2 p a m2 c2 o | S D F K",
     "Independence Park": "t v2 h2 m c | D F K",
     "Trianon Park": "t2 v m | D",
-    "Villa-Lobos Park": "t v2 p m2 | F K",
+    "Villa-Lobos Park": "t v2 p m2 o | F K",
     "Jardim da Luz Park": "t h a v | S",
     "Cantareira State Park - Núcleo Pedra Grande": "t2 w2 x m2 | F",
     "Mooca Park": "g2 p v o | K",
@@ -94,14 +94,13 @@ TRAITS = {
     "Morumbi - Estádio Cícero Pompeu de Toledo": "p2 c o2 | F K",
     "Nubank Parque": "p2 n o2 | F",
     "Itaquera - Neo Quimica Arena": "p2 g o2 | F K",
-    "Ibirapuera Arena": "p2 n | F",
+    "Ibirapuera Arena": "p2 n o2 | F",
     "Interlagos Autodrome": "p2 x2 | F",
     # Samba schools
     **{n: "n2 g2 b v | F" for n in [
-        "Barroca Zona Sul", "Aguia de Ouro", "Mocidade Alegre", "Unidos de Vila Maria",
-        "Academicos do Tucuruvi", "Império de Casa Verde", "Dragões da Real"]},
-    # These three grew out of football fan clubs
-    **{n: "n2 g2 b v o | F" for n in ["Mancha Verde", "Gaviões da Fiel", "Independente Tricolor"]},
+        "Barroca Zona Sul", "Aguia de Ouro", "Mocidade Alegre", "Unidos de Vila Maria", "Mancha Verde",
+        "Academicos do Tucuruvi", "Império de Casa Verde", "Dragões da Real", "Gaviões da Fiel",
+        "Independente Tricolor"]},
     # Out of town
     "Santos": "v2 h g | D F K",
     "Guarujá": "v2 t m | F K",
