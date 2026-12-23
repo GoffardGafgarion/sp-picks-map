@@ -32,6 +32,10 @@ h1:focus{outline:none}
 .maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom)}
 .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact{margin:0;border-radius:12px 0 0 0}
 .maplibregl-ctrl-attrib a[href*="openfreemap.org"]{display:none}
+/* Beta note: looks like the map credit, on the left, and never closes */
+#beta{position:fixed;z-index:1;left:0;bottom:env(safe-area-inset-bottom);margin:0;padding:2px 8px;border-radius:0 12px 0 0;background:#fff;color:#000000bf;font:12px/20px Helvetica Neue,Arial,Helvetica,sans-serif}
+@media (max-width:369px){#beta span{display:none}}   /* no room beside the open credit */
+@media (max-width:329px){#beta{padding:2px 3px 2px 5px}}
 #switches button,#switches a{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 10px #0003;color:var(--ink);font-size:20px;font-weight:700;text-decoration:none}
 #switches [hidden]{display:none}
 #switches svg{width:48px;height:48px;border-radius:50%}
@@ -107,7 +111,7 @@ h1:focus{outline:none}
   body:not(.list-open) #topic:not(.dragging) #topic-body{visibility:hidden;transition:visibility 0s .25s}
   #topic.dragging{transition:none}
   .list-open #topic-toggle svg{transform:rotate(180deg)}
-  .has-topic .maplibregl-ctrl-bottom-right{bottom:calc(44px + env(safe-area-inset-bottom))}
+  .has-topic .maplibregl-ctrl-bottom-right,.has-topic #beta{bottom:calc(44px + env(safe-area-inset-bottom))}
   .has-topic #switches{bottom:calc(80px + env(safe-area-inset-bottom))}
 }
 @media (min-width:720px){
@@ -115,7 +119,7 @@ h1:focus{outline:none}
   #topic-body{padding-top:24px;border-radius:0}
   #topic-close{float:right;margin:-10px -12px 0 8px}
   .has-topic:not(.list-closed) #topic-toggle,.has-topic:not(.list-closed) #count{display:none}
-  .has-topic:not(.list-closed) #map,.has-topic:not(.list-closed) #picking{left:360px}
+  .has-topic:not(.list-closed) #map,.has-topic:not(.list-closed) #picking,.has-topic:not(.list-closed) #beta{left:360px}
   .has-topic:not(.list-closed) #bar{left:372px}
   /* Closed: the map fills the screen, and a small arrow on the left brings the list back */
   .list-closed #topic{width:44px;box-shadow:none}
