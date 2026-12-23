@@ -46,21 +46,44 @@ const TRANSIT=(()=>{
     return {far:[...far,...stations.filter(s=>!used.has(s)).map(alone)],near:stations.flatMap(s=>(s.platforms||[s]).map(p=>alone({...s,...p})))};
   }
 
+  // Width of one place across a corridor, in pixels, by zoom.
+  const PLACE=[[9,2],[12,4],[16,6.5]],LEVELS=Array.from({length:16},(_,i)=>i+5);
+  function placeWidth(zoom){
+    if(zoom<=PLACE[0][0])return PLACE[0][1];
+    const i=PLACE.findIndex(([z])=>z>=zoom);
+    if(i<0)return PLACE.at(-1)[1];
+    const [[z0,w0],[z1,w1]]=[PLACE[i-1],PLACE[i]];
+    return w0+(w1-w0)*(zoom-z0)/(z1-z0);
+  }
+  // Where a line moves from one place to the next, it is one slanted piece with its own shape for each zoom level.
+  // The map moves the piece to the middle of the two places, so only the way there from each end is in the shape.
+  function slant({path,side,to},level){
+    const cos=Math.cos(path[0][1]*Math.PI/180),middle=(side+to)/2;
+    const size=placeWidth(level+.5)*360/512/2**(level+.5);   // one place, in degrees of longitude
+    return {level,side:middle,path:path.map(([x,y],i)=>{
+      const [a,b]=[path[Math.max(0,i-1)],path[Math.min(path.length-1,i+1)]],dx=(b[0]-a[0])*cos,dy=b[1]-a[1],length=Math.hypot(dx,dy);
+      const t=i/(path.length-1),off=(side+(to-side)*t*t*(3-2*t)-middle)*size;
+      return [x+dy/length*off,y-dx/length*off*cos];
+    })};
+  }
+
   function draw(map,{lines,stations},km,button){
     const zoom=(...stops)=>["interpolate",["linear"],["zoom"],...stops];
     const data=features=>({type:"geojson",data:{type:"FeatureCollection",features}});
     for(const [id,systems] of [["metro",["metro"]],["train",["train"]],["both",["metro","train"]]])map.addImage("station-"+id,symbol(systems),{pixelRatio:SCALE});
     map.addImage("station-shuttle",dot(),{pixelRatio:SCALE});
 
-    map.addSource("transit-lines",data(lines.flatMap(l=>l.parts.map(p=>({type:"Feature",geometry:{type:"LineString",coordinates:p.path},properties:{color:l.color,side:p.side,wide:l.thin?.5:1}})))));
+    map.addSource("transit-lines",data(lines.flatMap(l=>l.parts.flatMap(p=>(p.to===undefined?[{...p,level:-1}]:LEVELS.map(z=>slant(p,z))).map(({path,side,level})=>
+      ({type:"Feature",geometry:{type:"LineString",coordinates:path},properties:{color:l.color,side,wide:l.thin?.5:1,level}}))))));
+    const shown=z=>["in",["get","level"],["literal",[-1,z]]],filter=["step",["zoom"],shown(LEVELS[0]),...LEVELS.slice(1).flatMap(z=>[z,shown(z)])];
     const under=map.getStyle().layers.find(l=>l.type==="symbol")?.id;   // keep street and area names readable
     const layout={"line-join":"round","line-cap":"round"};
     // Lines sharing a corridor sit side by side at every zoom: each place is a little wider than a line.
-    const at=w=>["*",["get","side"],w],offset=zoom(9,at(2),12,at(4),16,at(6.5));
+    const at=w=>["*",["get","side"],w],offset=zoom(...PLACE.flatMap(([z,w])=>[z,at(w)]));
     // The Airport Express and the airport shuttle are thinner than the other lines.
     const wide=w=>["*",["get","wide"],w];
-    map.addLayer({id:"transit-edge",type:"line",source:"transit-lines",layout,paint:{"line-color":"#fff","line-width":zoom(9,wide(2.5),12,wide(5),16,wide(8)),"line-offset":offset}},under);
-    map.addLayer({id:"transit-lines",type:"line",source:"transit-lines",layout,paint:{"line-color":["get","color"],"line-width":zoom(9,wide(1.5),12,wide(3),16,wide(5)),"line-offset":offset}},under);
+    map.addLayer({id:"transit-edge",type:"line",source:"transit-lines",filter,layout,paint:{"line-color":"#fff","line-width":zoom(9,wide(2.5),12,wide(5),16,wide(8)),"line-offset":offset}},under);
+    map.addLayer({id:"transit-lines",type:"line",source:"transit-lines",filter,layout,paint:{"line-color":["get","color"],"line-width":zoom(9,wide(1.5),12,wide(3),16,wide(5)),"line-offset":offset}},under);
 
     const {far,near}=points(stations,km),FAR=11.75,SPLIT=14.5;   // zoomed out past FAR, only the lines show
     for(const [id,features,range] of [["far",far,{minzoom:FAR,maxzoom:SPLIT}],["near",near,{minzoom:SPLIT}]]){
