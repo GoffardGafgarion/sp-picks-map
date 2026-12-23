@@ -117,6 +117,7 @@
     types=PINS.categories.filter(c=>places.some(p=>p.types.includes(c)));
     search.types=search.types.filter(t=>types.includes(t));
     if(topic){
+      if(!single&&search.stay)showDistances();
       if(!single)for(const p of places)listed.get(p.url)?.addEventListener("click",e=>{
         if(e.ctrlKey||e.metaKey||e.shiftKey)return;   // a new tab opens the place's own page
         e.preventDefault();if(phone.matches)openList(false);TRACK.place(p);goTo(p);openPopup(p);
@@ -292,6 +293,26 @@
   function goTo(p){
     const {x,y}=map.project([p.lng,p.lat]),{clientWidth:w,clientHeight:h}=map.getContainer();
     if(x<0||x>w||y<0||y>h)map.jumpTo({center:[p.lng,p.lat]});
+  }
+  // On a list, the address line ends with how far the place is by car, once the visitor has said where they stay.
+  // routes.js works it out on their device. If it can't, the list just has no distances.
+  function showDistances(){
+    const here=places.filter(p=>listed.has(p.url)),spot=p=>({lat:p.lat,lng:p.lng});
+    let worker;
+    try{worker=new Worker(ROOT+"routes.js?v=1")}catch{return}
+    worker.onmessage=e=>{
+      worker.terminate();
+      e.data?.forEach((d,i)=>{
+        if(d===null)return;
+        const li=listed.get(here[i].url).closest("li");
+        let line=li.querySelector(".where");
+        if(!line){line=document.createElement("p");line.className="dim where";li.insertBefore(line,li.querySelector(".links"))}
+        const far=document.createElement("span");far.className="far";far.textContent=`${dist(d)} from you`;
+        line.append(line.textContent?" · ":"",far);
+      });
+    };
+    worker.onerror=()=>worker.terminate();
+    worker.postMessage({roads:ROOT+"data/roads.bin?v=1",stay:spot(search.stay),places:here.map(spot)});
   }
   // Long reviews show two lines. A tap on "Read more" opens the rest, and no button is offered where nothing is cut.
   function shortenReviews(){

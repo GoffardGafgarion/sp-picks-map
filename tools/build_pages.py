@@ -144,7 +144,7 @@ def item(p):
     price = f'{escape(p["price_usd"])} per person' if p["price_usd"] else ""
     line = " · ".join(filter(None, [price, escape(short_address(p["address"]))]))
     if line:
-        lines.append(f'<p class="dim">{line}</p>')
+        lines.append(f'<p class="dim where">{line}</p>')   # app.js adds the distance from the visitor's stay
     lines += outside_links(p)
     return "<li>" + "\n".join(lines) + "</li>"
 

@@ -85,6 +85,7 @@ h1:focus{outline:none}
 #topic li .name a{padding:10px 0}   /* a taller target that takes no room */
 #topic li .marks{display:inline-block;white-space:nowrap;font-size:14px}
 #topic li p{margin:0 0 2px;line-height:1.4}
+#topic li .far{white-space:nowrap}
 #topic li .links a{min-height:36px}
 #topic li .take{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #topic li .take.all{display:block}
