@@ -175,19 +175,33 @@ h1:focus{outline:none}
 .tiles button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button,.chips a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:none;padding:0 16px;font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:999px;background:#fff}
-/* Filters: chips stretch so that each row ends at the right edge. The last row keeps its size. */
-#f-types button,#f-cuis button{flex-grow:1}
-#f-types::after,#f-cuis::after{content:"";flex-grow:999}
-#f-types button{padding:0 12px}
-#f-types .icon{flex:none;width:28px;height:28px;margin:0 6px 0 -5px}
-/* Restaurant categories: smaller chips, because there are many */
-#f-cuis{gap:6px}
-#f-cuis button{min-height:36px;padding:0 10px;font-size:13px}
-#f-cuis .icon{flex:none;width:24px;height:24px;margin:0 5px 0 -5px}
+/* Filters: three chips per row. Icons line up in columns, and long names take two lines.
+   Sizes follow the width of the screen's content, so a scroll bar counts too. */
+#filters .body{container-type:inline-size}
+#filters .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#filters .chips>*{padding:0 4px;font-size:14px;line-height:1.1}
+#filters .icon{flex:none;width:22px;height:22px;margin-right:4px}
+#filters #f-types button,#filters #f-cuis button{justify-content:start;padding:0 1px 0 3px;font-size:12px;text-align:left}
+#filters #f-cuis button{min-height:36px}   /* lower, because there are many */
+#filters #f-cuis .icon{width:20px;height:20px}
+@container (min-width:345px){
+  #filters #f-types button{padding-left:5px;font-size:14px}
+  #filters #f-cuis button{padding-left:5px;font-size:13px}
+}
+@container (min-width:560px){
+  #filters .chips{gap:8px}
+  #filters .chips>*,#filters #f-types button{font-size:15px}
+  #filters #f-types button,#filters #f-cuis button{padding-left:7px}
+  #filters #f-types .icon{width:28px;height:28px;margin-right:8px}
+  #filters #f-cuis .icon{width:24px;height:24px;margin-right:8px}
+}
+@container (max-width:299px){
+  #filters .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #filters #f-types button,#filters #f-cuis button{padding-left:6px;font-size:14px}
+}
 .one-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (min-width:480px){.one-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}}
 .one-row button{min-height:40px;padding:0;font-size:14px;white-space:nowrap}
-#f-budget button{min-height:44px;padding:0;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #stay-q{display:block;width:100%;margin-top:8px;height:48px;padding:0 14px;border:1px solid #8a8f95;border-radius:12px}
 #stay-out{margin-top:8px}
