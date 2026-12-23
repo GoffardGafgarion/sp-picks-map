@@ -109,7 +109,14 @@ TOPICS = [
         "title": "Day Trips from São Paulo: A Local's Map",
         "description": "Day trips from São Paulo on a map, with a local's notes.",
         "heading": "Day trips from São Paulo",
-        "intro": "The day trips on the map so far.",
+        "intro": "{n} day trips from the city, best first. " + MIXED,
+    },
+    {
+        "slug": "seasonals", "link": "Seasonals", "categories": {"Seasonals"}, "bar": "Seasonals",
+        "title": "Seasonal Events in São Paulo: A Local's Map",
+        "description": "{n} seasonal picks in and around São Paulo on one map, from Carnival to Pride and the F1 race, with a local's notes.",
+        "heading": "Seasonal events in São Paulo",
+        "intro": "{n} seasonal picks in and around the city, best first. " + MIXED,
     },
 ]
 # Shorter lists get a page, but Google is asked to leave it out: near-empty pages count against the whole site.
