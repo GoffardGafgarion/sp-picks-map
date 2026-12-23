@@ -12,13 +12,15 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 - `data/transit.json`: metro and train lines (real tracks, colours) and stations, from OpenStreetMap (ODbL), December 2026. Drawn on the map, and used to rank places that are easy to reach without a car. Built by `tools/build_transit.py`, which also holds the station order: add new stations there when they open.
 - `transit.js`: draws those lines and the station symbols on the map, and runs the "Metro and train" switch, on by default.
 
+- `bikes.js`, `data/bikes.json`: the "Bike paths" switch, off by default. Solid lines are ciclovias, dashed lines are ciclofaixas; ciclorrotas (streets shared with cars) are left out. From the layer "Rede cicloviária" of GeoSampa, the city's official map. Built by `tools/build_bikes.py`: run it again when the city updates the layer.
+
 - `restaurants.html`, `museums.html` and the other pages at the root, `sitemap.xml`: one list page per category, for Google. `places/`: one page per place, named after it. Places without a review get a page that Google is asked to skip. Built by `python3 tools/build_pages.py` from `index.html` and `data/places.json`. Run it after every change to either, and commit the result. New topics are added in that script.
 
 - `about.html`: the info page, with the tip button. Built by `tools/build_pages.py` from `tools/about.html`. `TIP_LINK` in that script is the public address of a Stripe payment link. While it is empty, the page doesn't mention tips. Never put a Stripe key in this repository.
 
 - `track.js`: visit statistics with Umami Cloud, on every page: page views, places opened, and the types, cuisines and budgets searched. Never the stay or anything typed. `WEBSITE` is the public website id; while it is empty, nothing is sent. Open the map once with `#ignore-me` at the end of its address to leave a browser out.
 
-When `app.css`, `app.js`, `transit.js`, `track.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
+When `app.css`, `app.js`, `transit.js`, `bikes.js`, `track.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
 
 Restaurants share one until they get their own.
 
