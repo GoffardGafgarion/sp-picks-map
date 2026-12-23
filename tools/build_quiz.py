@@ -37,6 +37,9 @@ TRAITS = {
     "Pinacoteca de São Paulo": "a2 h f c2 | S D",
     "Farol Santander": "w2 h a f n c2 | D F",
     "Football Museum": "p2 h o2 | F K",
+    "Palmeiras Trophy Room": "p2 h o2 | F K",
+    "São Paulo FC Memorial": "p2 h o2 | F K",
+    "Corinthians Memorial": "p2 h g o2 | F K",
     "Museu Catavento": "h v c2 | F K",
     "Tomie Ohtake Museum": "a2 c2 | S D",
     "Ipiranga Museum": "h2 a c2 | S K",
@@ -153,6 +156,12 @@ LEFT_OUT = {
 }
 # Bars that are in neither list are places for a cheap lunch or a snack. They are only used as food stops.
 
+# Places the owner asked for by name, although they expect 4 stars and the quiz asks 5 of places they haven't visited.
+ASKED_FOR = {"Palmeiras Trophy Room", "São Paulo FC Memorial", "Corinthians Memorial"}
+
+# Restaurants get their traits from type and price, in quiz.js. These are extra, asked for by the owner.
+FOOD_TRAITS = {"Moocaires": {"o": 2}}
+
 # Inside a red zone of Areas to avoid, and still suggested because the owner asked for it. The quiz shows this text.
 WARNING = {
     "Museu Catavento": "Heads up: it's inside one of the areas to avoid on our map. Go straight there, in the daytime.",
@@ -169,6 +178,9 @@ FACTS = {
     "Coffee Museum": {"hours": "Tu-Sa 09:00-18:00; Su 10:00-18:00", "ticket": "R$ 10, free on Saturdays", "source": S + "content/coffee-museum"},
     "Mont Serrat Sanctuary and Viewpoint": {"hours": "Mo-Th 08:00-20:00; Fr,Sa 08:00-02:00; Su 08:00-20:30", "ticket": "Funicular from R$ 33", "source": S + "content/monte-serrat"},
     "Santos FC Museum": {"hours": "Tu-Su 09:00-18:00", "ticket": "R$ 40, or R$ 80 with the stadium tour", "source": S + "node/89"},
+    "Palmeiras Trophy Room": {"hours": "Mo-Fr 09:00-18:30; Sa,Su 09:00-18:00", "ticket": "R$ 90, with the stadium tour", "source": "https://www.palmeiras.com.br/sala-de-trofeus/"},
+    "São Paulo FC Memorial": {"ticket": "R$ 40", "source": "https://passaportefc.com/produto/visita-ao-memorial/"},
+    "Corinthians Memorial": {"hours": "Tu-Fr 10:00-17:00; Sa,Su 10:00-16:00", "ticket": "R$ 10", "source": "https://www.meutimao.com.br/noticias-do-corinthians/523832/corinthians-leva-taca-da-copa-do-brasil-ao-memorial-do-parque-sao-jorge-veja-horarios-de-visitacao"},
     "Vila Belmiro": {"hours": "Tu-Su 10:00-17:00", "ticket": "Tour R$ 80", "source": S + "node/89"},
     "Formosa Hi-Fi": {"hours": "Tu-Th,Su 19:00-24:00; Fr,Sa 19:00-02:00", "ticket": "R$ 20 entry", "check": "source from 2025", "source": "https://catracalivre.com.br/gira/formosa-hi-fi-sao-paulo/"},
     "Moela": {"hours": "Mo-Fr 18:00-24:00; Sa 12:00-24:00; Su 14:00-22:00", "check": "source from 2021", "source": "https://baressp.com.br/bares/moela"},
@@ -196,6 +208,9 @@ ABOUT = {
     "Coffee Museum": "The old Coffee Exchange in Santos, now a museum with a café.",
     "Vila Belmiro": "The Santos FC ground where Pelé played.",
     "Santos FC Museum": "Pelé's club tells its story, inside the stadium.",
+    "Palmeiras Trophy Room": "The club's trophies, inside Nubank Parque. It closes three hours before Palmeiras' home games.",
+    "São Paulo FC Memorial": "The club's trophies, inside Morumbi stadium. Pick a day and time online before you go.",
+    "Corinthians Memorial": "The club's trophies and history, at its old home in Parque São Jorge.",
     "Tomie Ohtake Sculpture": "A giant sculpture by the sea, made for 100 years of Japanese immigration.",
     "Santos City Aquarium": "It reopened in December 2026 after a full renovation.",
     "Santos Beach Promenade": "Kilometers of gardens between the avenue and the sand.",
@@ -243,10 +258,10 @@ stations = transit["stations"]
 SE = {"lat": -23.5503, "lng": -46.6339}
 # Out of town: a day trip, or farther than 22 km from Sé
 reach = lambda p: "out" if "Day Trips" in p["categories"] or km(p, SE) > 22 else "metro" if min(km(p, s) for s in stations) <= 1.5 else "city"
-good = lambda p: p["rating"] >= (4 if p["visited"] else 5)   # the trip engine's bar for quality
+good = lambda p: p["rating"] >= (4 if p["visited"] or p["name"] in ASKED_FOR else 5)   # the trip engine's bar for quality
 
 names = [p["name"] for p in places]
-for n in [*TRAITS, *LEFT_OUT, *FACTS, *ABOUT, *FREE_GUESS]:
+for n in [*FOOD_TRAITS, *TRAITS, *LEFT_OUT, *FACTS, *ABOUT, *FREE_GUESS]:
     assert names.count(n) == 1, f"{n}: found {names.count(n)} times in places.json"
 
 out = []
@@ -269,13 +284,15 @@ for p in places:
         q["free_guess"] = True
     if not p["review"]:
         q["about"] = SAMBA if "Samba School" in cats else ABOUT[p["name"]]
+    if p["name"] in ASKED_FOR:
+        q["asked_for"] = True
     if p["name"] in WARNING:
         q["warning"] = WARNING[p["name"]]
     q["reach"] = reach(p)
     out.append(q)
 
 # Every good restaurant and bar outside the red zones. Its traits follow from its type and price, in quiz.js.
-food = [{"url": p["url"], "slug": p["slug"], "reach": reach(p)} for p in places
+food = [{"url": p["url"], "slug": p["slug"], "reach": reach(p), **({"traits": FOOD_TRAITS[p["name"]]} if p["name"] in FOOD_TRAITS else {})} for p in places
         if {"Restaurants", "Bars"} & set(p["categories"]) and good(p) and not in_red(p) and p["name"] not in LEFT_OUT]
 assert len({p["url"] for p in places}) == len(places), "two places share a link"
 (ROOT / "data/quiz.json").write_text('{"food": [\n' + ",\n".join(json.dumps(f, ensure_ascii=False) for f in food) + '\n],\n"places": [\n' + ",\n".join(json.dumps(q, ensure_ascii=False) for q in out) + "\n]}\n")

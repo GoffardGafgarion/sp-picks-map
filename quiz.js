@@ -32,10 +32,10 @@ const QUIZ=(()=>{
   const option=(id,key)=>QUESTIONS.find(q=>q.id===id).options.find(o=>o[0]===key);
   // How well a place's traits (0 to 2 each) meet what an answer looks for: 0 to 1
   const meets=(q,want)=>Math.min(1,Object.entries(want).reduce((n,[t,w])=>n+(q.traits[t]||0)/2*w,0));
-  // Restaurants aren't tagged one by one: their type and price say enough
+  // Restaurants aren't tagged one by one: their type and price say enough. The few with tags of their own keep them.
   function tableTraits(p){
     const bar=p.categories.includes("Bars"),price=p.price_usd,fancy=has(p.cuisine,"Fancy")||/^US\$ (40|60)/.test(price),low=/^US\$ (1|10)–/.test(price);
-    const traits={};
+    const traits={...p.traits};
     if(bar)traits.b=traits.n=2;
     if(has(p.cuisine,"Bakery & café"))traits.m=2;
     if(fancy)traits.f=2;
@@ -89,6 +89,8 @@ const QUIZ=(()=>{
         if(a.types.includes("picky")&&!s.visited)n-=2;
         return {place:s,eat:null,serves,score:n,why:why.sort((x,y)=>y[0]-x[0])};
       }
+      // Places the owner asked for by name rank below visited ones, so chance gives each of them a turn
+      if(s.asked_for)n+=.4+s.luck*6;
       const stop=eat(s,a);
       if(stop)n+=stop.km<=1?.8:stop.km<=2?.5:.2;
       // Someone who has been to a museum already shouldn't get museums only
