@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://map.saopauloforforeigners.com/"
 
-# The public address of a Stripe payment link, for the tip button on /about. Empty: no tip section. Never a Stripe key.
+# The public address of a Stripe payment link, for the tip button on /about. Empty: no sentence about tips and no button. Never a Stripe key.
 TIP_LINK = os.environ.get("TIP_LINK", "")
 
 # Said on every list with places from both groups.
@@ -272,7 +272,7 @@ def about_page(home, places):
     """tools/about.html with today's numbers. It uses the same versions of the shared files as the map."""
     html = (ROOT / "tools/about.html").read_text(encoding="utf-8")
     if not TIP_LINK:
-        html = swap(html, r"<!-- tip -->.*?<!-- /tip -->\n", "")
+        html = re.sub(r"<!-- tip -->.*?<!-- /tip -->\n?", "", html, flags=re.S)
     on_map = [p for p in places if p["lat"] is not None]
     for key, value in {
         "places": len(on_map), "visited": sum(p["visited"] for p in on_map), "tip": escape(TIP_LINK),
