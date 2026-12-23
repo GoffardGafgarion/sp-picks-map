@@ -8,13 +8,15 @@ const BIKES=(()=>{
     let on=false,loaded;
     try{on=localStorage.getItem(KEY)==="on"}catch{/* private mode: always starts off */}
 
-    // Over the metro lines, which would hide the path on Avenida Paulista, and under the names, the stations and the pins.
+    // Where a path runs along a metro line, as on Avenida Paulista, it is drawn next to it. Over the metro lines, under the names, the stations and the pins.
     function add({paths,lanes}){
       const under=map.getStyle().layers.find(l=>l.type==="symbol")?.id;
       const width=["interpolate",["linear"],["zoom"],9,.3,12,.55,14,.8,17,1.3];
       for(const [id,lines,look,cap] of [["bikes-lane",lanes,{"line-dasharray":[6,4]},"butt"],["bikes-path",paths,{},"round"]]){
-        map.addSource(id,{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:lines}}});
-        map.addLayer({id,type:"line",source:id,layout:{"line-join":"round","line-cap":cap,visibility:"none"},paint:{"line-color":COLOR,"line-width":width,...look}},under);
+        const line=(coordinates,side,level)=>({type:"Feature",properties:{side,level},geometry:{type:"LineString",coordinates}});
+        const features=[...lines.plain.map(l=>line(l,0,-1)),...TRANSIT.pieces(lines.moved).map(p=>line(p.path,p.side,p.level))];
+        map.addSource(id,{type:"geojson",data:{type:"FeatureCollection",features}});
+        map.addLayer({id,type:"line",source:id,filter:TRANSIT.filter,layout:{"line-join":"round","line-cap":cap,visibility:"none"},paint:{"line-color":COLOR,"line-width":width,"line-offset":TRANSIT.offset,...look}},under);
       }
     }
     const load=()=>loaded??=fetch(url,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(add);

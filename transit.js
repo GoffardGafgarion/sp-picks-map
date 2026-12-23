@@ -66,6 +66,11 @@ const TRANSIT=(()=>{
       return [x+dy/length*off,y-dx/length*off*cos];
     })};
   }
+  // For the bike paths too: they sit next to the metro lines in the same way.
+  const pieces=parts=>parts.flatMap(p=>p.to===undefined?[{...p,level:-1}]:LEVELS.map(z=>slant(p,z)));
+  const shown=z=>["in",["get","level"],["literal",[-1,z]]],filter=["step",["zoom"],shown(LEVELS[0]),...LEVELS.slice(1).flatMap(z=>[z,shown(z)])];
+  // Lines sharing a corridor sit side by side at every zoom: each place is a little wider than a line.
+  const offset=["interpolate",["linear"],["zoom"],...PLACE.flatMap(([z,w])=>[z,["*",["get","side"],w]])];
 
   function draw(map,{lines,stations},km,button){
     const zoom=(...stops)=>["interpolate",["linear"],["zoom"],...stops];
@@ -73,13 +78,10 @@ const TRANSIT=(()=>{
     for(const [id,systems] of [["metro",["metro"]],["train",["train"]],["both",["metro","train"]]])map.addImage("station-"+id,symbol(systems),{pixelRatio:SCALE});
     map.addImage("station-shuttle",dot(),{pixelRatio:SCALE});
 
-    map.addSource("transit-lines",data(lines.flatMap(l=>l.parts.flatMap(p=>(p.to===undefined?[{...p,level:-1}]:LEVELS.map(z=>slant(p,z))).map(({path,side,level})=>
-      ({type:"Feature",geometry:{type:"LineString",coordinates:path},properties:{color:l.color,side,wide:l.thin?.5:1,level}}))))));
-    const shown=z=>["in",["get","level"],["literal",[-1,z]]],filter=["step",["zoom"],shown(LEVELS[0]),...LEVELS.slice(1).flatMap(z=>[z,shown(z)])];
+    map.addSource("transit-lines",data(lines.flatMap(l=>pieces(l.parts).map(({path,side,level})=>
+      ({type:"Feature",geometry:{type:"LineString",coordinates:path},properties:{color:l.color,side,wide:l.thin?.5:1,level}})))));
     const under=map.getStyle().layers.find(l=>l.type==="symbol")?.id;   // keep street and area names readable
     const layout={"line-join":"round","line-cap":"round"};
-    // Lines sharing a corridor sit side by side at every zoom: each place is a little wider than a line.
-    const at=w=>["*",["get","side"],w],offset=zoom(...PLACE.flatMap(([z,w])=>[z,at(w)]));
     // The Airport Express and the airport shuttle are thinner than the other lines.
     const wide=w=>["*",["get","wide"],w];
     map.addLayer({id:"transit-edge",type:"line",source:"transit-lines",filter,layout,paint:{"line-color":"#fff","line-width":zoom(9,wide(2.5),12,wide(5),16,wide(8)),"line-offset":offset}},under);
@@ -108,5 +110,5 @@ const TRANSIT=(()=>{
     paint();
     button.hidden=false;
   }
-  return {draw};
+  return {draw,pieces,filter,offset};
 })();
