@@ -851,8 +851,8 @@
  {
   "name": "Boteco Rainha",
   "address": "",
-  "lat": -23.582859,
-  "lng": -46.6816994,
+  "lat": -23.5658074,
+  "lng": -46.6530689,
   "visited": true,
   "rating": 3,
   "price_usd": "US$ 20–40",
@@ -866,7 +866,7 @@
    "Sides",
    "Snacks"
   ],
-  "url": "https://www.google.com/maps/search/Boteco%20Rainha/@-23.582859,-46.681699,18z"
+  "url": "https://maps.app.goo.gl/PsvsdPv9ufZ6QQFeA"
  },
  {
   "name": "Braz Elettrica (Augusta)",
@@ -2178,8 +2178,8 @@
  {
   "name": "Diva",
   "address": "",
-  "lat": -23.5407571,
-  "lng": -46.6026481,
+  "lat": -23.5650777,
+  "lng": -46.6544251,
   "visited": true,
   "rating": 4,
   "price_usd": "US$ 1–10",
@@ -2195,7 +2195,7 @@
    "Rice & Beans",
    "Pasta"
   ],
-  "url": "https://www.google.com/maps/search/Diva/@-23.540757,-46.602648,18z"
+  "url": "https://maps.app.goo.gl/43G1vXXJs9rusYGSA"
  },
  {
   "name": "Divino Fogão Market Place",
@@ -7527,10 +7527,11 @@
   "visited": true,
   "rating": 5,
   "price_usd": "",
-  "review": "The place where the official Carnival parade takes place. Access is made through metro + shuttle or bus. I suggest you bring lots of energy and a raincoat!",
+  "review": "The place where the official Carnival parade takes place in February-March. Purchase tickets online or with a travel agency. Access is made through metro + shuttle or bus. I suggest you bring lots of energy and a raincoat!",
   "category": "Landmarks",
   "categories": [
-   "Landmarks"
+   "Landmarks",
+   "Seasonals"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7718,7 +7719,8 @@
   "review": "Ther main Buddhist temple in Brazil, likely. Quite far, but there are both direct buses from downtown or buses departing from São Paulo-Morumbi station + 15 mins walk.",
   "category": "Landmarks",
   "categories": [
-   "Landmarks"
+   "Landmarks",
+   "Day Trips"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7736,8 +7738,7 @@
   "category": "Shopping",
   "categories": [
    "Shopping",
-   "Landmarks",
-   "Day Trips"
+   "Landmarks"
   ],
   "cuisine": [],
   "dishes": [],
@@ -7751,10 +7752,11 @@
   "visited": true,
   "rating": 4,
   "price_usd": "",
-  "review": "The place for racing in São Paulo, holds F1, Stock Car, Formula Truck, Porsche Cup and many other races throughout the year. Accessible through train + walk.",
+  "review": "The place for racing in São Paulo, holds F1 every November. It also hosts Stock Car, Formula Truck, Porsche Cup and many other races throughout the year. Accessible through train + walk.",
   "category": "Stadiums",
   "categories": [
-   "Stadiums"
+   "Stadiums",
+   "Seasonals"
   ],
   "cuisine": [],
   "dishes": [],
@@ -8354,8 +8356,8 @@
  {
   "name": "Academicos do Tucuruvi",
   "address": "Rua Manuel Gaya, 206, São Paulo, 02313-000",
-  "lat": -23.4670171,
-  "lng": -46.5950256,
+  "lat": -23.4669265,
+  "lng": -46.594693,
   "visited": false,
   "rating": 5,
   "price_usd": "",
@@ -8366,7 +8368,7 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/msqPbfT2jVLMqf7i6",
+  "url": "https://maps.app.goo.gl/Kriax6BmCBoSq7VHA",
   "instagram": "https://www.instagram.com/academicosdotucuruvi/"
  },
  {
@@ -8613,5 +8615,698 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/wmGui6btkJ1pMab58"
+ },
+ {
+  "name": "Santos",
+  "address": "Santos - SP",
+  "lat": -23.9592038,
+  "lng": -46.3317806,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/YTQGM1TBMV3MNEsMA"
+ },
+ {
+  "name": "Guarujá",
+  "address": "Guarujá - SP",
+  "lat": -23.9947975,
+  "lng": -46.2568564,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/p2PKUqLgX28rcurk7"
+ },
+ {
+  "name": "Paranapiacaba",
+  "address": "Paranapiacaba, Santo André - SP",
+  "lat": -23.7778997,
+  "lng": -46.3024433,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/HKrY9DTftzdPh1bd7"
+ },
+ {
+  "name": "Embu das Artes",
+  "address": "Embu das Artes - SP",
+  "lat": -23.6498081,
+  "lng": -46.8532804,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/AhkSvyNv9LGGU2CM9"
+ },
+ {
+  "name": "Prainha Branca",
+  "address": "Praia Branca, Guarujá - SP",
+  "lat": -23.8659982,
+  "lng": -46.1353584,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/Y4yMhCsZDbJJY37s6"
+ },
+ {
+  "name": "São Lourenço",
+  "address": "Riviera de São Lourenço, Bertioga - SP",
+  "lat": -23.8018652,
+  "lng": -46.016745,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/AbiVdcrFnWFdXYxn7"
+ },
+ {
+  "name": "São Roque",
+  "address": "São Roque - SP",
+  "lat": -23.5298156,
+  "lng": -47.1374002,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/UxgyicsB28W7zKuN9"
+ },
+ {
+  "name": "Campos do Jordão",
+  "address": "Campos do Jordão - SP",
+  "lat": -22.7408457,
+  "lng": -45.594391,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/baj7bo8aD3JEkTrx9"
+ },
+ {
+  "name": "Socorro",
+  "address": "Socorro - SP",
+  "lat": -22.5935024,
+  "lng": -46.5274457,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/DVak28td4MFMLkvM9"
+ },
+ {
+  "name": "Boituva",
+  "address": "Boituva - SP",
+  "lat": -23.2863329,
+  "lng": -47.6783742,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/tJ4Rq2BziXzJ12mK7"
+ },
+ {
+  "name": "Praia Grande",
+  "address": "Praia Grande - SP",
+  "lat": -24.0030855,
+  "lng": -46.4178426,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Day Trips",
+  "categories": [
+   "Day Trips"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/RjfwTSM1eKTEiZUL7"
+ },
+ {
+  "name": "José Menino Beach",
+  "address": "Praia do José Menino, Santos - SP",
+  "lat": -23.9701586,
+  "lng": -46.3525897,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/AmQDzdg99v1j2rG78"
+ },
+ {
+  "name": "Pelé Museum",
+  "address": "Centro, Santos - SP",
+  "lat": -23.9312259,
+  "lng": -46.3330148,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/WFCZ61FXSmat8Fpd9"
+ },
+ {
+  "name": "Coffee Museum",
+  "address": "Rua Quinze de Novembro, 95 - Centro, Santos - SP",
+  "lat": -23.9325166,
+  "lng": -46.3300954,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/CtecrnNEyCHWgr8S9"
+ },
+ {
+  "name": "Vila Belmiro",
+  "address": "Rua Princesa Isabel - Vila Belmiro, Santos - SP",
+  "lat": -23.951203,
+  "lng": -46.3388022,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Stadiums",
+  "categories": [
+   "Stadiums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/iRVDRb7fCDagxzHt5"
+ },
+ {
+  "name": "Tomie Ohtake Sculpture",
+  "address": "Praia do José Menino, Santos - SP",
+  "lat": -23.9721481,
+  "lng": -46.3499333,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/dH1MKhLCjigexg969"
+ },
+ {
+  "name": "Santos City Aquarium",
+  "address": "Praça Vereador Luiz La Scala - Ponta da Praia, Santos - SP",
+  "lat": -23.9861879,
+  "lng": -46.3081363,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/2aAgEXiPoLnzNkcVA"
+ },
+ {
+  "name": "Santos Beach Promenade",
+  "address": "Orla de Santos, Santos - SP",
+  "lat": -23.9690596,
+  "lng": -46.3423752,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/Ee9Qnwc6E89ZW4Gy7"
+ },
+ {
+  "name": "Santo Amaro Fortress Museum",
+  "address": "Rua Messias Borges, Guarujá - SP",
+  "lat": -23.9948906,
+  "lng": -46.3068984,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums",
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/k17iyQTvuPR2epdG8"
+ },
+ {
+  "name": "Niemeyer Viewpoint",
+  "address": "Alameda Ari Barroso, 274 - Boa Vista, São Vicente - SP",
+  "lat": -23.9790287,
+  "lng": -46.3690556,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/H7pW3933JQFf7Aom9"
+ },
+ {
+  "name": "Mont Serrat Sanctuary and Viewpoint",
+  "address": "Monte Serrat, Santos - SP",
+  "lat": -23.9396377,
+  "lng": -46.330114,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/JMrbJAb6jBvhrtJC8"
+ },
+ {
+  "name": "Praiamar Shopping",
+  "address": "Rua Alexandre Martins - Aparecida, Santos - SP",
+  "lat": -23.9768023,
+  "lng": -46.3106122,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Mall",
+  "categories": [
+   "Mall",
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/vx6CNrDCHEoLkR9N8"
+ },
+ {
+  "name": "Santos FC Museum",
+  "address": "Rua Princesa Isabel - Vila Belmiro, Santos - SP",
+  "lat": -23.9508489,
+  "lng": -46.339564,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/s54HbcczcVvTd6kVA"
+ },
+ {
+  "name": "Santos Orchidary",
+  "address": "Praça Washington, Santos - SP",
+  "lat": -23.9654495,
+  "lng": -46.3491281,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/QETReJqhyL8wRDY26"
+ },
+ {
+  "name": "Miramar Shopping",
+  "address": "Avenida Marechal Floriano Peixoto - Gonzaga, Santos - SP",
+  "lat": -23.9659715,
+  "lng": -46.3345978,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "",
+  "category": "Mall",
+  "categories": [
+   "Mall",
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/f8s93X9WQxjDZvts5"
+ },
+ {
+  "name": "Parque Balneário Shopping",
+  "address": "Avenida Ana Costa - Gonzaga, Santos - SP",
+  "lat": -23.9689546,
+  "lng": -46.3323939,
+  "visited": true,
+  "rating": 2,
+  "price_usd": "",
+  "review": "",
+  "category": "Mall",
+  "categories": [
+   "Mall",
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/4RvTBv7qesiL2Lwp6"
+ },
+ {
+  "name": "Gonzaga Beach",
+  "address": "Praia do Gonzaga, Santos - SP",
+  "lat": -23.9702282,
+  "lng": -46.3366831,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/aEoXHEEbZbj5J3ua8"
+ },
+ {
+  "name": "CEAGESP",
+  "address": "Avenida Doutor Gastão Vidigal - Vila Leopoldina, São Paulo - SP",
+  "lat": -23.5348796,
+  "lng": -46.7357279,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This place is a huge produce market aimed at local shop and restaurant owners. It hosts some food festivals throughout the year, the most prominent of them being the Soups festival. It runs between May and August (cold season) and has terrific cost x benefit.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals",
+   "Restaurants",
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/A3kRfCNHStjUavJc6"
+ },
+ {
+  "name": "Coala Festival",
+  "address": "Avenida Auro Soares de Moura Andrade, 664 - Barra Funda, São Paulo - SP",
+  "lat": -23.5268042,
+  "lng": -46.6620491,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This is a music festival happening every September in Latinamerican Memorial grounds. It also happens in Portugal and usually has lusophone artists and stacked lineups of a variety of music genres.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/E4nWUNJZm8DdJJfC9"
+ },
+ {
+  "name": "Festa Junina on CTN",
+  "address": "Rua José Papaterra Limongi, São Paulo - SP",
+  "lat": -23.5102199,
+  "lng": -46.6788141,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This place has a junction of restaurants, shops and also hosts big shows. One of them is the Festa Junina, traditional winter celebration in the entire Brazil. CTN runs lots of shows from big artists and other celebrations between June and July. Worth of at least a check.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/ezxh75aBwA2BAXKu6"
+ },
+ {
+  "name": "Pride Parade",
+  "address": "Avenida Paulista, São Paulo - SP",
+  "lat": -23.5613545,
+  "lng": -46.6564943,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Every June São Paulo hosts one of the biggest Pride events in the world, the LGBT Pride Parade, in Paulista Avenue. It always amasses over 1 million people and has shows from big artists that identify with the theme. Very busy and cramped, but worthy if you're ok with that.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/xENJz764gfgxJcke8",
+  "instagram": "https://www.instagram.com/paradasp/"
+ },
+ {
+  "name": "São Silvestre Run",
+  "address": "Avenida Paulista, São Paulo - SP",
+  "lat": -23.558323,
+  "lng": -46.659795,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "São Paulo's main running event is the São Silvestre Run - 15km. It happens every 31st of December for over 100 years and amasses tens of thousands of participants (55.000 in 2025).",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/Tqq3xMWx1akeR8Pi8",
+  "instagram": "https://www.instagram.com/sao_silvestre/"
+ },
+ {
+  "name": "São Paulo Fashion Week",
+  "address": "Ibirapuera Park, São Paulo - SP",
+  "lat": -23.585879,
+  "lng": -46.6597271,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "São Paulo's main fashion event happens every October (or twice a year) at the Ibirapuera Park.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/FKBhXu6vyZn6JQHM8",
+  "instagram": "https://www.instagram.com/spfw/"
+ },
+ {
+  "name": "Virada Cultural",
+  "address": "Vale do Anhangabaú, São Paulo - SP",
+  "lat": -23.5453176,
+  "lng": -46.6365557,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "São Paulo hosts a festival of 24 hours of shows for free in many points of interest around the city every May. There are both smaller, more intimate presentations and huge shows for hundreds of thousands of people. I once went to a Metal show with many bands, including Angra, here at this spot; I also went to another spot in 2023 for the Emo afternoon. Look at the schedule and pick your base or do shows-hopping.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/Kas7imsk68RyapQn7"
+ },
+ {
+  "name": "Oktoberfest",
+  "address": "Ibirapuera Park, São Paulo - SP",
+  "lat": -23.584626,
+  "lng": -46.659761,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "São Paulo holds its own Oktoberfest every... October. Don't expect the same vibes and infrastructure of a German event - just lots of food and beer stalls and some shows.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/wgKmmAtzM2n5J1vr7",
+  "instagram": "https://www.instagram.com/saopaulooktoberfest/"
+ },
+ {
+  "name": "Reveillon Party",
+  "address": "Avenida Paulista, São Paulo - SP",
+  "lat": -23.556504,
+  "lng": -46.66193,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "São Paulo has a Reveillon party every New Year's Eve. It's usually a mega show with major artists and over a million people, with silent fireworks. If you feel like being cramped or pickpocketed, that's your spot. Went once, never again.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/KzkNdMZQjkE7N9Vz8"
+ },
+ {
+  "name": "São Paulo International Marathon",
+  "address": "Ibirapuera Park, São Paulo - SP",
+  "lat": -23.585133,
+  "lng": -46.655494,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "São Paulo has a full marathon that happens every April. Runners begin here and traverse lots of streets until the Western zone of SP to later return and finish at the park. Probably the best event for you if you like running.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/6GG64MN2FSZFQgXYA"
+ },
+ {
+  "name": "Sakura Blooming Festival",
+  "address": "Carmo Park, São Paulo - SP",
+  "lat": -23.5746436,
+  "lng": -46.4646236,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Around the beginning of August, Carmo Park's Sakura trees blossom and become as pink as the ones you see in photos of Japan. It's a beautiful setting and thus become quite full of people. There's also some food stalls during the festival and you can use this day to enjoy the park.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/EduMpxghgTEUfQiW9",
+  "instagram": "https://www.instagram.com/festadascerejeiras/"
+ },
+ {
+  "name": "Santa Achiropita Fest",
+  "address": "Bela Vista, São Paulo - SP",
+  "lat": -23.5573095,
+  "lng": -46.6473916,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "Every August, around the 15th, São Paulo hosts a festival for Santa Achiropita. This is a party brought by southern italian immigrants that lasted until today for over 100 years. During this fest, lots of food stalls are installed on the vicinity serving supposedly good food and there are parties all around. When I went, I didn't find the food that good and it was quite cramped, but maybe I'm biased.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/WdpGHELN4Qn8qtPU6",
+  "instagram": "https://www.instagram.com/festadaachiropitaoficial/"
+ },
+ {
+  "name": "Lollapalooza",
+  "address": "Interlagos Autodrome, São Paulo - SP",
+  "lat": -23.6981691,
+  "lng": -46.6926637,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "Lollapalooza Brazil happens every March in the Autodrome. It's an opportunity to have festival vibes and see lots of international artists, although at quite steep prices.",
+  "category": "Seasonals",
+  "categories": [
+   "Seasonals"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/zD3Ni2Vg7bqaAZzR6",
+  "instagram": "https://www.instagram.com/lollapaloozabr/"
  }
 ]

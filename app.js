@@ -15,6 +15,8 @@
   // Fewest stars a place needs for a full pin at each zoom. The rest stay on the map as dots that open the same pop-up.
   const starsNeeded=z=>z<11.5?5:z<13?4:z<14.5?3:0;
   const FEW=15;   // with this many results or fewer, any of them can get a full pin at any zoom
+  // With Day Trips picked, the map opens at least this far out, on phones and on computers. Below GROW every other place is a dot.
+  const TRIPS="Day Trips",TRIPS_ZOOM={phone:8.6,computer:9.4},GROW=11.5;
   const RIDES={metro:"metro and train",car:"Uber or taxi",walk:"on foot"};
   const MAPS="Directions on Google Maps";   // shown as an icon: Google's own needs its approval
   const STORE="sp-picks.search.v1";
@@ -93,14 +95,16 @@
   }
   const stars=p=>p.rating||3;
   // What a pin shows. A bar that is also a restaurant is drawn as a restaurant, unless the search is for bars and not restaurants.
-  const face=p=>p.types.includes("Bars")&&search.types.includes("Bars")&&!search.types.includes("Restaurants")?"Bars":p.types[0];
+  // With Day Trips picked, every day trip gets the van.
+  const tripsOn=()=>search.types.includes(TRIPS),isTrip=p=>p.types.includes(TRIPS);
+  const face=p=>tripsOn()&&isTrip(p)?TRIPS:p.types.includes("Bars")&&search.types.includes("Bars")&&!search.types.includes("Restaurants")?"Bars":p.types[0];
   // Izakayas keep their own drawing under both types.
   const drawing=p=>{const c=face(p),food=c==="Restaurants"||c==="Bars"?foodType(p):null;return c==="Bars"&&food!=="Izakaya"?null:food};
   const kind=p=>drawing(p)||face(p);
   // Order in which places claim a full pin: more stars first, then visited before not visited.
   // Among equals, one of each kind before a second of any, the closest to the stay (or to a station) first.
   function rank(list,s){
-    const group=p=>p.url===single?99:stars(p)*2+!!p.visited,seen={};
+    const group=p=>p.url===single?99:(tripsOn()&&isTrip(p)?50:0)+stars(p)*2+!!p.visited,seen={};
     for(const p of list)p.score=s.stay?effort(p,s):p.station.d;
     list.sort((a,b)=>group(b)-group(a)||a.score-b.score);
     for(const p of list){const k=group(p)+kind(p);p.turn=seen[k]=(seen[k]||0)+1}
@@ -181,14 +185,16 @@
   const popupGap=p=>p.h*scale*1.2+1;
   // Full pins where there's room, dots elsewhere, best-ranked first.
   // Places outside the screen count too, so moving the map never changes which ones are pins.
+  // With Day Trips picked, day trips are pins at any zoom, closer together than the rest, which wait for GROW.
   function layoutPins(){
-    const taken=[],{clientWidth:W,clientHeight:H}=map.getContainer(),need=shown.length>FEW?starsNeeded(map.getZoom()):0;
+    const taken=[],{clientWidth:W,clientHeight:H}=map.getContainer(),z=map.getZoom(),trips=tripsOn();
+    const need=p=>trips&&isTrip(p)?0:trips&&z<GROW?Infinity:shown.length>FEW?starsNeeded(z):0;
     if(search.stay){const s=map.project([search.stay.lng,search.stay.lat]);taken.push({x:s.x,y:s.y+20,w:44,h:54})}
     shown.forEach(p=>{
       const {x,y}=map.project([p.lng,p.lat]),w=p.w*scale,h=p.h*scale;
-      const open=p===popup?.place;
-      const room=open||(stars(p)>=need&&!taken.some(t=>Math.abs(t.x-x)<(t.w+w)/2+2&&y-h<t.y+2&&t.y-t.h<y+2));
-      if(room)taken.push({x,y,w,h});
+      const open=p===popup?.place,trip=trips&&isTrip(p);
+      const room=open||(stars(p)>=need(p)&&!taken.some(t=>trip&&t.trip?Math.hypot(t.x-x,t.y-y)<w/4:Math.abs(t.x-x)<(t.w+w)/2+2&&y-h<t.y+2&&t.y-t.h<y+2));
+      if(room)taken.push({x,y,w,h,trip});
       p.el.classList.toggle("mini",!room);
       p.el.classList.toggle("on",open);
       p.el.style.zIndex=open?4:room?3:1;
@@ -200,6 +206,13 @@
   map.on("moveend",layoutPins);
   function frame(){
     const pad={top:130,bottom:50,left:40,right:40},opt={padding:pad,animate:!calm,duration:700};
+    const trips=tripsOn()?shown.filter(isTrip):[];
+    if(trips.length){
+      const box=new maplibregl.LngLatBounds();
+      for(const p of search.stay&&!topic?[...trips,search.stay]:trips)box.extend([p.lng,p.lat]);
+      map.fitBounds(box,{...opt,maxZoom:TRIPS_ZOOM[phone.matches?"phone":"computer"]});
+      return;
+    }
     if(search.stay&&!topic){map.easeTo({center:[search.stay.lng,search.stay.lat],zoom:13.5,animate:!calm,duration:700});return}
     if(!shown.length)return;
     // Ignore the farthest tenth on each side, so one place at the coast doesn't zoom the city out.
