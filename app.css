@@ -76,9 +76,23 @@ h1:focus{outline:none}
 #topic h1{margin:0 0 6px;font-size:24px;line-height:1.15}
 #topic p{margin:0 0 6px}
 #topic ol{list-style:none;margin:16px 0 0;padding:0}
-#topic li{padding:12px 0 8px;border-top:1px solid var(--line)}
+#topic li{padding:10px 0;border-top:1px solid var(--line)}
 #topic h2{margin:0;font-size:17px;line-height:1.25}
-#topic h2 a{min-height:36px;font-weight:700}
+#topic h2 a{font-weight:700}
+#topic li .name{line-height:1.5}
+#topic li .name h2,#topic li .name a{display:inline}
+#topic li .name h2{margin-right:4px}
+#topic li .name a{padding:10px 0}   /* a taller target that takes no room */
+#topic li .marks{display:inline-block;white-space:nowrap;font-size:14px}
+#topic li p{margin:0 0 2px;line-height:1.4}
+#topic li .far{white-space:nowrap}
+#topic li .links a{min-height:36px}
+#topic li .take{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#topic li .take.all{display:block}
+#topic li .review{position:relative}
+#topic li .more{position:absolute;right:0;bottom:0;border:0;background:linear-gradient(to right,#fff0,#fff 28px);padding:0 0 0 36px;line-height:1.4;font-weight:600;text-decoration:underline}   /* sits on the end of the second line */
+#topic li .more::after{content:"";position:absolute;inset:-12px 0 -10px}   /* a taller target that takes no room */
+#topic li .take:focus{outline:none}
 #topic .links{display:flex;gap:20px}
 #topic h2.near{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 #topic ul{list-style:none;margin:8px 0 12px;padding:0}
