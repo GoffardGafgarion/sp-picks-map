@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://map.saopauloforforeigners.com/"
 
 # The public address of a Stripe payment link, for the tip button on /about. Empty: no sentence about tips and no button. Never a Stripe key.
-TIP_LINK = os.environ.get("TIP_LINK", "")
+TIP_LINK = os.environ.get("TIP_LINK", "https://buy.stripe.com/dRm28schI74w5hiaLu0Fi00")
 
 # Said on every list with places from both groups.
 MIXED = "\"I went\" marks the ones I've visited. For the rest, the stars are what I expect."
