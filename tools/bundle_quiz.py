@@ -16,7 +16,7 @@ for p in json.loads(read("data/places.json")):
     if p["name"] in used or p["url"] in food:
         places.append({k: p[k] for k in KEEP})
 data = "[" + ",\n".join(json.dumps(p, ensure_ascii=False) for p in places) + "],\n" + json.dumps(quiz, ensure_ascii=False)
-page = read("quiz.html")
+page = read("quiz.html").replace('<script src="track.js?v=1"></script>\n', "").replace('href="./"', 'href="https://map.saopauloforforeigners.com/" target="_blank" rel="noopener"')
 page = re.sub(r'<link rel="stylesheet" href="(\w+\.css)\?v=\d+">', lambda m: "<style>\n" + read(m[1]) + "</style>", page)
 page = page.replace('<script src="food.js', "<script>window.QUIZ_DATA=[" + data.replace("<", "\\u003c") + "];</script>\n<script src=\"food.js", 1)
 page = re.sub(r'<script src="([\w-]+\.js)\?v=\d+"></script>', lambda m: "<script>\n" + read(m[1]) + "</script>", page)

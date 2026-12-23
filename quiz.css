@@ -6,6 +6,7 @@ body.quiz{height:auto;overflow:visible}   /* or the buttons at the bottom don't 
 #quiz form{flex:1;max-height:none;height:auto;min-height:100dvh}
 #quiz .top{padding-top:env(safe-area-inset-top)}
 #quiz h1{font-size:24px;text-wrap:balance}
+@media (max-width:719px){.quiz:not(.answer) h1{padding-right:44px}}   /* room for the X */
 #q-sub{margin:4px 0 0;color:var(--mute)}
 #q-sub:empty{display:none}
 #q-main{margin-top:12px}
