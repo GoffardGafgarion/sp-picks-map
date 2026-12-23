@@ -69,6 +69,7 @@
   const hours=h=>h==="Mo-Su 00:00-24:00"?"Always open":h.replace(/^Mo-Su /,"Every day ").replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g,d=>DAYS[d]).replace(/,(?=\w)/g,", ").replace(/-/g,"–").replace(/24:00/g,"midnight").replace(/\b0(\d:)/g,"$1").replace(/; /g,", ").replace(/(\d|midnight), /g,"$1 · ");
 
   function reason(r,a){
+    if(r.own)return because(r,a);
     if(a.free==="eat")return `${because(r,a)} ${r.serves?`Yes, they have ${FOOD_NAME[a.food]}.`:`We're out of picks for ${FOOD_NAME[a.food]} here.`}`;
     return because(r,a);
   }

@@ -40,7 +40,7 @@ const QUIZ=(()=>{
     if(has(p.cuisine,"Bakery & café"))traits.m=2;
     if(fancy)traits.f=2;
     if(low&&(bar||has(p.cuisine,"Brazilian","Northeastern")))traits.g=2;
-    return {...p,traits,cheap:/^US\$ 1–/.test(price)?2:low?1:0,with:bar?["S","D","F"]:fancy?["D","F"]:["S","D","F","K"]};
+    return {...p,traits,own:p.traits||{},cheap:/^US\$ 1–/.test(price)?2:low?1:0,with:bar?["S","D","F"]:fancy?["D","F"]:["S","D","F","K"]};
   }
 
   // `luck` settles near ties, so equal places take turns between visits. Pass ()=>0 to get the same answer every time.
@@ -85,9 +85,12 @@ const QUIZ=(()=>{
       if(table){   // the place to eat is the suggestion itself, so the favorite food counts most
         const serves=option("food",a.food)[2](s);
         if(serves)n+=5;
+        // A place the owner tagged for one of these types is a pick whatever the favorite food is
+        const own=!serves&&types.some(t=>t!=="saver"&&meets({traits:s.own||{}},option("types",t)[2])>0);
+        if(own)n+=4;
         n+=s.luck*5;   // type and price leave many ties, so this turns up different places each visit
         if(a.types.includes("picky")&&!s.visited)n-=2;
-        return {place:s,eat:null,serves,score:n,why:why.sort((x,y)=>y[0]-x[0])};
+        return {place:s,eat:null,serves,own,score:n,why:why.sort((x,y)=>y[0]-x[0])};
       }
       // Places the owner asked for by name rank below visited ones, so chance gives each of them a turn
       if(s.asked_for)n+=.4+s.luck*6;
