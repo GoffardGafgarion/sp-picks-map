@@ -53,14 +53,13 @@ FOLLOW = [(10, 11, "Palmeiras", "Brás"), (12, 11, "Brás", "Engenheiro Goulart"
           (EXPRESS, 11, "Palmeiras", "Tatuapé"), (EXPRESS, 12, "Tatuapé", "Engenheiro Goulart"), (EXPRESS, 13, "Engenheiro Goulart", "Aeroporto Guarulhos")]
 # (line, from, to, place across the corridor, in line widths to the right of the way the stations are listed).
 # The Airport Express is thinner, so it sits .8 from its neighbour instead of 1.
-SIDE = [(3, "Palmeiras", "Marechal", 2.5), (3, "Brás", "Corinthians", .5), (10, "Palmeiras", "Brás", .5), (11, "Palmeiras", "Estudantes", -.5),
+SIDE = [(3, "Palmeiras", "Marechal", 1.5), (3, "Brás", "Corinthians", .5), (10, "Palmeiras", "Brás", .5), (11, "Palmeiras", "Estudantes", -.5),
         (12, "Brás", "Engenheiro Goulart", -1.5), (12, "Engenheiro Goulart", "Aracaré", -.5), (12, "Aracaré", "Calmon", -1.5),
         (13, "Engenheiro Goulart", "Guarulhos-Cecap", -1.5), (13, "Guarulhos-Cecap", "Aeroporto Guarulhos", -.5),
         (EXPRESS, "Palmeiras", "Brás", -1.3), (EXPRESS, "Brás", "Guarulhos-Cecap", -2.3), (EXPRESS, "Guarulhos-Cecap", "Aeroporto Guarulhos", -1.3),
         (7, "Palmeiras", "Lapa", .5), (8, "Júlio Prestes", "Palmeiras", -1.5), (8, "Palmeiras", "Lapa - Senac", -.5), (8, "Imperatriz", "Osasco", .5),
         (9, "Osasco", "Ceasa", .5), (9, "Berrini", "Granja", .5), (17, "Morumbi", "Vila Cordeiro", 1), (1, "Vergueiro", "Vila Mariana", .5), (2, "Brigadeiro", "Chácara Klabin", -.5)]
 SHIFT = 400  # metres a line takes to move from one place to the next
-STEPS = 40
 AFTER = {(1, "Vila Mariana"), (2, "Chácara Klabin"), (10, "Brás"), (8, "Palmeiras"), (8, "Lapa - Senac"), (7, "Lapa"), (8, "Osasco")}  # changes place after the station
 
 KX = 111320 * math.cos(math.radians(23.5))
@@ -312,18 +311,20 @@ def main():
                 if r == ref and a in shorts and b in shorts:
                     i, j = shorts.index(a), shorts.index(b)
                     place[i:j] = [side] * (j - i)
-            # A line changes place little by little, before the station where the new place starts.
-            far, cuts = lengths(path), []
+            # A line changes place little by little, before the station where the new place starts, or after it (AFTER).
+            # Those parts go from place "side" to place "to" and keep every point: transit.js draws the slant for each zoom.
+            far, cuts = lengths(path), [(0, place[0], None)]
             for i in range(1, len(place)):
                 if place[i] != place[i - 1]:
                     end = far[at[i]] + (SHIFT if (ref, shorts[i]) in AFTER else 0)
-                    for n in range(STEPS):
-                        d = end - SHIFT * (1 - n / STEPS)
-                        cuts.append((next(k for k, f in enumerate(far) if f >= d), place[i - 1] + (place[i] - place[i - 1]) * (n + 1) / STEPS))
-            cuts = [(0, place[0]), *cuts, (len(path) - 1, None)]
-            for (i, side), (j, _) in zip(cuts, cuts[1:]):
+                    a, b = (next(k for k, f in enumerate(far) if f >= d) for d in (end - SHIFT, end))
+                    cuts += [(a, place[i - 1], place[i]), (b, place[i], None)]
+            for (i, side, to), (j, *_) in zip(cuts, [*cuts[1:], (len(path) - 1,)]):
                 if j > i:
-                    parts.append({"side": round(side, 3), "path": [[round(p[1], 6), round(p[0], 6)] for p in simplify(path[i:j + 1])]})
+                    piece = [p for p, before in zip(path[i:j + 1], [None, *path[i:j]]) if p != before]
+                    if to is None:
+                        piece = simplify(piece)
+                    parts.append({"side": side, **({} if to is None else {"to": to}), "path": [[round(p[1], 6), round(p[0], 6)] for p in piece]})
         lines.append({"ref": ref, "name": name, "system": system, "color": color, **({"thin": True} if ref in (EXPRESS, SHUTTLE) else {}), "parts": parts})
     out = []
     for (name, system), at in stations.items():
