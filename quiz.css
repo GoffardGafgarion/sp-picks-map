@@ -1,0 +1,43 @@
+/* The quiz page. Everything else comes from app.css. */
+html:has(.quiz),.quiz{height:auto;min-height:100%;overflow:auto}
+.quiz{display:grid;min-height:100dvh;background:var(--soft)}
+#quiz{display:flex;max-height:none;margin:0;border-radius:0;overflow:visible}
+#quiz form{flex:1;max-height:none;height:auto;min-height:100dvh}
+#quiz .top{padding-top:env(safe-area-inset-top)}
+#quiz h1{font-size:24px;text-wrap:balance}
+#q-sub{margin:4px 0 0;color:var(--mute)}
+#q-sub:empty{display:none}
+#q-main{margin-top:12px}
+#quiz .tiles.one{grid-template-columns:minmax(0,1fr)}
+#quiz .tiles button:disabled{color:#8a8f95;cursor:not-allowed}
+#quiz .icon{border-radius:50%}
+#quiz .foot{position:sticky;bottom:0;background:#fff;border-radius:0 0 24px 24px}
+#quiz .foot button{white-space:nowrap}
+.quiz.answer #q-next{background:#fff;color:var(--ink);border:1px solid var(--ink)}   /* the black button is the way to the place */
+/* The suggestion */
+#q-pin{margin:0 0 8px}
+#q-pin svg{display:block;width:84px;height:auto;margin:auto;filter:drop-shadow(0 3px 5px #0003);animation:drop .5s cubic-bezier(.3,1.5,.6,1) both}
+.quiz.answer h1,.quiz.answer #q-sub{text-align:center}
+.quiz.answer #q-main>p{margin:0 0 12px}
+.quiz .take.short{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.quiz .center{text-align:center}
+.quiz .dim{color:var(--mute);font-size:14px}
+.quiz .eat{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:12px;background:var(--soft);border-radius:14px}
+.quiz .eat .icon{flex:none;width:44px;height:44px}
+.quiz .eat p{margin:0;line-height:1.35}
+.quiz .eat a{color:inherit;font-weight:700}
+.quiz #q-main .link{padding:0;margin-top:-8px}
+.quiz ul{list-style:none;margin:16px 0;padding:0}
+.quiz li{padding:10px 0;border-top:1px solid var(--line);font-weight:600}
+@media (min-width:720px){
+  .quiz{place-items:center}
+  #quiz{border-radius:24px;box-shadow:0 2px 10px #0002}
+  #quiz form{min-height:560px}
+  #quiz .tiles.one{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-height:620px){
+  #quiz .tiles{gap:6px}
+  #quiz .tiles button{min-height:44px}
+}
+@media (max-width:360px){#quiz .foot .main{padding:0 14px}#quiz .tiles button{font-size:14px}}
+@media (prefers-reduced-motion:reduce){#q-pin svg{animation:none}}

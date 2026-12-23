@@ -16,6 +16,8 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 
 - `restaurants.html`, `museums.html` and the other pages at the root, `sitemap.xml`: one list page per category, for Google. `places/`: one page per place, named after it. Places without a review get a page that Google is asked to skip. Built by `python3 tools/build_pages.py` from `index.html` and `data/places.json`. Run it after every change to either, and commit the result. New topics are added in that script.
 
+- `quiz.html`, `quiz.css`, `quiz-page.js`, `quiz.js`: draft of the "What should I do?" quiz, not linked from the map yet. Five questions, one suggestion, up to three more. `quiz.js` does the choosing. `data/quiz.json` holds each place's traits, hours and tickets, built by `tools/build_quiz.py`, where the traits are edited. It takes the hours from the trip engine's `visits.json`, given as its argument: without it, most hours and tickets go missing. `tools/bundle_quiz.py` puts it all in one file for a private test page.
+
 - `about.html`: the info page, with the tip button. Built by `tools/build_pages.py` from `tools/about.html`. `TIP_LINK` in that script is the public address of a Stripe payment link. While it is empty, the page doesn't mention tips. Never put a Stripe key in this repository.
 
 - `track.js`: visit statistics with Umami Cloud, on every page: page views, places opened, and the types, cuisines and budgets searched. Never the stay or anything typed. `WEBSITE` is the public website id; while it is empty, nothing is sent. Open the map once with `#ignore-me` at the end of its address to leave a browser out.

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What should I do in São Paulo?</title>
+<meta name="claude:search" content="A five-question personality quiz that suggests one thing to do in São Paulo, with a place to eat your favorite food nearby. If you've already been there, it offers up to three more. A recommendation quiz or travel picker game.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=30">
+<link rel="stylesheet" href="quiz.css?v=1">
+</head>
+<body class="quiz">
+<main id="quiz" class="sheet">
+  <form>
+    <div class="top"><span id="q-step"></span></div>
+    <div class="body">
+      <div id="q-pin" hidden></div>
+      <h1 id="q-title" tabindex="-1"></h1>
+      <p id="q-sub"></p>
+      <div id="q-main"><p class="note" id="q-wait">Loading the places…</p></div>
+    </div>
+    <div class="foot">
+      <button id="q-back" type="button" class="link" hidden>Back</button>
+      <button id="q-next" type="button" class="main" hidden></button>
+    </div>
+  </form>
+</main>
+<script src="food.js?v=5"></script>
+<script src="pins.js?v=10"></script>
+<script src="quiz.js?v=1"></script>
+<script src="quiz-page.js?v=1"></script>
+</body>
+</html>
