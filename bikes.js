@@ -11,8 +11,8 @@ const BIKES=(()=>{
     // Over the metro lines, which would hide the path on Avenida Paulista, and under the names, the stations and the pins.
     function add({paths,lanes}){
       const under=map.getStyle().layers.find(l=>l.type==="symbol")?.id;
-      const width=["interpolate",["linear"],["zoom"],9,.6,12,1.1,14,1.6,17,2.5];
-      for(const [id,lines,look,cap] of [["bikes-lane",lanes,{"line-dasharray":[3,2]},"butt"],["bikes-path",paths,{},"round"]]){
+      const width=["interpolate",["linear"],["zoom"],9,.3,12,.55,14,.8,17,1.3];
+      for(const [id,lines,look,cap] of [["bikes-lane",lanes,{"line-dasharray":[6,4]},"butt"],["bikes-path",paths,{},"round"]]){
         map.addSource(id,{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"MultiLineString",coordinates:lines}}});
         map.addLayer({id,type:"line",source:id,layout:{"line-join":"round","line-cap":cap,visibility:"none"},paint:{"line-color":COLOR,"line-width":width,...look}},under);
       }
