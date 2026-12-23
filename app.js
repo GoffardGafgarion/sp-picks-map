@@ -17,14 +17,13 @@
   const FEW=15;   // with this many results or fewer, any of them can get a full pin at any zoom
   // With Day Trips picked, the map opens at least this far out, on phones and on computers. Below GROW every other place is a dot.
   const TRIPS="Day Trips",TRIPS_ZOOM={phone:8.6,computer:9.4},GROW=11.5;
-  const RIDES={metro:"metro and train",car:"Uber or taxi",walk:"on foot"};
   const MAPS="Directions on Google Maps";   // shown as an icon: Google's own needs its approval
   const STORE="sp-picks.search.v1";
   const SP_BOX="-47.0,-23.85,-46.3,-23.3";
 
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const blank=()=>({types:[],budget:null,stay:null,rides:[],seen:"all",cuisines:[]});
+  const blank=()=>({types:[],budget:null,stay:null,seen:"all",cuisines:[]});
   const copy=o=>JSON.parse(JSON.stringify(o));
   const toggle=(list,v)=>list.includes(v)?list.filter(x=>x!==v):[...list,v];
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -36,7 +35,7 @@
     s.types=[...new Set([...s.cuisines.length?s.types:s.types.filter(t=>t!=="Restaurants"),"Bars"])];
     return s;
   }
-  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates"])delete s[k];/* saved while the questions still asked for dates */if(!BUDGETS.some(b=>b[0]===s.budget))s.budget=null;/* a range that no longer exists */return barType({...blank(),...s})}catch{return null}}
+  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates","rides"])delete s[k];/* saved while the questions still asked for dates and transport */if(!BUDGETS.some(b=>b[0]===s.budget))s.budget=null;/* a range that no longer exists */return barType({...blank(),...s})}catch{return null}}
   function save(){try{localStorage.setItem(STORE,JSON.stringify(search))}catch{/* private mode: the search just isn't remembered */}}
 
   // Topic pages (tools/build_pages.py) list their places in a panel, and the map shows exactly those.
@@ -47,7 +46,7 @@
 
   const saved=load();
   let search=saved||blank();   // what the map shows
-  if(topic)search={...blank(),types:[topic.dataset.bar],stay:search.stay,rides:search.rides};
+  if(topic)search={...blank(),types:[topic.dataset.bar],stay:search.stay};
   let draft=copy(search);      // what an open screen is editing
   let places=[],stations=[],types=[],popup=null,stayMarker=null;
 
@@ -70,7 +69,6 @@
 
   const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
   const dist=d=>d<1?`${Math.max(50,Math.round(d*20)*50)} m`:`${d.toFixed(1)} km`;
-  const nearest=p=>stations.reduce((best,s)=>{const d=km(p,s);return !best||d<best.d?{name:s.name,d}:best},null);
   function priceRange(p){
     const n=(p.price_usd||"").match(/\d+/g);
     return n?[+n[0],p.price_usd.includes("+")?Infinity:+(n[1]??n[0])]:null;
@@ -86,13 +84,6 @@
     }
     return true;
   }
-  // Kilometres that stand between the stay and a place, in a straight line.
-  // By metro only the walks to and from the stations count, plus a little for the ride itself.
-  function effort(p,s){
-    const direct=km(s.stay,p);
-    if(!s.rides.includes("metro")||!stations.length)return direct;
-    return Math.min(direct,nearest(s.stay).d+p.station.d+direct*.1);
-  }
   const stars=p=>p.rating||3;
   // What a pin shows. A bar that is also a restaurant is drawn as a restaurant, unless the search is for bars and not restaurants.
   // With Day Trips picked, every day trip gets the van.
@@ -105,7 +96,7 @@
   // Among equals, one of each kind before a second of any, the closest to the stay (or to a station) first.
   function rank(list,s){
     const group=p=>p.url===single?99:(tripsOn()&&isTrip(p)?50:0)+stars(p)*2+!!p.visited,seen={};
-    for(const p of list)p.score=s.stay?effort(p,s):p.station.d;
+    for(const p of list)p.score=s.stay?km(s.stay,p):p.station;
     list.sort((a,b)=>group(b)-group(a)||a.score-b.score);
     for(const p of list){const k=group(p)+kind(p);p.turn=seen[k]=(seen[k]||0)+1}
     return list.sort((a,b)=>group(b)-group(a)||a.turn-b.turn||a.score-b.score);
@@ -120,7 +111,7 @@
       p.categories=p.categories||[p.category];
       p.types=[...new Set(p.categories.flatMap(c=>[c,...ALSO[c]||[]]))].filter(c=>PINS.categories.includes(c));
       p.range=priceRange(p);
-      p.station=nearest(p);
+      p.station=Math.min(...stations.map(s=>km(p,s)));
       addPin(p);
     }
     types=PINS.categories.filter(c=>places.some(p=>p.types.includes(c)));
@@ -225,18 +216,15 @@
     popup?.remove();
     const price=p.price_usd?`${p.price_usd} per person`:"Price not listed";
     const links=[];
-    const ride=["Ride with Uber","https://m.uber.com/ul/?action=setPickup&pickup=my_location"+`&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}&dropoff[nickname]=${encodeURIComponent(p.name)}`];
-    if(search.rides.includes("car"))links.push(ride);
     if(/^https:\/\/www\.instagram\.com\//.test(p.instagram||""))links.push(["Instagram",p.instagram]);
     if(/^https:\/\//.test(p.website||""))links.push(["Website",p.website]);   // for places without an Instagram
     links.push([MAPS,/^https:\/\//.test(p.url||"")?p.url:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+", São Paulo")]);
-    if(!search.rides.length)links.push(ride);
-    const near=[search.stay&&`${dist(km(search.stay,p))} from your stay`,search.rides.includes("metro")&&`${dist(p.station.d)} from ${p.station.name} station`].filter(Boolean);
+    links.push(["Ride with Uber","https://m.uber.com/ul/?action=setPickup&pickup=my_location"+`&dropoff[latitude]=${p.lat}&dropoff[longitude]=${p.lng}&dropoff[nickname]=${encodeURIComponent(p.name)}`]);
     const box=document.createElement("div");box.className="pop";
     box.innerHTML=`<h2>${esc(p.name)}</h2>
       <p><span class="badge ${p.visited?"went":"want"}">${p.visited?"I went":"Not visited yet"}</span>${p.rating?`${p.visited?"":"Expected "}<span role="img" aria-label="${p.rating} of 5 stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}</span>`:""}</p>
       <p class="dim">${esc([p.categories.join(", "),(p.cuisine||[]).join(", ")].filter(Boolean).join(" · "))}<br>${esc(price)}</p>
-      ${near.length?`<p>${esc(near.join(" · "))} <span class="dim">(straight line)</span></p>`:""}
+      ${search.stay?`<p>${dist(km(search.stay,p))} from your stay <span class="dim">(straight line)</span></p>`:""}
       ${p.review?`<p class="take">${esc(p.review)}</p><button type="button" class="more" hidden>Read more</button>`:""}
       <div class="acts">${links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"${t===MAPS?` class="to-maps" title="${t}" aria-label="${t}"><svg aria-hidden="true"><use href="#directions"/></svg>`:`>${t}`}</a>`).join("")}</div>`;
     popup=new maplibregl.Popup({anchor:"bottom",offset:popupGap(p),maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
@@ -334,7 +322,7 @@
   const STEPS=[
     ["What are you looking for?","Pick one or more."],
     ["What's your budget?","Optional. In US$, per person, per activity."],
-    ["Where will you stay?","Optional. Places nearby or easy to reach come first."]
+    ["Where will you stay?","Optional. Places nearby come first."]
   ];
   let step=0,first=false;
   const ask=$("ask");
@@ -356,7 +344,7 @@
       box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintNext()};
     }
     if(step===1)budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])
-    if(step===2){paintStay();for(const c of ask.querySelectorAll("[data-ride]"))c.checked=draft.rides.includes(c.dataset.ride)}
+    if(step===2)paintStay();
     paintNext();
     ask.querySelector(".body").scrollTop=0;
   }
@@ -370,7 +358,7 @@
   $("ask-back").addEventListener("click",()=>go(step-1));
   $("ask-skip").addEventListener("click",()=>{
     if(step===1)draft.budget=null;
-    if(step===2)Object.assign(draft,{stay:null,rides:[]});
+    if(step===2)draft.stay=null;
     go(step+1);
   });
   $("ask-close").addEventListener("click",()=>ask.close());
@@ -379,11 +367,10 @@
   ask.addEventListener("close",()=>{stopSearch();if(first&&!picking&&!ask.open)ask.showModal()});
   closeOnBackdrop(ask,()=>!first);
   $("trip").addEventListener("click",()=>types.length&&openAsk());
-  for(const c of ask.querySelectorAll("[data-ride]"))c.addEventListener("change",()=>{draft.rides=toggle(draft.rides,c.dataset.ride)});
 
   // Stay
   // While search results are listed, they take the place of the fields below, so the screen never scrolls.
-  const listing=on=>{for(const id of ["stay-map","rides","stay-note"])$(id).hidden=on};
+  const listing=on=>{for(const id of ["stay-map","stay-note"])$(id).hidden=on};
   function paintStay(){
     const out=$("stay-out");
     listing(false);
