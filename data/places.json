@@ -9309,5 +9309,112 @@
   "dishes": [],
   "url": "https://maps.app.goo.gl/zD3Ni2Vg7bqaAZzR6",
   "instagram": "https://www.instagram.com/lollapaloozabr/"
+ },
+ {
+  "name": "Moela",
+  "address": "Rua Canuto do Val, 136 - Santa Cecília, São Paulo - SP, 01224-040",
+  "lat": -23.540205,
+  "lng": -46.6518394,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "US$ 10–20",
+  "review": "Likely Top 10 most hyped bars in the city. I need to go there!",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/izvTqvYnC8G3pN3m8"
+ },
+ {
+  "name": "Huevos de Oro",
+  "address": "Avenida Pedroso de Morais, 265 - Pinheiros, São Paulo - SP, 05419-000",
+  "lat": -23.5673745,
+  "lng": -46.68902,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "US$ 20–40",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants",
+   "Bars"
+  ],
+  "cuisine": [
+   "Spanish"
+  ],
+  "dishes": [
+   "Sides"
+  ],
+  "url": "https://maps.app.goo.gl/1bEXT6QW1XJBofaQ8"
+ },
+ {
+  "name": "The Garden",
+  "address": "Avenida Engenheiro Luis Gomes Cardim Sangirardi, 20 - Vila Mariana, São Paulo - SP, 04109-010",
+  "lat": -23.5790456,
+  "lng": -46.6292662,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "US$ 10–20",
+  "review": "",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/9JqQQ3qsnZtB4vyZ8"
+ },
+ {
+  "name": "Guilhotina Bar",
+  "address": "Rua Costa Carvalho, 84 - Pinheiros, São Paulo - SP, 05429-030",
+  "lat": -23.5606986,
+  "lng": -46.6993356,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "US$ 10–20",
+  "review": "",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/ETMMS5qQvyYKpRzf6"
+ },
+ {
+  "name": "Santana Bar",
+  "address": "Rua Joaquim Antunes, 1026 - Pinheiros, São Paulo - SP, 05415-001",
+  "lat": -23.5602533,
+  "lng": -46.6843297,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "US$ 20–40",
+  "review": "",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/vxN3eSxCAE4iDKAe7"
+ },
+ {
+  "name": "Bardega",
+  "address": "Rua Doutor Alceu de Campos Rodrigues, 222 - Itaim Bibi, São Paulo - SP, 04544-000",
+  "lat": -23.5904392,
+  "lng": -46.6744177,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "US$ 40–60",
+  "review": "",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/oUDojMdLwH6K3CqG9"
  }
 ]
