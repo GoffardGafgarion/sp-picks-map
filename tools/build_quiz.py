@@ -35,6 +35,7 @@ TRAITS = {
     "Pinacoteca de São Paulo": "a2 h f | S D",
     "Farol Santander": "w2 h a f n | D F",
     "Football Museum": "p2 h | F K",
+    "Museu Catavento": "h v | F K",
     "Tomie Ohtake Museum": "a2 | S D",
     "Ipiranga Museum": "h2 a | S K",
     "Instituto Moreira Salles": "a2 f | S D",
@@ -139,7 +140,6 @@ TRAITS = {
 
 LEFT_OUT = {
     "Crystal Lake Path": "officially forbidden to visit, says the review",
-    "Museu Catavento": "inside a red zone of Areas to avoid",
     "Obelisk to the 1932 Heroes": "couldn't confirm that the inside is open",
     "Barouche": "newest source found is from 2017",
     "CEAGESP": "recommended for its soup festival, May to August only",
@@ -150,6 +150,11 @@ LEFT_OUT = {
     "Praiamar Shopping": "everyday mall", "Miramar Shopping": "everyday mall",
 }
 # Bars that are in neither list are places for a cheap lunch or a snack. They are only used as food stops.
+
+# Inside a red zone of Areas to avoid, and still suggested because the owner asked for it. The quiz shows this text.
+WARNING = {
+    "Museu Catavento": "Heads up: it's inside one of the areas to avoid on our map. Go straight there, in the daytime.",
+}
 
 # Researched on 2026-12-23. They replace what visits.json says. `check` = the source is old.
 S = "https://turismosantos.com.br/en/"
@@ -234,6 +239,8 @@ in_red = lambda p: sum(in_ring(p["lng"], p["lat"], r) for r in red) % 2 == 1
 transit = json.loads((ROOT / "data/transit.json").read_text())
 stations = transit["stations"]
 SE = {"lat": -23.5503, "lng": -46.6339}
+# Out of town: a day trip, or farther than 22 km from Sé
+reach = lambda p: "out" if "Day Trips" in p["categories"] or km(p, SE) > 22 else "metro" if min(km(p, s) for s in stations) <= 1.5 else "city"
 good = lambda p: p["rating"] >= (4 if p["visited"] else 5)   # the trip engine's bar for quality
 
 names = [p["name"] for p in places]
@@ -247,7 +254,7 @@ for p in places:
         if good(p) and cats - {"Restaurants", "Seasonals"} and p["name"] not in LEFT_OUT and "Bars" not in cats:
             raise SystemExit(f"{p['name']} has no traits: add it to TRAITS or LEFT_OUT")
         continue
-    assert good(p) and not in_red(p), p["name"]
+    assert good(p) and in_red(p) == (p["name"] in WARNING), p["name"]
     vibe, company = TRAITS[p["name"]].split("|")
     q = {"name": p["name"], "slug": p["slug"], "traits": {t[0]: int(t[1:] or 1) for t in vibe.split()}, "with": company.split()}
     fact = {k: v for k, v in visits.get(p["url"], {}).items() if k in ("hours", "ticket", "check", "event")}
@@ -260,14 +267,18 @@ for p in places:
         q["free_guess"] = True
     if not p["review"]:
         q["about"] = SAMBA if "Samba School" in cats else ABOUT[p["name"]]
-    # Out of town: a day trip, or farther than 22 km from Sé
-    q["reach"] = "out" if "Day Trips" in cats or km(p, SE) > 22 else "metro" if min(km(p, s) for s in stations) <= 1.5 else "city"
+    if p["name"] in WARNING:
+        q["warning"] = WARNING[p["name"]]
+    q["reach"] = reach(p)
     out.append(q)
 
-no_food = [p["name"] for p in places if "Restaurants" in p["categories"] and in_red(p)]
-(ROOT / "data/quiz.json").write_text('{"no_food": ' + json.dumps(no_food, ensure_ascii=False) + ',\n"places": [\n' + ",\n".join(json.dumps(q, ensure_ascii=False) for q in out) + "\n]}\n")
+# Every good restaurant and bar outside the red zones. Its traits follow from its type and price, in quiz.js.
+food = [{"url": p["url"], "slug": p["slug"], "reach": reach(p)} for p in places
+        if {"Restaurants", "Bars"} & set(p["categories"]) and good(p) and not in_red(p) and p["name"] not in LEFT_OUT]
+assert len({p["url"] for p in places}) == len(places), "two places share a link"
+(ROOT / "data/quiz.json").write_text('{"food": [\n' + ",\n".join(json.dumps(f, ensure_ascii=False) for f in food) + '\n],\n"places": [\n' + ",\n".join(json.dumps(q, ensure_ascii=False) for q in out) + "\n]}\n")
 bars = [p["name"] for p in places if "Bars" in p["categories"] and good(p) and p["name"] not in TRAITS and p["name"] not in LEFT_OUT]
-print(len(out), "places;", len(LEFT_OUT), "left out;", len(bars), "everyday bars:", ", ".join(bars))
+print(len(out), "places;", len(food), "restaurants and bars;", len(LEFT_OUT), "left out;", len(bars), "everyday bars:", ", ".join(bars))
 for r in ("metro", "city", "out"):
     print(r, sum(q["reach"] == r for q in out), [q["name"] for q in out if q["reach"] == r] if r != "metro" else "")
 print("no hours:", [q["name"] for q in out if not q.get("hours") and not q.get("event")])
