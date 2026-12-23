@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=28">
+<link rel="stylesheet" href="app.css?v=29">
 </head>
 <body class="has-topic">
 <div id="map"></div>
@@ -32,14 +32,14 @@
 <nav aria-label="More lists"><a href="./">All places on the map</a><a href="restaurants">Restaurants</a><a href="bars">Bars</a><a href="museums">Museums</a><a href="parks">Parks</a><a href="landmarks">Landmarks</a><a href="shopping">Shopping</a><a href="malls">Malls</a><a href="bookstores">Bookstores</a><a href="stadiums">Stadiums</a><a href="samba-schools">Samba schools</a><a href="day-trips">Day trips</a><a href="seasonals">Seasonals</a></nav>
 </div>
 </main>
-<svg hidden><symbol id="directions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.900 2.500a1.600 1.600 0 0 1 2.200 0l8.400 8.400a1.600 1.600 0 0 1 0 2.200l-8.400 8.400a1.600 1.600 0 0 1-2.200 0l-8.400-8.400a1.600 1.600 0 0 1 0-2.200z"/><path d="M9 15v-2.500a1.500 1.500 0 0 1 1.500-1.500H15M12.800 8.500L15.300 11l-2.500 2.500"/></symbol></svg>
+<svg hidden><symbol id="directions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.900 2.500a1.600 1.600 0 0 1 2.200 0l8.400 8.400a1.600 1.600 0 0 1 0 2.200l-8.400 8.400a1.600 1.600 0 0 1-2.200 0l-8.400-8.400a1.600 1.600 0 0 1 0-2.200z"/><path d="M9 15v-2.500a1.500 1.500 0 0 1 1.500-1.500H15M12.800 8.500L15.300 11l-2.500 2.500"/></symbol><symbol id="funnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h17l-6.700 8v5.200l-3.600 2.300v-7.500z"/></symbol></svg>
 
 <header id="bar">
   <button id="trip" type="button" aria-label="Change your search">
     <strong id="trip-types">São Paulo map</strong>
     <span id="trip-more"></span>
   </button>
-  <button id="open-filters" type="button">Filters<b id="filter-count" hidden></b></button>
+  <button id="open-filters" type="button" aria-label="Filters" title="Filters"><svg aria-hidden="true"><use href="#funnel"/></svg><b id="filter-count" hidden></b></button>
 </header>
 <p id="count" role="status"></p>
 <div id="switches">
@@ -94,6 +94,7 @@
   <form method="dialog">
     <div class="top">
       <h1 id="filters-title">Filters</h1>
+      <button id="f-clear" type="button" class="link">Clear all filters</button>
       <button id="filters-close" type="button" class="x" aria-label="Close">×</button>
     </div>
     <div class="body">
@@ -106,7 +107,6 @@
       <nav class="chips" aria-label="Lists"><a href="restaurants">Restaurants</a><a href="bars">Bars</a><a href="museums">Museums</a><a href="parks">Parks</a><a href="landmarks">Landmarks</a><a href="shopping">Shopping</a><a href="malls">Malls</a><a href="bookstores">Bookstores</a><a href="stadiums">Stadiums</a><a href="samba-schools">Samba schools</a><a href="hikes">Hikes</a><a href="day-trips">Day trips</a><a href="seasonals">Seasonals</a></nav>
     </div>
     <div class="foot">
-      <button id="f-clear" type="button" class="link">Clear all</button>
       <button id="f-show" type="button" class="main"></button>
     </div>
   </form>
@@ -118,6 +118,6 @@
 <script src="pins.js?v=10"></script>
 <script src="transit.js?v=7"></script>
 <script src="areas.js?v=6"></script>
-<script src="app.js?v=33"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>

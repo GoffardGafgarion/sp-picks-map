@@ -294,6 +294,8 @@
     if(x<0||x>w||y<0||y>h)map.jumpTo({center:[p.lng,p.lat]});
   }
   if(topic){$("topic-toggle").addEventListener("click",()=>openList(!isOpen()));$("topic-close").addEventListener("click",()=>openList(false));phone.addEventListener("change",paintToggle);paintToggle();swipeList()}
+  // Coming from the Lists in the Filters screen, the list is open on phones too.
+  if(topic&&phone.matches&&location.hash==="#list")openList(true);
   // A new search leaves the topic for the full map.
   function apply(dlg){save();dlg.close();if(topic)location.href=ROOT;else show()}
 
@@ -442,7 +444,7 @@
 
   const filters=$("filters");
   function paintFilters(){
-    chips($("f-types"),types.map(t=>[t,t]),k=>draft.types.includes(k),k=>{draft.types=toggle(draft.types,k);paintShow()});
+    chips($("f-types"),types.map(t=>[t,t,PINS.icon(t)]),k=>draft.types.includes(k),k=>{draft.types=toggle(draft.types,k);paintShow()});
     budgetChips($("f-budget"),paintShow);
     chips($("f-seen"),[["all","All"],["went","I went"],["want","Not visited yet"]],k=>draft.seen===k,k=>{draft.seen=k;paintShow()});
     const all=[...new Set(places.flatMap(p=>p.cuisine||[]))].sort((a,b)=>(a==="Other")-(b==="Other")||a.localeCompare(b));
@@ -461,5 +463,13 @@
   $("f-clear").addEventListener("click",()=>{Object.assign(draft,{types:[],budget:null,seen:"all",cuisines:[]});paintFilters()});
   $("f-show").addEventListener("click",()=>{TRACK.search(draft,search);search=copy(draft);apply(filters)});
   closeOnBackdrop(filters,()=>true);
+  // The Lists: the page opens with its list showing, on phones too.
+  filters.querySelector("nav").addEventListener("click",e=>{
+    const a=e.target.closest("a");
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    if(topic&&a.pathname===location.pathname){filters.close();openList(true)}
+    else location.href=a.href+"#list";
+  });
   for(const f of document.querySelectorAll("dialog form"))f.addEventListener("submit",e=>e.preventDefault());
 }
