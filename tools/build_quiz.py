@@ -71,6 +71,7 @@ TRAITS = {
     "Morumbi Shopping": "s2 | F K",
     "Shopping Light": "s2 h c2 | S",
     "Cidade Matarazzo": "s2 f2 h c2 | D",
+    "Pinheiros City Market": "s2 v c | S D F",
     # Parks and trails
     "São Paulo Botanical Garden": "t2 v2 m | D K",
     "Aclimação Park": "t v2 m2 | S",
@@ -98,6 +99,7 @@ TRAITS = {
     "Nubank Parque": "p2 n o2 | F",
     "Itaquera - Neo Quimica Arena": "p2 g o2 | F K",
     "Ibirapuera Arena": "p2 n o2 | F",
+    "José Liberatti Sports Hall": "p2 n o2 | F",
     "Interlagos Autodrome": "p2 x2 | F",
     # Samba schools
     **{n: "n2 g2 b v | F" for n in [
@@ -177,6 +179,7 @@ WARNING = {
 # Researched on 2026-12-23. They replace what visits.json says. `check` = the source is old.
 S = "https://turismosantos.com.br/en/"
 FACTS = {
+    "Pinheiros City Market": {"hours": "Mo-Sa 08:00-18:00", "source": "https://prefeitura.sp.gov.br/web/sesana/w/mercados-municipais-de-s%C3%A3o-paulo"},
     "MAM - Modern Art Museum": {"hours": "Tu-Su 10:00-18:00", "check": None, "source": "https://mam.org.br/wp-content/uploads/2026/09/release-en-reabertura-mam-sao-paulo.pdf"},
     "Pinacoteca de São Paulo": {"ticket": "R$ 40, free on Saturdays", "source": "https://blog.blablacar.com.br/?p=21419"},
     "Farol Santander": {"hours": "Tu-Su 09:00-20:00", "ticket": "R$ 45", "source": "https://www.farolsantander.com.br/en/sp/tickets"},

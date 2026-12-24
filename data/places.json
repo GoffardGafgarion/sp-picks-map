@@ -9649,5 +9649,46 @@
   "dishes": [],
   "url": "https://maps.app.goo.gl/9Ejp7VxaqU7GKqo96",
   "instagram": "https://www.instagram.com/elcabriton/"
+ },
+ {
+  "name": "Pinheiros City Market",
+  "address": "Rua Pedro Cristi, 89 - Pinheiros, São Paulo - SP, 05421-040",
+  "lat": -23.5656709,
+  "lng": -46.6926295,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This is a nice piece of architecture that integrates small shops, a market with great produce and fine restaurants altogether. I once ate at the seafood-specialized restaurant here and it was great - my ex boss paid for it after all! I recommend a visit if you're around.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping",
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Pizza",
+   "Bakery & café",
+   "Dessert",
+   "Seafood"
+  ],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/v6Mz2hjCMrXNsUy79"
+ },
+ {
+  "name": "José Liberatti Sports Hall",
+  "address": "Rua Jubair Celestino, 150 - Presidente Altino, Osasco - SP, 06132-000",
+  "lat": -23.5234206,
+  "lng": -46.7720909,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This place is home to one of the best Brazilian volleyball clubs, Osasco Vôlei. You may find it weird to see something like this on the list, but believe me, the atmosphere is great and the players are all National Team level. Look up at the local Superliga Feminina schedule and try to get a ticket for a local match, you won't regret. Access can be made by Train or Uber.",
+  "category": "Stadiums",
+  "categories": [
+   "Stadiums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/yZFu71vvL8PGZZ7AA",
+  "instagram": "https://www.instagram.com/osascovoleibolclube/"
  }
 ]
