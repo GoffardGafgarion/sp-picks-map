@@ -9716,7 +9716,7 @@
   "visited": false,
   "rating": 5,
   "price_usd": "",
-  "review": "USP is the internationally acclaimed Brazilian public university and it has a series of museums. This one is small and touches Archeology and Ethnology of both native and foreign civilizations.",
+  "review": "USP is the internationally acclaimed Brazilian public university and it has a series of museums. This one is small and touches Archeology and Ethnology of both native and foreign civilizations. Heads up: the exhibition may be closed, as USP's own pages disagree. Check with the museum before you go.",
   "category": "Museums",
   "categories": [
    "Museums"
@@ -9733,7 +9733,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "",
-  "review": "USP campi complexes are free to access and are one of the greenest parts of the city. This is the main square which is clean, calm and great to both walk, have a picnic or bike.",
+  "review": "USP campi complexes are free to access and are one of the greenest parts of the city. This is the main square which is clean, calm and great to both walk, have a picnic or bike. Heads up: visitors can only enter the campus Monday to Friday from 5:00 to 20:00, and Saturday from 5:00 to 14:00. On Sundays and holidays you need a USP card.",
   "category": "Parks",
   "categories": [
    "Parks"
@@ -9809,5 +9809,22 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/Dr3S5xXWJsXN2jK5A"
+ },
+ {
+  "name": "SESC Belenzinho",
+  "address": "Rua Padre Adelino, 1000 - Belenzinho, São Paulo - SP",
+  "lat": -23.5443311,
+  "lng": -46.5845518,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "SESC is a NPO for trade workers. They offer culture, community, food, sports, events, etc. at very affordable prices. Their space in Belém is quite modern and I've been to a couple of shows and workshops here. You don't need to be associated to use some of their facilities, while visiting is totally free.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/mPJfP6nuD5cdC7Cg8"
  }
 ]
