@@ -7,6 +7,9 @@
   // Bookstores have their own button and still show up under Shopping.
   const ALSO={"Bookstore":["Shopping"]};
   const BUDGETS=[["1-10","US$ 1–10",1,10],["10-20","US$ 10–20",10,20],["20-40","US$ 20–40",20,40],["40-60","US$ 40–60",40,60],["60+","US$ 60+",60,Infinity]];
+  // How posh a bar is: `bar_level` in data/places.json is 1, 2 or 3. Here is the name of each level and its drawing in food.js.
+  // The middle one has the drawing of the Bars button, like bars without a level.
+  const LEVELS=[["Boteco","Boteco"],["Bar",null],["Upscale","Upscale"]];
   // [pin width, dot width] in px by star rating. Places without stars get the 3-star size.
   const SIZE={5:[54,16],4:[46,14],3:[38,12],2:[32,10],1:[28,9]};
   // Pins and dots shrink as the map zooms out: full size from street level, just over half with the whole city in view.
@@ -23,7 +26,7 @@
 
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const blank=()=>({types:[],budget:null,stay:null,seen:"all",cuisines:[]});
+  const blank=()=>({types:[],budget:null,stay:null,seen:"all",cuisines:[],barLevel:null});
   const copy=o=>JSON.parse(JSON.stringify(o));
   const toggle=(list,v)=>list.includes(v)?list.filter(x=>x!==v):[...list,v];
   const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -35,7 +38,7 @@
     s.types=[...new Set([...s.cuisines.length?s.types:s.types.filter(t=>t!=="Restaurants"),"Bars"])];
     return s;
   }
-  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates","rides"])delete s[k];/* saved while the questions still asked for dates and transport */if(!BUDGETS.some(b=>b[0]===s.budget))s.budget=null;/* a range that no longer exists */return barType({...blank(),...s})}catch{return null}}
+  function load(){try{const s=JSON.parse(localStorage.getItem(STORE));if(!s||!Array.isArray(s.types))return null;for(const k of ["from","to","noDates","rides"])delete s[k];/* saved while the questions still asked for dates and transport */if(!BUDGETS.some(b=>b[0]===s.budget))s.budget=null;/* a range that no longer exists */if(!LEVELS[s.barLevel-1])s.barLevel=null;return barType({...blank(),...s})}catch{return null}}
   function save(){try{localStorage.setItem(STORE,JSON.stringify(search))}catch{/* private mode: the search just isn't remembered */}}
 
   // Topic pages (tools/build_pages.py) list their places in a panel, and the map shows exactly those.
@@ -75,7 +78,10 @@
   }
 
   function matches(p,s){
-    if(s.types.length&&!p.types.some(t=>s.types.includes(t)))return false;
+    const asked=p.types.filter(t=>s.types.includes(t));
+    if(s.types.length&&!asked.length)return false;
+    // The level is for bars. A bar that also fits another type of the search stays, as that other type.
+    if(s.barLevel&&asked.length===1&&asked[0]==="Bars"&&p.bar_level!==s.barLevel)return false;
     if(s.seen!=="all"&&(s.seen==="went")!==!!p.visited)return false;
     if(s.cuisines.length&&p.types.includes("Restaurants")&&!(p.cuisine||[]).some(c=>s.cuisines.includes(c)))return false;
     if(s.budget&&p.range){
@@ -89,8 +95,8 @@
   // With Day Trips picked, every day trip gets the van.
   const tripsOn=()=>search.types.includes(TRIPS),isTrip=p=>p.types.includes(TRIPS);
   const face=p=>tripsOn()&&isTrip(p)?TRIPS:p.types.includes("Bars")&&search.types.includes("Bars")&&!search.types.includes("Restaurants")?"Bars":p.types[0];
-  // Izakayas keep their own drawing under both types.
-  const drawing=p=>{const c=face(p),food=c==="Restaurants"||c==="Bars"?foodType(p):null;return c==="Bars"&&food!=="Izakaya"?null:food};
+  // A bar gets the drawing of its level. Izakayas keep their own drawing under both types.
+  const drawing=p=>{const c=face(p),food=c==="Restaurants"||c==="Bars"?foodType(p):null;return c==="Bars"&&food!=="Izakaya"?LEVELS[p.bar_level-1]?.[1]:food};
   const kind=p=>drawing(p)||face(p);
   // Order in which places claim a full pin: more stars first, then visited before not visited.
   // Among equals, one of each kind before a second of any, the closest to the stay (or to a station) first.
@@ -356,7 +362,7 @@
   /* ---------- Search bar ---------- */
 
   function paintBar(){
-    const s=search,extra=(s.seen!=="all")+s.cuisines.length+!!s.budget;
+    const s=search,extra=(s.seen!=="all")+s.cuisines.length+!!s.budget+!!s.barLevel;
     $("trip-types").textContent=s.types.length?s.types.join(", "):"All places";
     $("trip-more").textContent=s.stay?`Near ${s.stay.label}`:"Anywhere in São Paulo";
     $("filter-count").hidden=!extra;$("filter-count").textContent=extra;
@@ -370,16 +376,40 @@
     box.onclick=e=>{const b=e.target.closest("button");if(!b)return;pick(b.dataset.k);for(const x of box.children)x.setAttribute("aria-pressed",isOn(x.dataset.k))};
   };
   const budgetChips=(box,after=()=>{},items=[["","Any budget"],...BUDGETS.map(([k,l])=>[k,l])])=>chips(box,items,k=>(draft.budget||"")===k,k=>{draft.budget=k||null;after()});
+  // The slider asks only once some bars have a level.
+  const asksLevel=()=>draft.types.includes("Bars")&&places.some(p=>p.bar_level);
+  // Three points, plus a button for no preference. While that button is on, the slider has no handle.
+  function levelSlider(box,after=()=>{}){
+    box.innerHTML=`<input type="range" min="1" max="${LEVELS.length}" step="1" aria-label="How posh the bar should be"><div class="points" aria-hidden="true">${LEVELS.map(([l,food],i)=>`<span data-level="${i+1}">${PINS.icon(food?"food "+food:"Bars")}${esc(l)}</span>`).join("")}</div><button type="button">Anything goes</button>`;
+    const range=box.querySelector("input"),any=box.querySelector("button");
+    const paint=()=>{
+      const n=draft.barLevel;
+      box.classList.toggle("any",!n);
+      range.value=n||2;
+      range.setAttribute("aria-valuetext",n?LEVELS[n-1][0]:"Anything goes");
+      any.setAttribute("aria-pressed",!n);
+      for(const s of box.querySelectorAll("span"))s.classList.toggle("on",+s.dataset.level===n);
+    };
+    const set=n=>{draft.barLevel=n;paint();after()};
+    range.addEventListener("input",()=>set(+range.value));
+    range.addEventListener("click",()=>set(+range.value));   // a tap on the point it rests on changes no value
+    box.querySelector(".points").addEventListener("click",e=>{const s=e.target.closest("span");if(s)set(+s.dataset.level)});
+    any.addEventListener("click",()=>set(null));
+    paint();
+  }
   // Clicking the dimmed map closes a screen, except on the first visit.
   const closeOnBackdrop=(dlg,ok)=>dlg.addEventListener("click",e=>{if(e.target===dlg&&ok())dlg.close()});
 
   /* ---------- The three questions ---------- */
 
-  const STEPS=[
-    ["What are you looking for?","Pick one or more."],
-    ["What's your budget?","Optional. In US$, per person, per activity."],
-    ["Where will you stay?","Optional. Places nearby come first."]
-  ];
+  const STEPS={
+    types:["What are you looking for?","Pick one or more."],
+    level:["How posh should the bar be?","Optional. A boteco is a simple neighborhood bar."],
+    budget:["What's your budget?","Optional. In US$, per person, per activity."],
+    stay:["Where will you stay?","Optional. Places nearby come first."]
+  };
+  // The level is only asked when bars are picked.
+  const steps=()=>Object.keys(STEPS).filter(s=>s!=="level"||asksLevel());
   let step=0,first=false;
   const ask=$("ask");
   function openAsk(isFirst=false){
@@ -390,31 +420,37 @@
   }
   function paintAsk(){
     stopSearch();
-    $("ask-step").textContent=`Question ${step+1} of 3`;
-    [$("ask-title").textContent,$("ask-sub").textContent]=STEPS[step];
-    for(const s of ask.querySelectorAll("[data-step]"))s.hidden=+s.dataset.step!==step;
+    const now=steps()[step];
+    paintStep();
+    [$("ask-title").textContent,$("ask-sub").textContent]=STEPS[now];
+    for(const s of ask.querySelectorAll("[data-step]"))s.hidden=s.dataset.step!==now;
     $("ask-back").hidden=step===0;$("ask-skip").hidden=step===0;
-    if(step===0){
+    if(now==="types"){
       const box=$("ask-types");
       box.innerHTML=types.map(t=>`<button type="button" data-k="${esc(t)}" aria-pressed="${draft.types.includes(t)}">${PINS.icon(t)}<span>${esc(t)}</span></button>`).join("");
-      box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintNext()};
+      box.onclick=e=>{const b=e.target.closest("button");if(!b)return;draft.types=toggle(draft.types,b.dataset.k);b.setAttribute("aria-pressed",draft.types.includes(b.dataset.k));paintStep();paintNext()};
     }
-    if(step===1)budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])
-    if(step===2)paintStay();
+    if(now==="level")levelSlider($("ask-level"));
+    if(now==="budget")budgetChips($("ask-budget"),undefined,[["","Any"],...BUDGETS.map(([k,l])=>[k,l.replace("US$ ","$")])])
+    if(now==="stay")paintStay();
     paintNext();
     ask.querySelector(".body").scrollTop=0;
   }
-  function paintNext(){$("ask-next").textContent=step===2?"Show the map":"Next";$("ask-next").disabled=!draft.types.length}
-  function go(n){if(n>2)return finish();step=n;paintAsk();$("ask-title").focus()}
+  function paintStep(){$("ask-step").textContent=`Question ${step+1} of ${steps().length}`}
+  function paintNext(){$("ask-next").textContent=step===steps().length-1?"Show the map":"Next";$("ask-next").disabled=!draft.types.length}
+  function go(n){if(n>=steps().length)return finish();step=n;paintAsk();$("ask-title").focus()}
   function finish(){
     if(!draft.types.includes("Restaurants"))draft.cuisines=[];
+    if(!asksLevel())draft.barLevel=null;
     TRACK.search(draft,search);search=copy(draft);first=false;apply(ask);
   }
   $("ask-next").addEventListener("click",()=>go(step+1));
   $("ask-back").addEventListener("click",()=>go(step-1));
   $("ask-skip").addEventListener("click",()=>{
-    if(step===1)draft.budget=null;
-    if(step===2)draft.stay=null;
+    const now=steps()[step];
+    if(now==="level")draft.barLevel=null;
+    if(now==="budget")draft.budget=null;
+    if(now==="stay")draft.stay=null;
     go(step+1);
   });
   $("ask-close").addEventListener("click",()=>ask.close());
@@ -503,18 +539,21 @@
     chips($("f-seen"),[["all","All"],["went","I went"],["want","Not visited yet"]],k=>draft.seen===k,k=>{draft.seen=k;paintShow()});
     const all=[...new Set(places.flatMap(p=>p.cuisine||[]))].sort((a,b)=>(a==="Other")-(b==="Other")||a.localeCompare(b));
     chips($("f-cuis"),all.map(c=>[c,c,PINS.icon("food "+c)]),k=>draft.cuisines.includes(k),k=>{draft.cuisines=toggle(draft.cuisines,k);paintShow()});
+    levelSlider($("f-level"),paintShow);
     paintShow();
   }
   function paintShow(){
     const food=draft.types.includes("Restaurants");
     $("f-cuis-box").hidden=!food;if(!food)draft.cuisines=[];
+    const level=asksLevel();
+    if($("f-level-box").hidden===level){$("f-level-box").hidden=!level;if(!level)draft.barLevel=null;levelSlider($("f-level"),paintShow)}
     const n=places.filter(p=>matches(p,draft)).length;
     $("f-show").textContent=n?`Show ${n} ${n===1?"place":"places"}`:"No places match";
     $("f-show").disabled=!n;
   }
   $("open-filters").addEventListener("click",()=>{if(!types.length)return;draft=copy(search);popup?.remove();paintFilters();filters.showModal()});
   $("filters-close").addEventListener("click",()=>filters.close());
-  $("f-clear").addEventListener("click",()=>{Object.assign(draft,{types:[],budget:null,seen:"all",cuisines:[]});paintFilters()});
+  $("f-clear").addEventListener("click",()=>{Object.assign(draft,{types:[],budget:null,seen:"all",cuisines:[],barLevel:null});paintFilters()});
   $("f-show").addEventListener("click",()=>{TRACK.search(draft,search);search=copy(draft);apply(filters)});
   closeOnBackdrop(filters,()=>true);
   // The Lists: the page opens with its list showing, on phones too.

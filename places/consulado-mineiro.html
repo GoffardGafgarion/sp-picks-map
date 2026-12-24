@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../app.css?v=32">
+<link rel="stylesheet" href="../app.css?v=33">
 </head>
 <body class="has-topic">
 <div id="map"></div>
@@ -20,7 +20,7 @@
 <button id="topic-close" type="button" class="x" aria-label="Close the list">×</button>
 <h1>Consulado Mineiro</h1>
 <p><span class="badge went">I went</span><span role="img" aria-label="5 of 5 stars">★★★★★</span></p>
-<p class="dim">Restaurants · Brazilian, Mineira</p>
+<p class="dim">Restaurants, Bars · Brazilian, Mineira</p>
 <p>I&#x27;ve been here thrice, always eating plentiful and with great quality, both individual plates and big portions to share. The place is great, although the wait for the plates may be longer than usual. I especially recommend the rolled pork belly, superb taste. Expect a higher price in comparison to similar restaurants, as the neighbourhood has higher prices overall.</p>
 <p>US$ 10–20 per person</p>
 <p class="dim">Alameda Santos, 1107 - Cerqueira César, São Paulo - SP, 01419-002</p>
@@ -34,7 +34,7 @@
 <li><a href="../places/barikote" data-near="https://www.google.com/maps/place/Barikote/@-23.5661915,-46.6529773,17z/data=!4m5!3m4!1s0x94ce59c10fb769ad:0x708fa3d897495c5!8m2!3d-23.5661915!4d-46.6529773">Barikote</a> <span class="dim">100 m</span></li>
 <li><a href="../places/phoviet" data-near="https://www.google.com/maps/place/Phoviet/@-23.5650061,-46.6540782,17z/data=!4m5!3m4!1s0x94ce59db6340d5a1:0xdbe5dc4a72dc6989!8m2!3d-23.5650061!4d-46.6540782">Phoviet</a> <span class="dim">100 m</span></li>
 </ul>
-<nav aria-label="Lists"><a href="../">All places on the map</a><a href="../restaurants">Restaurants in São Paulo</a></nav>
+<nav aria-label="Lists"><a href="../">All places on the map</a><a href="../restaurants">Restaurants in São Paulo</a><a href="../bars">Bars in São Paulo</a></nav>
 </div>
 </main>
 <svg hidden><symbol id="directions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.900 2.500a1.600 1.600 0 0 1 2.200 0l8.400 8.400a1.600 1.600 0 0 1 0 2.200l-8.400 8.400a1.600 1.600 0 0 1-2.200 0l-8.400-8.400a1.600 1.600 0 0 1 0-2.200z"/><path d="M9 15v-2.500a1.500 1.500 0 0 1 1.500-1.500H15M12.800 8.500L15.300 11l-2.500 2.500"/></symbol><symbol id="funnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h17l-6.700 8v5.200l-3.600 2.300v-7.500z"/></symbol></svg>
@@ -73,16 +73,20 @@
       <h1 id="ask-title" tabindex="-1"></h1>
       <p id="ask-sub"></p>
 
-      <section data-step="0">
+      <section data-step="types">
         <div id="ask-types" class="tiles"></div>
       </section>
 
-      <section data-step="1">
+      <section data-step="level">
+        <div id="ask-level" class="level"></div>
+      </section>
+
+      <section data-step="budget">
         <div id="ask-budget" class="chips one-row"></div>
         <p class="note">Places without a listed price stay on the map.</p>
       </section>
 
-      <section data-step="2">
+      <section data-step="stay">
         <label for="stay-q"><b>Hotel, address or neighborhood</b></label>
         <input id="stay-q" type="text" autocomplete="off" enterkeyhint="search" placeholder="Vila Madalena">
         <div id="stay-out" role="status"></div>
@@ -107,6 +111,7 @@
     </div>
     <div class="body">
       <h2>Type of place</h2><div id="f-types" class="chips"></div>
+      <div id="f-level-box" hidden><h2>How posh should the bar be?</h2><div id="f-level" class="level"></div></div>
       <div id="f-cuis-box"><h2>Category</h2><div id="f-cuis" class="chips"></div></div>
       <h2>Budget per person, per activity</h2><div id="f-budget" class="chips"></div>
       <p class="note">Places without a listed price stay on the map.</p>
@@ -122,11 +127,11 @@
 
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script src="../track.js?v=1"></script>
-<script src="../food.js?v=5"></script>
+<script src="../food.js?v=6"></script>
 <script src="../pins.js?v=10"></script>
 <script src="../transit.js?v=8"></script>
 <script src="../areas.js?v=6"></script>
 <script src="../bikes.js?v=1"></script>
-<script src="../app.js?v=37"></script>
+<script src="../app.js?v=38"></script>
 </body>
 </html>
