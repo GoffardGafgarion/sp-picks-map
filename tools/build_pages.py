@@ -39,6 +39,13 @@ TOPICS = [
         "intro": "{n} bars, from botecos to izakayas, best first. Many are restaurants too.",
     },
     {
+        "slug": "nightclubs", "link": "Nightclubs", "categories": {"Nightclubs"}, "bar": "Nightclubs",
+        "title": "Nightclubs in São Paulo: A Local's Map",
+        "description": "{n} nightclubs in São Paulo on one map, from electronic music to samba and forró, with a local's notes.",
+        "heading": "Nightclubs in São Paulo",
+        "intro": "{n} nightclubs, best first.",
+    },
+    {
         "slug": "museums", "link": "Museums", "categories": {"Museums"}, "bar": "Museums",
         "title": "Museums in São Paulo: A Local's Map and Reviews",
         "description": "{n} museums and cultural centers in São Paulo on one map, with a local's ratings and short reviews.",
