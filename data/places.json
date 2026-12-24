@@ -9690,5 +9690,107 @@
   "dishes": [],
   "url": "https://maps.app.goo.gl/yZFu71vvL8PGZZ7AA",
   "instagram": "https://www.instagram.com/osascovoleibolclube/"
+ },
+ {
+  "name": "Butantã Institute Park",
+  "address": "Avenida Vital Brasil, 1500 - Butantã, São Paulo - SP",
+  "lat": -23.5684659,
+  "lng": -46.7173101,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Butantã Institute is a worldwide known entity that makes vaccines and antidotes of all sorts. It has a Park of its own, with some small museums, as well as a place where you can watch the snakes and monkeys. It's less busy than the nearby Villa-Lobos, so you might prefer this park for a weekend stroll.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/zCt3T7Qae6yxjcrG8"
+ },
+ {
+  "name": "USP's Museum of Archeology and Ethnology",
+  "address": "Avenida Prof. Almeida Prado, 1466 - Cidade Universitária, São Paulo - SP, 05508-070",
+  "lat": -23.5592844,
+  "lng": -46.7413002,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "USP is the internationally acclaimed Brazilian public university and it has a series of museums. This one is small and touches Archeology and Ethnology of both native and foreign civilizations.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/h4RvAhBx13c2hpby8"
+ },
+ {
+  "name": "USP's Clock Square",
+  "address": "Praça do Relógio Solar - Cidade Universitária, São Paulo - SP, 05508-060",
+  "lat": -23.5597125,
+  "lng": -46.7242184,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "USP campi complexes are free to access and are one of the greenest parts of the city. This is the main square which is clean, calm and great to both walk, have a picnic or bike.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/kzM67UTj3kr24AZ8A"
+ },
+ {
+  "name": "USP's Geosciences Museum",
+  "address": "Rua do Lago, 562 - Cidade Universitária, São Paulo - SP, 05508-080",
+  "lat": -23.5619767,
+  "lng": -46.7276274,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "This is a small museum dedicated to geology and archeology of local fauna. It has some interesting stuff to see if you're around. Worth a visit.",
+  "category": "Museums",
+  "categories": [
+   "Museums"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/nctFG7YEVJs2An1z6"
+ },
+ {
+  "name": "Burle Marx Park",
+  "address": "Avenida Dona Helena Pereira de Moraes, 200 - Vila Andrade, São Paulo - SP, 05707-400",
+  "lat": -23.6333022,
+  "lng": -46.7221829,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This is a park projected by the legendary naturalist landscaper Burle Marx. It has lots of tall trees in great synergy with the constructions and pathways. You may also see wildlife here.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/n8XXWy2cZ61Ecwkj7"
+ },
+ {
+  "name": "Sunset Square",
+  "address": "Praça Coronel Custódio Fernandes Pinheiro - Alto de Pinheiros, São Paulo - SP",
+  "lat": -23.5540076,
+  "lng": -46.702197,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This plaza is well known for two things: its weed smokers and its beautiful sunset view due to its elevated position. Come if you like weed or sunsets.",
+  "category": "Parks",
+  "categories": [
+   "Parks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/gYtcGbomNohzq5yb6"
  }
 ]
