@@ -4805,7 +4805,8 @@
   "review": "Surely an obligatory stop if you like food and are around Santos. Great seafood available inside a seafood market is a nice concept. It works as a self-service but the food is high quality. You can also get good drinks from the bar. We ordered a Vongoli Spaghetti and a seafood stew, both were great. However, the best food was the side dish, a cooked banana. I suggest you go for anything roasted, apparently that's their specialty.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian"
@@ -4814,7 +4815,8 @@
    "Fish",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Paru+Restaurante+%28Santos%29/@-23.9844125,-46.2953499,17z/data=!4m5!3m4!1s0x94ce0322dc173acd:0x8fb59a1b6d48d59c!8m2!3d-23.9844125!4d-46.2953499"
+  "url": "https://www.google.com/maps/place/Paru+Restaurante+%28Santos%29/@-23.9844125,-46.2953499,17z/data=!4m5!3m4!1s0x94ce0322dc173acd:0x8fb59a1b6d48d59c!8m2!3d-23.9844125!4d-46.2953499",
+  "bar_level": 2
  },
  {
   "name": "Pateo Sabor Paulista",
@@ -6262,7 +6264,8 @@
    "Meat",
    "Rice & Beans"
   ],
-  "url": "https://maps.app.goo.gl/3GAkyt6eHdHUXMt38"
+  "url": "https://maps.app.goo.gl/3GAkyt6eHdHUXMt38",
+  "bar_level": 2
  },
  {
   "name": "Veridiana",
