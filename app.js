@@ -82,7 +82,8 @@
     if(s.types.length&&!asked.length)return false;
     // The level is for bars. A bar that also fits another type of the search stays, as that other type.
     if(s.barLevel&&asked.length===1&&asked[0]==="Bars"&&p.bar_level!==s.barLevel)return false;
-    if(s.seen!=="all"&&(s.seen==="went")!==!!p.visited)return false;
+    if(s.seen==="picks"){if(!p.pick)return false}
+    else if(s.seen!=="all"&&(s.seen==="went")!==!!p.visited)return false;
     if(s.cuisines.length&&p.types.includes("Restaurants")&&!(p.cuisine||[]).some(c=>s.cuisines.includes(c)))return false;
     if(s.budget&&p.range){
       const [,,lo,hi]=BUDGETS.find(b=>b[0]===s.budget);
@@ -90,6 +91,8 @@
     }
     return true;
   }
+  // `pick` in data/places.json marks Gian's picks. Their filter shows only once there are some.
+  const anyPicks=()=>places.some(p=>p.pick);
   const stars=p=>p.rating||3;
   // What a pin shows. A bar that is also a restaurant is drawn as a restaurant, unless the search is for bars and not restaurants.
   // With Day Trips picked, every day trip gets the van.
@@ -98,10 +101,10 @@
   // A bar gets the drawing of its level. Izakayas keep their own drawing under both types.
   const drawing=p=>{const c=face(p),food=c==="Restaurants"||c==="Bars"?foodType(p):null;return c==="Bars"&&food!=="Izakaya"?LEVELS[p.bar_level-1]?.[1]:food};
   const kind=p=>drawing(p)||face(p);
-  // Order in which places claim a full pin: more stars first, then visited before not visited.
+  // Order in which places claim a full pin: Gian's picks first, then more stars, then visited before not visited.
   // Among equals, one of each kind before a second of any, the closest to the stay (or to a station) first.
   function rank(list,s){
-    const group=p=>p.url===single?99:(tripsOn()&&isTrip(p)?50:0)+stars(p)*2+!!p.visited,seen={};
+    const group=p=>p.url===single?99:(tripsOn()&&isTrip(p)?50:0)+(p.pick?20:0)+stars(p)*2+!!p.visited,seen={};
     for(const p of list)p.score=s.stay?km(s.stay,p):p.station;
     list.sort((a,b)=>group(b)-group(a)||a.score-b.score);
     for(const p of list){const k=group(p)+kind(p);p.turn=seen[k]=(seen[k]||0)+1}
@@ -136,7 +139,8 @@
       return;
     }
     repairStay();
-    if(saved&&search.types.length)show();
+    if(search.seen==="picks"&&!anyPicks())search.seen="all";
+    if(saved&&(search.types.length||search.seen==="picks"))show();
     else{show(false);openAsk(true)}
   }).catch(e=>{console.error(e);$("count").textContent="The places couldn't load. Reload to try again."});
 
@@ -185,10 +189,11 @@
   const popupGap=p=>p.h*scale*1.2+1;
   // Full pins where there's room, dots elsewhere, best-ranked first.
   // Places outside the screen count too, so moving the map never changes which ones are pins.
+  // Gian's picks don't wait for a zoom level, only for room.
   // With Day Trips picked, day trips are pins at any zoom, closer together than the rest, which wait for GROW.
   function layoutPins(){
     const taken=[],{clientWidth:W,clientHeight:H}=map.getContainer(),z=map.getZoom(),trips=tripsOn();
-    const need=p=>trips&&isTrip(p)?0:trips&&z<GROW?Infinity:shown.length>FEW?starsNeeded(z):0;
+    const need=p=>trips&&isTrip(p)?0:trips&&z<GROW?Infinity:p.pick?0:shown.length>FEW?starsNeeded(z):0;
     if(search.stay){const s=map.project([search.stay.lng,search.stay.lat]);taken.push({x:s.x,y:s.y+20,w:44,h:54})}
     shown.forEach(p=>{
       const {x,y}=map.project([p.lng,p.lat]),w=p.w*scale,h=p.h*scale;
@@ -363,7 +368,7 @@
 
   function paintBar(){
     const s=search,extra=(s.seen!=="all")+s.cuisines.length+!!s.budget+!!s.barLevel;
-    $("trip-types").textContent=s.types.length?s.types.join(", "):"All places";
+    $("trip-types").textContent=s.types.length?s.types.join(", "):s.seen==="picks"?"Gian's picks":"All places";
     $("trip-more").textContent=s.stay?`Near ${s.stay.label}`:"Anywhere in São Paulo";
     $("filter-count").hidden=!extra;$("filter-count").textContent=extra;
     $("count").textContent=shown.length?`${shown.length} ${shown.length===1?"place":"places"}`:"No places match. Try fewer filters.";
@@ -536,7 +541,7 @@
   function paintFilters(){
     chips($("f-types"),types.map(t=>[t,t,PINS.icon(t)]),k=>draft.types.includes(k),k=>{draft.types=toggle(draft.types,k);paintShow()});
     budgetChips($("f-budget"),paintShow);
-    chips($("f-seen"),[["all","All"],["went","I went"],["want","Not visited yet"]],k=>draft.seen===k,k=>{draft.seen=k;paintShow()});
+    chips($("f-seen"),[["all","All"],...anyPicks()?[["picks","Gian's picks"]]:[],["went","I went"],["want","Not visited yet"]],k=>draft.seen===k,k=>{draft.seen=k;paintShow()});
     const all=[...new Set(places.flatMap(p=>p.cuisine||[]))].sort((a,b)=>(a==="Other")-(b==="Other")||a.localeCompare(b));
     chips($("f-cuis"),all.map(c=>[c,c,PINS.icon("food "+c)]),k=>draft.cuisines.includes(k),k=>{draft.cuisines=toggle(draft.cuisines,k);paintShow()});
     levelSlider($("f-level"),paintShow);
