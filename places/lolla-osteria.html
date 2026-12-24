@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../app.css?v=32">
+<link rel="stylesheet" href="../app.css?v=33">
 </head>
 <body class="has-topic">
 <div id="map"></div>
@@ -74,16 +74,20 @@ The downside is everything is super pricy there. We ordered a Crostini, a couple
       <h1 id="ask-title" tabindex="-1"></h1>
       <p id="ask-sub"></p>
 
-      <section data-step="0">
+      <section data-step="types">
         <div id="ask-types" class="tiles"></div>
       </section>
 
-      <section data-step="1">
+      <section data-step="level">
+        <div id="ask-level" class="level"></div>
+      </section>
+
+      <section data-step="budget">
         <div id="ask-budget" class="chips one-row"></div>
         <p class="note">Places without a listed price stay on the map.</p>
       </section>
 
-      <section data-step="2">
+      <section data-step="stay">
         <label for="stay-q"><b>Hotel, address or neighborhood</b></label>
         <input id="stay-q" type="text" autocomplete="off" enterkeyhint="search" placeholder="Vila Madalena">
         <div id="stay-out" role="status"></div>
@@ -108,6 +112,7 @@ The downside is everything is super pricy there. We ordered a Crostini, a couple
     </div>
     <div class="body">
       <h2>Type of place</h2><div id="f-types" class="chips"></div>
+      <div id="f-level-box" hidden><h2>How posh should the bar be?</h2><div id="f-level" class="level"></div></div>
       <div id="f-cuis-box"><h2>Category</h2><div id="f-cuis" class="chips"></div></div>
       <h2>Budget per person, per activity</h2><div id="f-budget" class="chips"></div>
       <p class="note">Places without a listed price stay on the map.</p>
@@ -123,11 +128,11 @@ The downside is everything is super pricy there. We ordered a Crostini, a couple
 
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script src="../track.js?v=1"></script>
-<script src="../food.js?v=5"></script>
+<script src="../food.js?v=6"></script>
 <script src="../pins.js?v=10"></script>
 <script src="../transit.js?v=8"></script>
 <script src="../areas.js?v=6"></script>
 <script src="../bikes.js?v=1"></script>
-<script src="../app.js?v=37"></script>
+<script src="../app.js?v=38"></script>
 </body>
 </html>

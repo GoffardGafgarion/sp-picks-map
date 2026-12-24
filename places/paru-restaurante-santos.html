@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../app.css?v=32">
+<link rel="stylesheet" href="../app.css?v=33">
 </head>
 <body class="has-topic">
 <div id="map"></div>
@@ -20,7 +20,7 @@
 <button id="topic-close" type="button" class="x" aria-label="Close the list">×</button>
 <h1>Paru Restaurante (Santos)</h1>
 <p><span class="badge went">I went</span><span role="img" aria-label="5 of 5 stars">★★★★★</span></p>
-<p class="dim">Restaurants · Brazilian</p>
+<p class="dim">Restaurants, Bars · Brazilian</p>
 <p>Surely an obligatory stop if you like food and are around Santos. Great seafood available inside a seafood market is a nice concept. It works as a self-service but the food is high quality. You can also get good drinks from the bar. We ordered a Vongoli Spaghetti and a seafood stew, both were great. However, the best food was the side dish, a cooked banana. I suggest you go for anything roasted, apparently that&#x27;s their specialty.</p>
 <p>US$ 20–40 per person</p>
 <p class="dim">Av. Gov. Mário Covas Júnior, 3050 - Ponta da Praia, Santos - SP, 11020-300</p>
@@ -34,7 +34,7 @@
 <li><a href="../places/tusi-pasta-restaurante-santos" data-near="https://maps.app.goo.gl/fsrUCcEcCjtLooma6">Tusi Pasta Restaurante (Santos)</a> <span class="dim">1.4 km</span></li>
 <li><a href="../places/santo-amaro-fortress-museum" data-near="https://maps.app.goo.gl/k17iyQTvuPR2epdG8">Santo Amaro Fortress Museum</a> <span class="dim">1.7 km</span></li>
 </ul>
-<nav aria-label="Lists"><a href="../">All places on the map</a><a href="../restaurants">Restaurants in São Paulo</a></nav>
+<nav aria-label="Lists"><a href="../">All places on the map</a><a href="../restaurants">Restaurants in São Paulo</a><a href="../bars">Bars in São Paulo</a></nav>
 </div>
 </main>
 <svg hidden><symbol id="directions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.900 2.500a1.600 1.600 0 0 1 2.200 0l8.400 8.400a1.600 1.600 0 0 1 0 2.200l-8.400 8.400a1.600 1.600 0 0 1-2.200 0l-8.400-8.400a1.600 1.600 0 0 1 0-2.200z"/><path d="M9 15v-2.500a1.500 1.500 0 0 1 1.500-1.500H15M12.800 8.500L15.300 11l-2.500 2.500"/></symbol><symbol id="funnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.5h17l-6.700 8v5.200l-3.600 2.300v-7.500z"/></symbol></svg>
@@ -73,16 +73,20 @@
       <h1 id="ask-title" tabindex="-1"></h1>
       <p id="ask-sub"></p>
 
-      <section data-step="0">
+      <section data-step="types">
         <div id="ask-types" class="tiles"></div>
       </section>
 
-      <section data-step="1">
+      <section data-step="level">
+        <div id="ask-level" class="level"></div>
+      </section>
+
+      <section data-step="budget">
         <div id="ask-budget" class="chips one-row"></div>
         <p class="note">Places without a listed price stay on the map.</p>
       </section>
 
-      <section data-step="2">
+      <section data-step="stay">
         <label for="stay-q"><b>Hotel, address or neighborhood</b></label>
         <input id="stay-q" type="text" autocomplete="off" enterkeyhint="search" placeholder="Vila Madalena">
         <div id="stay-out" role="status"></div>
@@ -107,6 +111,7 @@
     </div>
     <div class="body">
       <h2>Type of place</h2><div id="f-types" class="chips"></div>
+      <div id="f-level-box" hidden><h2>How posh should the bar be?</h2><div id="f-level" class="level"></div></div>
       <div id="f-cuis-box"><h2>Category</h2><div id="f-cuis" class="chips"></div></div>
       <h2>Budget per person, per activity</h2><div id="f-budget" class="chips"></div>
       <p class="note">Places without a listed price stay on the map.</p>
@@ -122,11 +127,11 @@
 
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
 <script src="../track.js?v=1"></script>
-<script src="../food.js?v=5"></script>
+<script src="../food.js?v=6"></script>
 <script src="../pins.js?v=10"></script>
 <script src="../transit.js?v=8"></script>
 <script src="../areas.js?v=6"></script>
 <script src="../bikes.js?v=1"></script>
-<script src="../app.js?v=37"></script>
+<script src="../app.js?v=38"></script>
 </body>
 </html>
