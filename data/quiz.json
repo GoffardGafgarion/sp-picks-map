@@ -234,7 +234,8 @@
 {"url": "https://maps.app.goo.gl/izvTqvYnC8G3pN3m8", "slug": "moela", "reach": "metro"},
 {"url": "https://maps.app.goo.gl/1bEXT6QW1XJBofaQ8", "slug": "huevos-de-oro", "reach": "metro"},
 {"url": "https://maps.app.goo.gl/vxN3eSxCAE4iDKAe7", "slug": "santana-bar", "reach": "metro"},
-{"url": "https://maps.app.goo.gl/oUDojMdLwH6K3CqG9", "slug": "bardega", "reach": "city"}
+{"url": "https://maps.app.goo.gl/oUDojMdLwH6K3CqG9", "slug": "bardega", "reach": "city"},
+{"url": "https://maps.app.goo.gl/v6Mz2hjCMrXNsUy79", "slug": "pinheiros-city-market", "reach": "metro"}
 ],
 "places": [
 {"name": "Bar do Luiz Fernandes", "slug": "bar-do-luiz-fernandes", "traits": {"b": 2, "g": 2, "n": 1}, "with": ["F"], "about": "A traditional neighborhood boteco.", "reach": "city"},
@@ -349,5 +350,7 @@
 {"name": "Bardega", "slug": "bardega", "traits": {"b": 2, "f": 2, "n": 1}, "with": ["D", "F"], "hours": "Tu-Sa 18:30-01:00", "source": "https://www.baressp.com.br/bares/bardega-wine-bar", "about": "Pour your own wine: about 110 labels, by the taste or the glass.", "reach": "city"},
 {"name": "Palmeiras Trophy Room", "slug": "palmeiras-trophy-room", "traits": {"p": 2, "h": 1, "o": 2}, "with": ["F", "K"], "hours": "Mo-Fr 09:00-18:30; Sa,Su 09:00-18:00", "ticket": "R$ 90, with the stadium tour", "source": "https://www.palmeiras.com.br/sala-de-trofeus/", "about": "The club's trophies, inside Nubank Parque. It closes three hours before Palmeiras' home games.", "asked_for": true, "reach": "metro"},
 {"name": "São Paulo FC Memorial", "slug": "sao-paulo-fc-memorial", "traits": {"p": 2, "h": 1, "o": 2}, "with": ["F", "K"], "ticket": "R$ 40", "source": "https://passaportefc.com/produto/visita-ao-memorial/", "about": "The club's trophies, inside Morumbi stadium. Pick a day and time online before you go.", "asked_for": true, "reach": "metro"},
-{"name": "Corinthians Memorial", "slug": "corinthians-memorial", "traits": {"p": 2, "h": 1, "g": 1, "o": 2}, "with": ["F", "K"], "hours": "Tu-Fr 10:00-17:00; Sa,Su 10:00-16:00", "ticket": "R$ 10", "source": "https://www.meutimao.com.br/noticias-do-corinthians/523832/corinthians-leva-taca-da-copa-do-brasil-ao-memorial-do-parque-sao-jorge-veja-horarios-de-visitacao", "about": "The club's trophies and history, at its old home in Parque São Jorge.", "asked_for": true, "reach": "metro"}
+{"name": "Corinthians Memorial", "slug": "corinthians-memorial", "traits": {"p": 2, "h": 1, "g": 1, "o": 2}, "with": ["F", "K"], "hours": "Tu-Fr 10:00-17:00; Sa,Su 10:00-16:00", "ticket": "R$ 10", "source": "https://www.meutimao.com.br/noticias-do-corinthians/523832/corinthians-leva-taca-da-copa-do-brasil-ao-memorial-do-parque-sao-jorge-veja-horarios-de-visitacao", "about": "The club's trophies and history, at its old home in Parque São Jorge.", "asked_for": true, "reach": "metro"},
+{"name": "Pinheiros City Market", "slug": "pinheiros-city-market", "traits": {"s": 2, "v": 1, "c": 1}, "with": ["S", "D", "F"], "hours": "Mo-Sa 08:00-18:00", "source": "https://prefeitura.sp.gov.br/web/sesana/w/mercados-municipais-de-s%C3%A3o-paulo", "reach": "metro"},
+{"name": "José Liberatti Sports Hall", "slug": "jose-liberatti-sports-hall", "traits": {"p": 2, "n": 1, "o": 2}, "with": ["F"], "reach": "metro"}
 ]}

@@ -115,6 +115,9 @@ const FOOD=(()=>{
   };
 })();
 
+// Seafood has no drawing of its own yet, so it borrows the one of "Other".
+FOOD["Seafood"]=FOOD["Other"];
+
 // The drawing a restaurant gets, in the owner's order: with several types, the first one in this list wins.
 // It only decides the pin: the filters still find a restaurant by any of its types.
 // "*" stands for every type not named here. Between those, the first one in the data wins.
