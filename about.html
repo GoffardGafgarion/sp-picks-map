@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://map.saopauloforforeigners.com/about">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=32">
+<link rel="stylesheet" href="app.css?v=33">
 </head>
 <body class="about">
 <a class="x" href="./" aria-label="Close and go to the map">×</a>
@@ -57,7 +57,7 @@
 </main>
 <!-- data-pin: a drawing from pins.js. data-food: a restaurant type from food.js. -->
 <script src="track.js?v=1"></script>
-<script src="food.js?v=5"></script>
+<script src="food.js?v=6"></script>
 <script src="pins.js?v=10"></script>
 <script>
 for(const el of document.querySelectorAll("[data-pin]"))el.innerHTML=PINS.pin(el.dataset.pin,!("new" in el.dataset),el.dataset.food,"small" in el.dataset?30:44);
