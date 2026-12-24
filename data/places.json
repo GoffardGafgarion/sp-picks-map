@@ -59,7 +59,8 @@
    "Rice & Beans",
    "Skewers"
   ],
-  "url": "https://www.google.com/maps/place/Al+Capone+Restaurante+Bar+e+Espetaria/@-23.6271901,-46.6388721,17z/data=!4m5!3m4!1s0x94ce5af8651fbfb3:0x76e4568e6c6f8cfc!8m2!3d-23.6271901!4d-46.6388721"
+  "url": "https://www.google.com/maps/place/Al+Capone+Restaurante+Bar+e+Espetaria/@-23.6271901,-46.6388721,17z/data=!4m5!3m4!1s0x94ce5af8651fbfb3:0x76e4568e6c6f8cfc!8m2!3d-23.6271901!4d-46.6388721",
+  "bar_level": 1
  },
  {
   "name": "Al Kabir",
@@ -212,7 +213,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Ao+Chopp+do+Gonzaga+%28Santos%29/@-23.9660134,-46.3329029,17z/data=!4m5!3m4!1s0x94ce03055b361dd1:0xc309d9e7c9b24c21!8m2!3d-23.9660134!4d-46.3329029"
+  "url": "https://www.google.com/maps/place/Ao+Chopp+do+Gonzaga+%28Santos%29/@-23.9660134,-46.3329029,17z/data=!4m5!3m4!1s0x94ce03055b361dd1:0xc309d9e7c9b24c21!8m2!3d-23.9660134!4d-46.3329029",
+  "bar_level": 2
  },
  {
   "name": "Arturito",
@@ -381,7 +383,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Bar+Centen%C3%A1rio+do+Bel%C3%A9m/@-23.5445041,-46.5858533,17z/data=!4m5!3m4!1s0x94ce5f0069142c09:0xa1d7844f4cbb2993!8m2!3d-23.5445041!4d-46.5858533"
+  "url": "https://www.google.com/maps/place/Bar+Centen%C3%A1rio+do+Bel%C3%A9m/@-23.5445041,-46.5858533,17z/data=!4m5!3m4!1s0x94ce5f0069142c09:0xa1d7844f4cbb2993!8m2!3d-23.5445041!4d-46.5858533",
+  "bar_level": 1
  },
  {
   "name": "Bar do Luiz Fernandes",
@@ -404,7 +407,8 @@
    "Snacks",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Bar+do+Luiz+Fernandes/@-23.4881534,-46.6329154,17z/data=!4m5!3m4!1s0x94cef7b5207fa1db:0x62f3b3de0bdb0ea6!8m2!3d-23.4881534!4d-46.6329154"
+  "url": "https://www.google.com/maps/place/Bar+do+Luiz+Fernandes/@-23.4881534,-46.6329154,17z/data=!4m5!3m4!1s0x94cef7b5207fa1db:0x62f3b3de0bdb0ea6!8m2!3d-23.4881534!4d-46.6329154",
+  "bar_level": 2
  },
  {
   "name": "Bar do Pescador",
@@ -424,7 +428,8 @@
    "Sides",
    "Fish"
   ],
-  "url": "https://maps.app.goo.gl/W9pTTUPhp7hKBQMM7"
+  "url": "https://maps.app.goo.gl/W9pTTUPhp7hKBQMM7",
+  "bar_level": 2
  },
  {
   "name": "Bar e Lanches Luxo Bogotá",
@@ -446,7 +451,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Bar+e+Lanches+Luxo+Bogot%C3%A1/@-23.5487312,-46.6374235,17z/data=!4m5!3m4!1s0x94ce58534faf117f:0x8cd7cccc9249c239!8m2!3d-23.5487312!4d-46.6374235"
+  "url": "https://www.google.com/maps/place/Bar+e+Lanches+Luxo+Bogot%C3%A1/@-23.5487312,-46.6374235,17z/data=!4m5!3m4!1s0x94ce58534faf117f:0x8cd7cccc9249c239!8m2!3d-23.5487312!4d-46.6374235",
+  "bar_level": 1
  },
  {
   "name": "Bar e Lanches Tostão",
@@ -466,7 +472,8 @@
    "Skewers",
    "Meat"
   ],
-  "url": "https://www.google.com/maps/place/Bar+e+Lanches+Tost%C3%A3o/@-23.5540264,-46.6037147,17z/data=!4m5!3m4!1s0x94ce5939cda5f357:0xf50946a4a85669dd!8m2!3d-23.5540264!4d-46.6037147"
+  "url": "https://www.google.com/maps/place/Bar+e+Lanches+Tost%C3%A3o/@-23.5540264,-46.6037147,17z/data=!4m5!3m4!1s0x94ce5939cda5f357:0xf50946a4a85669dd!8m2!3d-23.5540264!4d-46.6037147",
+  "bar_level": 1
  },
  {
   "name": "Bar e Lanches Valquiria",
@@ -488,7 +495,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Bar+e+Lanches+Valquiria/@-23.5523364,-46.6029603,17z/data=!4m5!3m4!1s0x94ce5939e286aeb1:0xd7aed90f4f6bff1d!8m2!3d-23.5523364!4d-46.6029603"
+  "url": "https://www.google.com/maps/place/Bar+e+Lanches+Valquiria/@-23.5523364,-46.6029603,17z/data=!4m5!3m4!1s0x94ce5939e286aeb1:0xd7aed90f4f6bff1d!8m2!3d-23.5523364!4d-46.6029603",
+  "bar_level": 1
  },
  {
   "name": "Barbacoa",
@@ -569,7 +577,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Barouche/@-23.5543959,-46.69039,17z/data=!4m5!3m4!1s0x94ce5711db49bb49:0xe1f8e3a48efecfc0!8m2!3d-23.5543959!4d-46.69039"
+  "url": "https://www.google.com/maps/place/Barouche/@-23.5543959,-46.69039,17z/data=!4m5!3m4!1s0x94ce5711db49bb49:0xe1f8e3a48efecfc0!8m2!3d-23.5543959!4d-46.69039",
+  "bar_level": 3
  },
  {
   "name": "Barraca do Zé",
@@ -803,7 +812,8 @@
    "Sides",
    "Snacks"
   ],
-  "url": "https://www.google.com/maps/place/Boteco+Boa+Pra%C3%A7a/@-23.584154,-46.6830076,17z/data=!4m5!3m4!1s0x94ce5742787e8695:0xef27c12fd2298c5c!8m2!3d-23.584154!4d-46.6830076"
+  "url": "https://www.google.com/maps/place/Boteco+Boa+Pra%C3%A7a/@-23.584154,-46.6830076,17z/data=!4m5!3m4!1s0x94ce5742787e8695:0xef27c12fd2298c5c!8m2!3d-23.584154!4d-46.6830076",
+  "bar_level": 2
  },
  {
   "name": "Boteco Garotinha Pamplona",
@@ -823,7 +833,8 @@
    "Brazilian"
   ],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Boteco+Garotinha+Pamplona/@-23.5590816,-46.6518906,17z/data=!4m5!3m4!1s0x94ce59c56b742983:0x72ce42bca446834a!8m2!3d-23.5590816!4d-46.6518906"
+  "url": "https://www.google.com/maps/place/Boteco+Garotinha+Pamplona/@-23.5590816,-46.6518906,17z/data=!4m5!3m4!1s0x94ce59c56b742983:0x72ce42bca446834a!8m2!3d-23.5590816!4d-46.6518906",
+  "bar_level": 1
  },
  {
   "name": "Boteco Ouro Verde",
@@ -846,7 +857,8 @@
    "Sides",
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Boteco+Ouro+Verde/@-23.5654962,-46.5888376,17z/data=!4m5!3m4!1s0x94ce5fd29239f6c3:0x44b832f8c3b70dcc!8m2!3d-23.5654962!4d-46.5888376"
+  "url": "https://www.google.com/maps/place/Boteco+Ouro+Verde/@-23.5654962,-46.5888376,17z/data=!4m5!3m4!1s0x94ce5fd29239f6c3:0x44b832f8c3b70dcc!8m2!3d-23.5654962!4d-46.5888376",
+  "bar_level": 2
  },
  {
   "name": "Boteco Rainha",
@@ -866,7 +878,8 @@
    "Sides",
    "Snacks"
   ],
-  "url": "https://maps.app.goo.gl/PsvsdPv9ufZ6QQFeA"
+  "url": "https://maps.app.goo.gl/PsvsdPv9ufZ6QQFeA",
+  "bar_level": 2
  },
  {
   "name": "Braz Elettrica (Augusta)",
@@ -1219,7 +1232,8 @@
   "dishes": [
    "Coffee"
   ],
-  "url": "https://www.google.com/maps/place/Caf%C3%A9+Creme/@-23.5663677,-46.6508956,17z/data=!4m5!3m4!1s0x94ce59b884a317eb:0x99632f834c7b4a6a!8m2!3d-23.5663677!4d-46.6508956"
+  "url": "https://www.google.com/maps/place/Caf%C3%A9+Creme/@-23.5663677,-46.6508956,17z/data=!4m5!3m4!1s0x94ce59b884a317eb:0x99632f834c7b4a6a!8m2!3d-23.5663677!4d-46.6508956",
+  "bar_level": 2
  },
  {
   "name": "Café Donuts",
@@ -1262,7 +1276,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Cal%C3%A7ad%C3%A3o+de+Ouro/@-23.5692008,-46.6494325,17z/data=!4m5!3m4!1s0x94ce595b7831c8d7:0x9eeacd9eb7f596ae!8m2!3d-23.5692008!4d-46.6494325"
+  "url": "https://www.google.com/maps/place/Cal%C3%A7ad%C3%A3o+de+Ouro/@-23.5692008,-46.6494325,17z/data=!4m5!3m4!1s0x94ce595b7831c8d7:0x9eeacd9eb7f596ae!8m2!3d-23.5692008!4d-46.6494325",
+  "bar_level": 1
  },
  {
   "name": "Calle 54",
@@ -1522,7 +1537,8 @@
    "Rice & Beans",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Charme+da+Paulista/@-23.5622986,-46.6559092,17z/data=!4m5!3m4!1s0x94ce59c933b0fd85:0xbdc73e87bd3dbbcb!8m2!3d-23.5622986!4d-46.6559092"
+  "url": "https://www.google.com/maps/place/Charme+da+Paulista/@-23.5622986,-46.6559092,17z/data=!4m5!3m4!1s0x94ce59c933b0fd85:0xbdc73e87bd3dbbcb!8m2!3d-23.5622986!4d-46.6559092",
+  "bar_level": 1
  },
  {
   "name": "Chimi Choripanes",
@@ -1586,7 +1602,8 @@
    "Brazilian"
   ],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Choperia+do+Lugui+%28Bela+Vista%29/@-23.5640272,-46.6489373,17z/data=!4m5!3m4!1s0x94ce5973979b5155:0x73e2ed85b8b17caa!8m2!3d-23.5640272!4d-46.6489373"
+  "url": "https://www.google.com/maps/place/Choperia+do+Lugui+%28Bela+Vista%29/@-23.5640272,-46.6489373,17z/data=!4m5!3m4!1s0x94ce5973979b5155:0x73e2ed85b8b17caa!8m2!3d-23.5640272!4d-46.6489373",
+  "bar_level": 1
  },
  {
   "name": "Choperia Terraço (São Vicente)",
@@ -1610,7 +1627,8 @@
    "Meat",
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Choperia+Terra%C3%A7o+%28S%C3%A3o+Vicente%29/@-23.979139,-46.3688403,17z/data=!4m5!3m4!1s0x94ce1cd1b6fc7101:0x110ca2e19dee6e3e!8m2!3d-23.979139!4d-46.3688403"
+  "url": "https://www.google.com/maps/place/Choperia+Terra%C3%A7o+%28S%C3%A3o+Vicente%29/@-23.979139,-46.3688403,17z/data=!4m5!3m4!1s0x94ce1cd1b6fc7101:0x110ca2e19dee6e3e!8m2!3d-23.979139!4d-46.3688403",
+  "bar_level": 2
  },
  {
   "name": "Churrascaria O Costelão (Santos)",
@@ -1731,7 +1749,8 @@
   "review": "I've been here thrice, always eating plentiful and with great quality, both individual plates and big portions to share. The place is great, although the wait for the plates may be longer than usual. I especially recommend the rolled pork belly, superb taste. Expect a higher price in comparison to similar restaurants, as the neighbourhood has higher prices overall.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian",
@@ -1742,7 +1761,8 @@
    "Meat",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Consulado+Mineiro/@-23.5657457,-46.6535478,17z/data=!4m5!3m4!1s0x94ce576bc641853f:0x2a6c5c3ba37c4472!8m2!3d-23.5657457!4d-46.6535478"
+  "url": "https://www.google.com/maps/place/Consulado+Mineiro/@-23.5657457,-46.6535478,17z/data=!4m5!3m4!1s0x94ce576bc641853f:0x2a6c5c3ba37c4472!8m2!3d-23.5657457!4d-46.6535478",
+  "bar_level": 2
  },
  {
   "name": "Cora Restaurante",
@@ -2644,7 +2664,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Flor+da+Ceci/@-23.6282104,-46.6465927,17z/data=!4m5!3m4!1s0x94ce5a5f53c98a25:0xd36f4e75b82d7714!8m2!3d-23.6282104!4d-46.6465927"
+  "url": "https://www.google.com/maps/place/Flor+da+Ceci/@-23.6282104,-46.6465927,17z/data=!4m5!3m4!1s0x94ce5a5f53c98a25:0xd36f4e75b82d7714!8m2!3d-23.6282104!4d-46.6465927",
+  "bar_level": 1
  },
  {
   "name": "Fogo de Chão (Jardins)",
@@ -2701,8 +2722,7 @@
   "review": "I have only tried pastrami once before in the sister restaurant Holy Burger, in the form of a coxinha that resembles Fôrno's. The coxinha itself was as superb as my previous one. Now the main plate - a pastrami half sandwich was not even near my expectation - it was kinda bland on flavour and lacked any punch. I also had a canned pudding, which was as great as Holy Burger's as well. The place is nice, but the music was too loud and it was often hard to hear my GF speaking. The service was ok.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants",
-   "Bars"
+   "Restaurants"
   ],
   "cuisine": [
    "Burger"
@@ -2840,7 +2860,8 @@
    "Burger",
    "Sides"
   ],
-  "url": "https://maps.app.goo.gl/n31wNPg3QyL5P9Tj8"
+  "url": "https://maps.app.goo.gl/n31wNPg3QyL5P9Tj8",
+  "bar_level": 2
  },
  {
   "name": "Grill da Mooca",
@@ -3169,7 +3190,8 @@
    "Skewers",
    "Noodles"
   ],
-  "url": "https://www.google.com/maps/place/Izakaya+Cocoro/@-23.5733862,-46.6449418,17z/data=!4m5!3m4!1s0x94ce5942d467e955:0xd3d66a5e438d10e5!8m2!3d-23.5733862!4d-46.6449418"
+  "url": "https://www.google.com/maps/place/Izakaya+Cocoro/@-23.5733862,-46.6449418,17z/data=!4m5!3m4!1s0x94ce5942d467e955:0xd3d66a5e438d10e5!8m2!3d-23.5733862!4d-46.6449418",
+  "bar_level": 2
  },
  {
   "name": "Izakaya Issa",
@@ -3192,7 +3214,8 @@
    "Sides",
    "Skewers"
   ],
-  "url": "https://www.google.com/maps/place/Izakaya+Issa/@-23.55821,-46.6360931,17z/data=!4m5!3m4!1s0x94ce59a61d4141e5:0x4e15fa1c2d20835e!8m2!3d-23.55821!4d-46.6360931"
+  "url": "https://www.google.com/maps/place/Izakaya+Issa/@-23.55821,-46.6360931,17z/data=!4m5!3m4!1s0x94ce59a61d4141e5:0x4e15fa1c2d20835e!8m2!3d-23.55821!4d-46.6360931",
+  "bar_level": 2
  },
  {
   "name": "Izakaya Matsu",
@@ -3215,7 +3238,8 @@
    "Sides",
    "Skewers"
   ],
-  "url": "https://www.google.com/maps/place/Izakaya+Matsu/@-23.566374,-46.689812,17z/data=!4m5!3m4!1s0x94ce579ff5deb6a9:0xae534499a84e479b!8m2!3d-23.566374!4d-46.689812"
+  "url": "https://www.google.com/maps/place/Izakaya+Matsu/@-23.566374,-46.689812,17z/data=!4m5!3m4!1s0x94ce579ff5deb6a9:0xae534499a84e479b!8m2!3d-23.566374!4d-46.689812",
+  "bar_level": 2
  },
  {
   "name": "Izakaya Omoide Sakaba",
@@ -3238,7 +3262,8 @@
    "Sides",
    "Skewers"
   ],
-  "url": "https://www.google.com/maps/place/Izakaya+Omoide+Sakaba/@-23.6038503,-46.6430151,17z/data=!4m5!3m4!1s0x94ce5a398c0a7b1b:0x6f36236cd10cdc6d!8m2!3d-23.6038503!4d-46.6430151"
+  "url": "https://www.google.com/maps/place/Izakaya+Omoide+Sakaba/@-23.6038503,-46.6430151,17z/data=!4m5!3m4!1s0x94ce5a398c0a7b1b:0x6f36236cd10cdc6d!8m2!3d-23.6038503!4d-46.6430151",
+  "bar_level": 1
  },
  {
   "name": "Izakaya Toki",
@@ -3261,7 +3286,8 @@
    "Sides",
    "Skewers"
   ],
-  "url": "https://www.google.com/maps/place/Izakaya+Toki/@-23.5620996,-46.6812382,17z/data=!4m5!3m4!1s0x94ce579d2143f271:0x22665152bb14ffca!8m2!3d-23.5620996!4d-46.6812382"
+  "url": "https://www.google.com/maps/place/Izakaya+Toki/@-23.5620996,-46.6812382,17z/data=!4m5!3m4!1s0x94ce579d2143f271:0x22665152bb14ffca!8m2!3d-23.5620996!4d-46.6812382",
+  "bar_level": 2
  },
  {
   "name": "Jaffa",
@@ -3519,7 +3545,8 @@
    "Sides",
    "Skewers"
   ],
-  "url": "https://www.google.com/maps/place/Kakurega+Izakaya/@-23.5686529,-46.6492079,17z/data=!4m5!3m4!1s0x94ce591a52ea5bb5:0xd63d3b9eb785b7d9!8m2!3d-23.5686529!4d-46.6492079"
+  "url": "https://www.google.com/maps/place/Kakurega+Izakaya/@-23.5686529,-46.6492079,17z/data=!4m5!3m4!1s0x94ce591a52ea5bb5:0xd63d3b9eb785b7d9!8m2!3d-23.5686529!4d-46.6492079",
+  "bar_level": 2
  },
  {
   "name": "Kazu",
@@ -3603,7 +3630,8 @@
    "Sides",
    "Snacks"
   ],
-  "url": "https://www.google.com/maps/place/Koya88/@-23.5403272,-46.6495352,17z/data=!4m5!3m4!1s0x94ce577112f79ac1:0x4ecdbfb06967ddcb!8m2!3d-23.5403272!4d-46.6495352"
+  "url": "https://www.google.com/maps/place/Koya88/@-23.5403272,-46.6495352,17z/data=!4m5!3m4!1s0x94ce577112f79ac1:0x4ecdbfb06967ddcb!8m2!3d-23.5403272!4d-46.6495352",
+  "bar_level": 2
  },
  {
   "name": "Krapook Khao",
@@ -3647,7 +3675,8 @@
    "Sides",
    "Skewers"
   ],
-  "url": "https://www.google.com/maps/place/Kuromoon/@-23.5727411,-46.6495486,17z/data=!4m5!3m4!1s0x94ce59074e06905d:0xa7d8fc8fdf4189b8!8m2!3d-23.5727411!4d-46.6495486"
+  "url": "https://www.google.com/maps/place/Kuromoon/@-23.5727411,-46.6495486,17z/data=!4m5!3m4!1s0x94ce59074e06905d:0xa7d8fc8fdf4189b8!8m2!3d-23.5727411!4d-46.6495486",
+  "bar_level": 3
  },
  {
   "name": "La Boulange - A Padoca Francesa",
@@ -3839,7 +3868,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://maps.app.goo.gl/MdDmYr6aSRsR4mn6A"
+  "url": "https://maps.app.goo.gl/MdDmYr6aSRsR4mn6A",
+  "bar_level": 1
  },
  {
   "name": "Laxmi",
@@ -4223,7 +4253,8 @@
    "Brazilian"
   ],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Mocot%C3%B3+-+Bar+e+Restaurante/@-23.4867547,-46.5816487,17z/data=!4m5!3m4!1s0x94cef5f0d13f4bc9:0xcbf483956fa14303!8m2!3d-23.4867547!4d-46.5816487"
+  "url": "https://www.google.com/maps/place/Mocot%C3%B3+-+Bar+e+Restaurante/@-23.4867547,-46.5816487,17z/data=!4m5!3m4!1s0x94cef5f0d13f4bc9:0xcbf483956fa14303!8m2!3d-23.4867547!4d-46.5816487",
+  "bar_level": 2
  },
  {
   "name": "MOMA (Pinheiros)",
@@ -4300,7 +4331,8 @@
   "review": "Great Argentinian restaurant. From the decoration to the waiters (all with porteño accent), the place breathes Argentinian culture. We ordered empanadas and choripan, all very good. We posted a photo with their # and earned an alfajor, which was also great. Will definitely come back.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Argentinian"
@@ -4308,7 +4340,8 @@
   "dishes": [
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Moocaires/@-23.558182,-46.5906609,17z/data=!4m5!3m4!1s0x94ce5eb3a1a1849f:0x3d5cab170547a8ed!8m2!3d-23.558182!4d-46.5906609"
+  "url": "https://www.google.com/maps/place/Moocaires/@-23.558182,-46.5906609,17z/data=!4m5!3m4!1s0x94ce5eb3a1a1849f:0x3d5cab170547a8ed!8m2!3d-23.558182!4d-46.5906609",
+  "bar_level": 2
  },
  {
   "name": "Moscatel Osteria",
@@ -4801,7 +4834,8 @@
    "Snacks",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Pateo+Sabor+Paulista/@-23.5655219,-46.6553034,17z/data=!4m5!3m4!1s0x94ce59c61ad83867:0x8ae5dba45eda6fe3!8m2!3d-23.5655219!4d-46.6553034"
+  "url": "https://www.google.com/maps/place/Pateo+Sabor+Paulista/@-23.5655219,-46.6553034,17z/data=!4m5!3m4!1s0x94ce59c61ad83867:0x8ae5dba45eda6fe3!8m2!3d-23.5655219!4d-46.6553034",
+  "bar_level": 2
  },
  {
   "name": "Paulista Burger",
@@ -4905,7 +4939,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Petite/@-23.5625003,-46.6556902,17z/data=!4m6!3m5!1s0x94ce59c92e4f2563:0x869956d148b4424a!8m2!3d-23.5625003!4d-46.6556902!16s%2Fg%2F1tfff9sd"
+  "url": "https://www.google.com/maps/place/Petite/@-23.5625003,-46.6556902,17z/data=!4m6!3m5!1s0x94ce59c92e4f2563:0x869956d148b4424a!8m2!3d-23.5625003!4d-46.6556902!16s%2Fg%2F1tfff9sd",
+  "bar_level": 1
  },
  {
   "name": "Phoviet",
@@ -5073,7 +5108,8 @@
    "Rice & Beans",
    "Snacks"
   ],
-  "url": "https://www.google.com/maps/place/Point+Itaja%C3%AD/@-23.5521207,-46.6029658,17z/data=!4m5!3m4!1s0x94ce5968e0d23547:0x1481c3eb544ae362!8m2!3d-23.5521207!4d-46.6029658"
+  "url": "https://www.google.com/maps/place/Point+Itaja%C3%AD/@-23.5521207,-46.6029658,17z/data=!4m5!3m4!1s0x94ce5968e0d23547:0x1481c3eb544ae362!8m2!3d-23.5521207!4d-46.6029658",
+  "bar_level": 1
  },
  {
   "name": "Pop Vegan Food",
@@ -5159,7 +5195,8 @@
    "Snacks",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Prainha+Paulista/@-23.5666313,-46.6510274,17z/data=!4m5!3m4!1s0x94ce59c7629097ab:0x47c9e7728772d877!8m2!3d-23.5666313!4d-46.6510274"
+  "url": "https://www.google.com/maps/place/Prainha+Paulista/@-23.5666313,-46.6510274,17z/data=!4m5!3m4!1s0x94ce59c7629097ab:0x47c9e7728772d877!8m2!3d-23.5666313!4d-46.6510274",
+  "bar_level": 2
  },
  {
   "name": "Prato Grego",
@@ -5212,7 +5249,8 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian",
@@ -5221,7 +5259,8 @@
   "dishes": [
    "Meat"
   ],
-  "url": "https://maps.app.goo.gl/9jdZZeaJCfDj8KTG7"
+  "url": "https://maps.app.goo.gl/9jdZZeaJCfDj8KTG7",
+  "bar_level": 2
  },
  {
   "name": "Ramen K",
@@ -5446,7 +5485,8 @@
   "dishes": [
    "Snacks"
   ],
-  "url": "https://www.google.com/maps/place/Round+2/@-23.5540979,-46.6042574,17z/data=!4m5!3m4!1s0x94ce59c711b88e61:0xd4abfa46c930b91c!8m2!3d-23.5540979!4d-46.6042574"
+  "url": "https://www.google.com/maps/place/Round+2/@-23.5540979,-46.6042574,17z/data=!4m5!3m4!1s0x94ce59c711b88e61:0xd4abfa46c930b91c!8m2!3d-23.5540979!4d-46.6042574",
+  "bar_level": 2
  },
  {
   "name": "Salam Esfiharia e Pizzaria (Santos)",
@@ -5512,7 +5552,8 @@
    "Meat",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Sancho+Bar+y+Tapas/@-23.5561793,-46.6580218,17z/data=!4m5!3m4!1s0x94ce58332c53a8e1:0xce431aebfe223dd2!8m2!3d-23.5561793!4d-46.6580218"
+  "url": "https://www.google.com/maps/place/Sancho+Bar+y+Tapas/@-23.5561793,-46.6580218,17z/data=!4m5!3m4!1s0x94ce58332c53a8e1:0xce431aebfe223dd2!8m2!3d-23.5561793!4d-46.6580218",
+  "bar_level": 2
  },
  {
   "name": "Santo Grão - Morumbi",
@@ -5675,7 +5716,8 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Mexican"
@@ -5684,7 +5726,8 @@
    "Arepas",
    "Tacos"
   ],
-  "url": "https://maps.app.goo.gl/os5Bom1cmBZkpimi8"
+  "url": "https://maps.app.goo.gl/os5Bom1cmBZkpimi8",
+  "bar_level": 2
  },
  {
   "name": "Sorveteria do Centro",
@@ -5722,7 +5765,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/bsfyakoDGNs3uAPg9"
+  "url": "https://maps.app.goo.gl/bsfyakoDGNs3uAPg9",
+  "bar_level": 2
  },
  {
   "name": "Spot",
@@ -5828,7 +5872,8 @@
    "Noodles",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Tan+Tan/@-23.5651726,-46.6852132,17z/data=!4m5!3m4!1s0x94ce579e07d63c93:0xb5c600192fb9a48a!8m2!3d-23.5651726!4d-46.6852132"
+  "url": "https://www.google.com/maps/place/Tan+Tan/@-23.5651726,-46.6852132,17z/data=!4m5!3m4!1s0x94ce579e07d63c93:0xb5c600192fb9a48a!8m2!3d-23.5651726!4d-46.6852132",
+  "bar_level": 3
  },
  {
   "name": "Tandoor",
@@ -5938,7 +5983,8 @@
    "Skewers",
    "Snacks"
   ],
-  "url": "https://maps.app.goo.gl/wLiJFbqWPzvexKC88"
+  "url": "https://maps.app.goo.gl/wLiJFbqWPzvexKC88",
+  "bar_level": 2
  },
  {
   "name": "Tendall",
@@ -6190,7 +6236,8 @@
   "dishes": [
    "Snacks"
   ],
-  "url": "https://maps.app.goo.gl/qLnLFWTmq6N9xhC7A"
+  "url": "https://maps.app.goo.gl/qLnLFWTmq6N9xhC7A",
+  "bar_level": 3
  },
  {
   "name": "Ventana Steak Pasta & Burger",
@@ -8025,7 +8072,8 @@
   "review": "",
   "category": "Restaurants",
   "categories": [
-   "Restaurants"
+   "Restaurants",
+   "Bars"
   ],
   "cuisine": [
    "Brazilian"
@@ -8033,7 +8081,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://www.google.com/maps/place/Princesinha+da+Jurubatuba/@-23.6187935,-46.6963006,17z/data=!4m6!3m5!1s0x94ce51288ac78e75:0x2cf7633a1f340dfa!8m2!3d-23.6187935!4d-46.6963006!16s%2Fg%2F11vq9pc972"
+  "url": "https://www.google.com/maps/place/Princesinha+da+Jurubatuba/@-23.6187935,-46.6963006,17z/data=!4m6!3m5!1s0x94ce51288ac78e75:0x2cf7633a1f340dfa!8m2!3d-23.6187935!4d-46.6963006!16s%2Fg%2F11vq9pc972",
+  "bar_level": 1
  },
  {
   "name": "Restaurante e Churrascaria ponte estaiada",
@@ -8579,7 +8628,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/tZ3dSKbKiy4dLZwS9"
+  "url": "https://maps.app.goo.gl/tZ3dSKbKiy4dLZwS9",
+  "bar_level": 3
  },
  {
   "name": "Barbarosa",
@@ -8596,7 +8646,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/z7Zou1m5eYqqbAeA8"
+  "url": "https://maps.app.goo.gl/z7Zou1m5eYqqbAeA8",
+  "bar_level": 3
  },
  {
   "name": "Ephigenia",
@@ -8613,7 +8664,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/wmGui6btkJ1pMab58"
+  "url": "https://maps.app.goo.gl/wmGui6btkJ1pMab58",
+  "bar_level": 3
  },
  {
   "name": "Santos",
@@ -9324,7 +9376,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/izvTqvYnC8G3pN3m8"
+  "url": "https://maps.app.goo.gl/izvTqvYnC8G3pN3m8",
+  "bar_level": 1
  },
  {
   "name": "Huevos de Oro",
@@ -9346,7 +9399,8 @@
   "dishes": [
    "Sides"
   ],
-  "url": "https://maps.app.goo.gl/1bEXT6QW1XJBofaQ8"
+  "url": "https://maps.app.goo.gl/1bEXT6QW1XJBofaQ8",
+  "bar_level": 3
  },
  {
   "name": "The Garden",
@@ -9363,7 +9417,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/9JqQQ3qsnZtB4vyZ8"
+  "url": "https://maps.app.goo.gl/9JqQQ3qsnZtB4vyZ8",
+  "bar_level": 1
  },
  {
   "name": "Guilhotina Bar",
@@ -9380,7 +9435,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/ETMMS5qQvyYKpRzf6"
+  "url": "https://maps.app.goo.gl/ETMMS5qQvyYKpRzf6",
+  "bar_level": 3
  },
  {
   "name": "Santana Bar",
@@ -9397,7 +9453,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/vxN3eSxCAE4iDKAe7"
+  "url": "https://maps.app.goo.gl/vxN3eSxCAE4iDKAe7",
+  "bar_level": 2
  },
  {
   "name": "Bardega",
@@ -9414,7 +9471,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/oUDojMdLwH6K3CqG9"
+  "url": "https://maps.app.goo.gl/oUDojMdLwH6K3CqG9",
+  "bar_level": 3
  },
  {
   "name": "Palmeiras Trophy Room",
