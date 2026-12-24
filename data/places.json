@@ -9792,5 +9792,22 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/gYtcGbomNohzq5yb6"
+ },
+ {
+  "name": "SESC Pompéia",
+  "address": "Rua Clélia, 93 - Pompéia, São Paulo - SP, 05042-000",
+  "lat": -23.5261111,
+  "lng": -46.6833333,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "SESC is a NPO for trade workers. They offer culture, community, food, sports, events, etc. at very affordable prices. Their space in Pompéia is an architecture gem by Lina Bo Bardi mixing concrete brutalism with a series of restored warehouses. You don't need to be associated to use some of their facilities, while visiting is totally free.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/Dr3S5xXWJsXN2jK5A"
  }
 ]
