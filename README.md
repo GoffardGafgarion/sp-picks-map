@@ -28,4 +28,4 @@ Restaurants share one until they get their own.
 
 `googleca31f91fe1210426.html` proves to Google Search Console that the owner controls this address. Never delete it.
 
-`data/roads.bin` holds the streets behind the "X km from you" on the lists (by car, worked out in the browser by `routes.js`). It rarely needs an update: run `python3 tools/build_roads.py` after adding a place outside the city, or now and then for new streets, and raise its `?v=` in `app.js`.
+`data/roads.bin` holds the streets behind "X km from you" on the lists and in the pop-ups (by car, worked out in the browser by `routes.js`). It rarely needs an update: run `python3 tools/build_roads.py` after adding a place outside the city, or now and then for new streets, and raise its `?v=` in `app.js`.
