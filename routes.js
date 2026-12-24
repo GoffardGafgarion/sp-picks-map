@@ -28,17 +28,18 @@ function read(buffer){
   for(let k=0;k<n;k++)first[k+1]+=first[k];
   const next=first.slice();
   from.forEach((f,e)=>{const at=next[f]++;end[at]=to[e];len[at]=metres[e];cost[at]=metres[e]*3.6/SPEED[kind[e]]+(ways[to[e]].length>2?CROSSING:0)});
-  return {n,lat,lng,door,first,end,len,cost};
+  const rows=new Map();   // the nodes where a trip can start or end, by latitude
+  for(let k=0;k<n;k++)if(door[k]){const r=Math.floor(lat[k]*100);if(!rows.has(r))rows.set(r,[]);rows.get(r).push(k)}
+  return {n,lat,lng,rows,first,end,len,cost};
 }
 
 // The streets next to a point: the nearest node, and the others almost as close.
 function near(g,p){
-  const kx=111320*Math.cos(p.lat*Math.PI/180),ky=110700,all=[];
+  const kx=111320*Math.cos(p.lat*Math.PI/180),ky=110700,all=[],row=Math.floor(p.lat*100);
   let best=FAR;
-  for(let k=0;k<g.n;k++){
-    if(!g.door[k])continue;
-    const y=(g.lat[k]-p.lat)*ky;if(y>best+60||y<-best-60)continue;
-    const d=Math.hypot(y,(g.lng[k]-p.lng)*kx);
+  // Rows of 0.01 degrees (about 1.1 km), from the point's own outwards.
+  for(let away=0;away<2||(away-1)*ky/100<best+60;away++)for(const r of away?[row-away,row+away]:[row])for(const k of g.rows.get(r)||[]){
+    const d=Math.hypot((g.lat[k]-p.lat)*ky,(g.lng[k]-p.lng)*kx);
     if(d<best+60){all.push([k,d]);if(d<best)best=d}
   }
   return all.filter(a=>a[1]<best+60).sort((a,b)=>a[1]-b[1]).slice(0,8);

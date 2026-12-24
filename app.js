@@ -163,6 +163,7 @@
     if(search.stay){
       const el=document.createElement("div");el.className="stay";
       stayMarker=new maplibregl.Marker({element:el}).setLngLat([search.stay.lng,search.stay.lat]).addTo(map);
+      byCar();   // ready by the time a pop-up opens
     }
     paintBar();
     if(move)frame();
@@ -226,7 +227,7 @@
     box.innerHTML=`<h2>${esc(p.name)}</h2>
       <p><span class="badge ${p.visited?"went":"want"}">${p.visited?"I went":"Not visited yet"}</span>${p.rating?`${p.visited?"":"Expected "}<span role="img" aria-label="${p.rating} of 5 stars">${"★".repeat(p.rating)}${"☆".repeat(5-p.rating)}</span>`:""}</p>
       <p class="dim">${esc([p.categories.join(", "),(p.cuisine||[]).join(", ")].filter(Boolean).join(" · "))}<br>${esc(price)}</p>
-      ${search.stay?`<p>${dist(km(search.stay,p))} from your stay <span class="dim">(straight line)</span></p>`:""}
+      ${search.stay?`<p class="far" hidden></p>`:""}
       ${p.review?`<p class="take">${esc(p.review)}</p><button type="button" class="more" hidden>Read more</button>`:""}
       <div class="acts">${links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener"${t===MAPS?` class="to-maps" title="${t}" aria-label="${t}"><svg aria-hidden="true"><use href="#directions"/></svg>`:`>${t}`}</a>`).join("")}</div>`;
     popup=new maplibregl.Popup({anchor:"bottom",offset:popupGap(p),maxWidth:`${Math.min(320,innerWidth-24)}px`}).setLngLat([p.lng,p.lat]).setDOMContent(box).addTo(map);
@@ -241,6 +242,8 @@
       more.addEventListener("click",()=>{take.classList.add("all");more.remove();keepInView()});
     }
     keepInView();
+    const far=box.querySelector(".far");
+    if(far)byCar().ready.then(km=>{far.textContent=fromYou(p,km);far.hidden=!far.textContent;if(popup===mine&&!far.hidden)keepInView()}).catch(()=>{});
   }
   // Slide the map just enough that the whole pop-up fits under the search bar.
   function keepInView(){
@@ -295,25 +298,37 @@
     const {x,y}=map.project([p.lng,p.lat]),{clientWidth:w,clientHeight:h}=map.getContainer();
     if(x<0||x>w||y<0||y>h)map.jumpTo({center:[p.lng,p.lat]});
   }
-  // On a list, the address line ends with how far the place is by car, once the visitor has said where they stay.
-  // routes.js works it out on their device. If it can't, the list just has no distances.
+  // Kilometres by car from the visitor's stay to each place, worked out by routes.js on their device. A place it can't
+  // reach, or all of them if it fails, is missing from the answer, and no distance shows.
+  let trip=null;
+  function byCar(){
+    const {lat,lng}=search.stay,key=lat+","+lng;
+    if(trip?.key!==key){
+      trip?.stop();
+      const mine=trip={key,km:null,stop(){}};
+      mine.ready=new Promise(ok=>{
+        const worker=new Worker(ROOT+"routes.js?v=2"),end=list=>{worker.terminate();mine.km=new Map(places.map((p,i)=>[p,list?.[i]??null]));ok(mine.km)};
+        mine.stop=()=>worker.terminate();
+        worker.onmessage=e=>end(e.data);worker.onerror=()=>end(null);
+        worker.postMessage({roads:ROOT+"data/roads.bin?v=1",stay:{lat,lng},places:places.map(p=>({lat:p.lat,lng:p.lng}))});
+      });
+      mine.ready.catch(()=>{});   // a browser without workers
+    }
+    return trip;
+  }
+  const fromYou=(p,km)=>km?.get(p)!=null?`${dist(km.get(p))} from you`:"";
+  // On a list, the address line ends with it.
   function showDistances(){
-    const here=places.filter(p=>listed.has(p.url)),spot=p=>({lat:p.lat,lng:p.lng});
-    let worker;
-    try{worker=new Worker(ROOT+"routes.js?v=1")}catch{return}
-    worker.onmessage=e=>{
-      worker.terminate();
-      e.data?.forEach((d,i)=>{
-        if(d===null)return;
-        const li=listed.get(here[i].url).closest("li");
+    byCar().ready.then(km=>{
+      for(const p of places){
+        const text=fromYou(p,km),li=text&&listed.get(p.url)?.closest("li");
+        if(!li)continue;
         let line=li.querySelector(".where");
         if(!line){line=document.createElement("p");line.className="dim where";li.insertBefore(line,li.querySelector(".links"))}
-        const far=document.createElement("span");far.className="far";far.textContent=`${dist(d)} from you`;
+        const far=document.createElement("span");far.className="far";far.textContent=text;
         line.append(line.textContent?" · ":"",far);
-      });
-    };
-    worker.onerror=()=>worker.terminate();
-    worker.postMessage({roads:ROOT+"data/roads.bin?v=1",stay:spot(search.stay),places:here.map(spot)});
+      }
+    }).catch(()=>{});
   }
   // Long reviews show two lines. A tap on "Read more" opens the rest, and no button is offered where nothing is cut.
   function shortenReviews(){
