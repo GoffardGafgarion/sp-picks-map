@@ -304,7 +304,7 @@
 {"name": "Toronto City Park", "slug": "toronto-city-park", "traits": {"t": 2, "v": 2, "m": 1}, "with": ["D", "K"], "hours": "Mo-Su 06:00-18:00", "cheap": 2, "free_guess": true, "reach": "metro"},
 {"name": "Lina and Paulo Raia Park", "slug": "lina-and-paulo-raia-park", "traits": {"t": 1, "v": 1, "m": 1}, "with": ["S"], "hours": "Mo-Su 07:00-18:00", "cheap": 2, "free_guess": true, "reach": "metro"},
 {"name": "Bicycles Park", "slug": "bicycles-park", "traits": {"p": 1, "m": 2}, "with": ["S", "K"], "hours": "Mo-Su 06:00-22:00", "cheap": 2, "free_guess": true, "reach": "metro"},
-{"name": "Ibirapuera Arena", "slug": "ibirapuera-arena", "traits": {"p": 2, "n": 1, "o": 2}, "with": ["F"], "event": "event days", "reach": "metro"},
+{"name": "Ibirapuera Sports Hall", "slug": "ibirapuera-sports-hall", "traits": {"p": 2, "n": 1, "o": 2}, "with": ["F"], "event": "event days", "reach": "metro"},
 {"name": "Sé Cathedral", "slug": "se-cathedral", "traits": {"h": 2, "m": 1, "c": 2}, "with": ["S"], "hours": "Mo-Fr 08:00-19:00; Sa 08:00-17:00; Su 08:00-18:00", "cheap": 2, "free_guess": true, "reach": "metro"},
 {"name": "Zu Lai Temple", "slug": "zu-lai-temple", "traits": {"v": 2, "h": 1, "c": 1}, "with": ["S", "D", "K"], "hours": "Tu-Fr 12:00-17:00; Sa,Su 09:30-17:00", "reach": "out"},
 {"name": "Arts Plaza", "slug": "arts-plaza", "traits": {"s": 2, "g": 2, "a": 1, "v": 1}, "with": ["D", "K"], "reach": "out"},
