@@ -153,6 +153,13 @@ LEFT_OUT = {
     "Shopping Market Place": "everyday mall", "Shopping Metrô Santa Cruz": "everyday mall",
     "Shopping Metrô Tucuruvi": "everyday mall", "Top Center Shopping": "everyday mall",
     "Praiamar Shopping": "everyday mall", "Miramar Shopping": "everyday mall",
+    "Bixiga Antiques Market": "only on some days, and the quiz does not ask the day",
+    "Benedito Calixto's Antiques Market": "only on some days, and the quiz does not ask the day",
+    "Paulista Antiques Market": "only on some days, and the quiz does not ask the day",
+    "Trianon Arts Market": "only on some days, and the quiz does not ask the day",
+    "Ipiranga Market": "only on some days, and the quiz does not ask the day",
+    "Eastern European Fair": "only on some days, and the quiz does not ask the day",
+    "Feira Estranha": "only on some days, and the quiz does not ask the day",
 }
 # Bars that are in neither list are places for a cheap lunch or a snack. They are only used as food stops.
 

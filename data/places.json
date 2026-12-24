@@ -9466,5 +9466,126 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://www.google.com/maps/place/Corinthians+Memorial/@-23.5270606,-46.5658326,17z/data=!4m6!3m5!1s0x94ce5ee24582b159:0xe086004e3083324e!8m2!3d-23.5270606!4d-46.5658326!16s%2Fg%2F11d_23h2zq"
+ },
+ {
+  "name": "Bixiga Antiques Market",
+  "address": "Praça Dom Orione - Bela Vista, São Paulo - SP, 01326-010",
+  "lat": -23.5601954,
+  "lng": -46.6458121,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Every Sunday, from 8AM to 5PM, there's an antiques flea market held in this square with lots of stalls selling memorabilia, clothes, vinyls, watches, decoration, collectibles and etc. Worth the visit after eating some pasta around Bixiga. Also explore the other antiques shops around the square - they sell mostly furniture but some other cool stuff.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/xVmANKoDNaJgrCci6"
+ },
+ {
+  "name": "Benedito Calixto's Antiques Market",
+  "address": "Praça Benedito Calixto - Pinheiros, São Paulo - SP, 05406-040",
+  "lat": -23.558226,
+  "lng": -46.6806175,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Every Saturday, from 9AM to 6PM, there's a street market happening here in Pinheiros, with booths selling food, artisanal stuff, antiques and usually live music as well. Feel free to explore and try to dig a gem.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/aUoxxBfE5fiDyoHz8"
+ },
+ {
+  "name": "Paulista Antiques Market",
+  "address": "Rua Pamplona, corner with Avenida Paulista - Bela Vista, São Paulo - SP",
+  "lat": -23.563654,
+  "lng": -46.6537101,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "At Sundays, 9AM to 4PM, there's an antiques fair happening here selling different memorabilia, vinyls, collectibles, etc. Although not as big as its counterpart, the Bixiga Antiques Market, it's totally worth a visit.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/XE1FzkS4XFvgpjMR9"
+ },
+ {
+  "name": "Trianon Arts Market",
+  "address": "Avenida Paulista, by Trianon Park, São Paulo - SP, 01311-200",
+  "lat": -23.561487,
+  "lng": -46.656725,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "This is a small market available every Sunday, 9AM-6PM, with stalls selling all sorts of stuff - many industrialized touristy ones, but some worth your time. Come by if you're already around Paulista.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/ZvYY8b7yVNKzcvVr8"
+ },
+ {
+  "name": "Ipiranga Market",
+  "address": "Rua dos Patriotas, by Independence Park - Ipiranga, São Paulo - SP",
+  "lat": -23.583621,
+  "lng": -46.609315,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "Every Sunday a small market is available on this street with artisan booths selling trinkets. There are also food stalls you might find interesting. Come by if you're already around the Park.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/HSxR9JWYGF8JUiXEA"
+ },
+ {
+  "name": "Eastern European Fair",
+  "address": "Rua Aracati Mirim, by Vila Prudente Ecological Park - Vila Prudente, São Paulo - SP, 03227-160",
+  "lat": -23.5851808,
+  "lng": -46.5678899,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This fair happens monthly and gathers people with descent from all eastern European countries selling handcrafted goods and food. Look at their Instagram to understand the next date.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/a2hocUE6ftxjx4PP8",
+  "instagram": "https://www.instagram.com/feiralesteeuropeiasp/"
+ },
+ {
+  "name": "Feira Estranha",
+  "address": "Rua Fortunato, 121 - Santa Cecília, São Paulo - SP, 01224-030",
+  "lat": -23.5400293,
+  "lng": -46.6515209,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This is an indie, itinerant market/fair that happens weekly with erratic schedule. It sells all sorts of handcrafted stuff and is more for the alternative audience. Look at their Instagram as the address and the schedule jumps around.",
+  "category": "Shopping",
+  "categories": [
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/9Ejp7VxaqU7GKqo96",
+  "instagram": "https://www.instagram.com/elcabriton/"
  }
 ]
