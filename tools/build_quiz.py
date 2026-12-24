@@ -98,7 +98,7 @@ TRAITS = {
     "Morumbi - Estádio Cícero Pompeu de Toledo": "p2 c o2 | F K",
     "Nubank Parque": "p2 n o2 | F",
     "Itaquera - Neo Quimica Arena": "p2 g o2 | F K",
-    "Ibirapuera Arena": "p2 n o2 | F",
+    "Ibirapuera Sports Hall": "p2 n o2 | F",
     "José Liberatti Sports Hall": "p2 n o2 | F",
     "Interlagos Autodrome": "p2 x2 | F",
     # Samba schools

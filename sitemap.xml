@@ -4,6 +4,7 @@
   <url><loc>https://map.saopauloforforeigners.com/about</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/restaurants</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/bars</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/nightclubs</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/museums</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/parks</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/landmarks</loc></url>
@@ -63,6 +64,7 @@
   <url><loc>https://map.saopauloforforeigners.com/places/delicias-do-acai</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/delluccio</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/di-paolo-vila-olimpia</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/diva</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/divino-fogao-market-place</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/dona-deola</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/dr-tche-la-parrilla</loc></url>
@@ -212,7 +214,7 @@
   <url><loc>https://map.saopauloforforeigners.com/places/toronto-city-park</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/lina-and-paulo-raia-park</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/bicycles-park</loc></url>
-  <url><loc>https://map.saopauloforforeigners.com/places/ibirapuera-arena</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/ibirapuera-sports-hall</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/municipal-market</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/se-cathedral</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/santa-ifigenia-street</loc></url>
@@ -273,4 +275,16 @@
   <url><loc>https://map.saopauloforforeigners.com/places/usps-geosciences-museum</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/burle-marx-park</loc></url>
   <url><loc>https://map.saopauloforforeigners.com/places/sunset-square</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/sesc-pompeia</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/sesc-belenzinho</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/analia-franco-shopping</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/shimizu-kimoto</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/d-edge</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/casa-das-caldeiras</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/villa-country</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/casa-sincopada</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/the-blue-pub</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/blue-note</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/rancho-mg74</loc></url>
+  <url><loc>https://map.saopauloforforeigners.com/places/madame</loc></url>
 </urlset>

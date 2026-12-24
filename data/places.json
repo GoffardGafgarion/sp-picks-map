@@ -971,9 +971,9 @@
   "lat": -23.6041965,
   "lng": -46.6357574,
   "visited": true,
-  "rating": 4,
+  "rating": 5,
   "price_usd": "US$ 10–20",
-  "review": "Great food, reasonable price, long waiting lines during the weekends.",
+  "review": "Great food, reasonable price, long waiting lines during the weekends. If you're coming, mandatory order is Chicken + fried polenta. You won't regret.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -1749,8 +1749,7 @@
   "review": "I've been here thrice, always eating plentiful and with great quality, both individual plates and big portions to share. The place is great, although the wait for the plates may be longer than usual. I especially recommend the rolled pork belly, superb taste. Expect a higher price in comparison to similar restaurants, as the neighbourhood has higher prices overall.",
   "category": "Restaurants",
   "categories": [
-   "Restaurants",
-   "Bars"
+   "Restaurants"
   ],
   "cuisine": [
    "Brazilian",
@@ -1761,8 +1760,7 @@
    "Meat",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/Consulado+Mineiro/@-23.5657457,-46.6535478,17z/data=!4m5!3m4!1s0x94ce576bc641853f:0x2a6c5c3ba37c4472!8m2!3d-23.5657457!4d-46.6535478",
-  "bar_level": 2
+  "url": "https://www.google.com/maps/place/Consulado+Mineiro/@-23.5657457,-46.6535478,17z/data=!4m5!3m4!1s0x94ce576bc641853f:0x2a6c5c3ba37c4472!8m2!3d-23.5657457!4d-46.6535478"
  },
  {
   "name": "Cora Restaurante",
@@ -2203,7 +2201,7 @@
   "visited": true,
   "rating": 4,
   "price_usd": "US$ 1–10",
-  "review": "",
+  "review": "This place only has 4 stars because I always want to eat more when I come. The food is quite simple and decent for the price and Diva, the owner, is a dear. Plates are a bit empty though!",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4006,9 +4004,9 @@
   "lat": -23.9880372,
   "lng": -46.3057012,
   "visited": true,
-  "rating": 4,
+  "rating": 5,
   "price_usd": "US$ 20–40",
-  "review": "On my visit to Madê, we ordered 2 starters - oysters and a small Arabic bread with hummus, 1 main dish (the fish cooked on a salt stone) and a dessert - the cará (yam) ice cream. Nothing was bad - the ice cream and the oysters were stupendous. The main dish, however, was disappointing - for the high price, I expected better quality. The fish, despite falling apart nicely, came exceptionally salty and in a small amount. The bill was expensive for the experience we had. I'll come back to try other dishes.",
+  "review": "I had different experiences here. On my first visit, still in the old house, the order was too expensive for the flavour offered - a rock salt crust fish that was a bit bland. On the second visit, on this current spot, we had a great tuna wellington with superb sides at a more affordable price. Definitely recommend this place for a taste of local fish and produce.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4991,9 +4989,9 @@
   "lat": -23.5546061,
   "lng": -46.6082067,
   "visited": true,
-  "rating": 4,
+  "rating": 5,
   "price_usd": "US$ 20–40",
-  "review": "Good pizza place with lots of flavor options. Expect a pricey but high quality pizza. Ambiance was good and waiters were very attentive. I ordered their traditional one and found the flavour to be a bit shy and lacking salt. The burrata had the same issue. Otherwise, good place.",
+  "review": "Good pizza place with lots of flavor options. Expect a pricey but high quality pizza. Ambiance was good and waiters were very attentive. This is a top 100 worldwide pizza. Expect a great napoletana with inventive flavours and a challenging queue.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -7639,7 +7637,7 @@
   "url": "https://maps.app.goo.gl/dMWdqCY6gNPq9r3PA"
  },
  {
-  "name": "Ibirapuera Arena",
+  "name": "Ibirapuera Sports Hall",
   "address": "Rua Manuel da Nóbrega, 1361, São Paulo, 04001-140",
   "lat": -23.5775382,
   "lng": -46.6563889,
@@ -8664,7 +8662,8 @@
   "review": "",
   "category": "Bars",
   "categories": [
-   "Bars"
+   "Bars",
+   "Nightclubs"
   ],
   "cuisine": [],
   "dishes": [],
@@ -9716,7 +9715,7 @@
   "visited": false,
   "rating": 5,
   "price_usd": "",
-  "review": "USP is the internationally acclaimed Brazilian public university and it has a series of museums. This one is small and touches Archeology and Ethnology of both native and foreign civilizations.",
+  "review": "USP is the internationally acclaimed Brazilian public university and it has a series of museums. This one is small and touches Archeology and Ethnology of both native and foreign civilizations. Heads up: the exhibition may be closed, as USP's own pages disagree. Check with the museum before you go.",
   "category": "Museums",
   "categories": [
    "Museums"
@@ -9733,7 +9732,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "",
-  "review": "USP campi complexes are free to access and are one of the greenest parts of the city. This is the main square which is clean, calm and great to both walk, have a picnic or bike.",
+  "review": "USP campi complexes are free to access and are one of the greenest parts of the city. This is the main square which is clean, calm and great to both walk, have a picnic or bike. Heads up: visitors can only enter the campus Monday to Friday from 5:00 to 20:00, and Saturday from 5:00 to 14:00. On Sundays and holidays you need a USP card.",
   "category": "Parks",
   "categories": [
    "Parks"
@@ -9792,5 +9791,246 @@
   "cuisine": [],
   "dishes": [],
   "url": "https://maps.app.goo.gl/gYtcGbomNohzq5yb6"
+ },
+ {
+  "name": "SESC Pompéia",
+  "address": "Rua Clélia, 93 - Pompéia, São Paulo - SP, 05042-000",
+  "lat": -23.5261111,
+  "lng": -46.6833333,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "SESC is a NPO for trade workers. They offer culture, community, food, sports, events, etc. at very affordable prices. Their space in Pompéia is an architecture gem by Lina Bo Bardi mixing concrete brutalism with a series of restored warehouses. You don't need to be associated to use some of their facilities, while visiting is totally free.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/Dr3S5xXWJsXN2jK5A"
+ },
+ {
+  "name": "SESC Belenzinho",
+  "address": "Rua Padre Adelino, 1000 - Belenzinho, São Paulo - SP",
+  "lat": -23.5443311,
+  "lng": -46.5845518,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "SESC is a NPO for trade workers. They offer culture, community, food, sports, events, etc. at very affordable prices. Their space in Belém is quite modern and I've been to a couple of shows and workshops here. You don't need to be associated to use some of their facilities, while visiting is totally free.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/mPJfP6nuD5cdC7Cg8"
+ },
+ {
+  "name": "Anália Franco Shopping",
+  "address": "Avenida Regente Feijó, 1739 - Jardim Anália Franco, São Paulo - SP, 03342-900",
+  "lat": -23.5609784,
+  "lng": -46.5604763,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Anália Franco is the nicest Mall in Eastern São Paulo. It got some fancy stores, cinema, decent food options and is quite close to the CERET club park.",
+  "category": "Mall",
+  "categories": [
+   "Mall",
+   "Shopping"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/3pvi7Tog8vaerVuh8"
+ },
+ {
+  "name": "Shimizu Kimoto",
+  "address": "Avenida Brigadeiro Luís Antônio, 1930 - Bela Vista, São Paulo - SP, 01318-002",
+  "lat": -23.5646547,
+  "lng": -46.6476592,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "US$ 1–10",
+  "review": "A small restaurant serving your standard PF. Strongly recommend its wall-to-wall competitor, Comics Burger, no matter what you want to eat.",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian"
+  ],
+  "dishes": [
+   "Rice & Beans"
+  ],
+  "url": "https://maps.app.goo.gl/2esLbB9Uf9H2GBPu8"
+ },
+ {
+  "name": "D-EDGE",
+  "address": "Avenida Mário de Andrade, 141 - Barra Funda, São Paulo - SP, 01156-001",
+  "lat": -23.5281504,
+  "lng": -46.6620878,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "An electronic music nightclub that's probably the most famous in town.",
+  "category": "Nightclubs",
+  "categories": [
+   "Nightclubs"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/ZWsukis69Gu7JyQM9"
+ },
+ {
+  "name": "Casa das Caldeiras",
+  "address": "Avenida Francisco Matarazzo, 2000 - Barra Funda, São Paulo - SP, 05001-200",
+  "lat": -23.5251593,
+  "lng": -46.6778324,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "",
+  "review": "This is an old factory turned bar. A HUGE bar by the way. It offers a variety of beer and finger foods at exorbitant prices - you either pay to enter or pay upfront for a consumption voucher. Great ambiance, terrible pricing.",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/tnLNt1XoPWUTeGQ17",
+  "bar_level": 2
+ },
+ {
+  "name": "Villa Country",
+  "address": "Avenida Francisco Matarazzo, 774 - Água Branca, São Paulo - SP, 05001-000",
+  "lat": -23.5277176,
+  "lng": -46.6704,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Likely the most infamous (for the bad and the good) nightclub in town, it obviously focus on the Brazilian Sertanejo (kinda like our country) with very frequent shows and show-offs, if you know what I mean.",
+  "category": "Nightclubs",
+  "categories": [
+   "Nightclubs"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/YGQV3RwN5SjrNJRF9"
+ },
+ {
+  "name": "Casa Sincopada",
+  "address": "Rua Treze de Maio, 586 - Bixiga, São Paulo - SP, 01327-001",
+  "lat": -23.558345,
+  "lng": -46.6465767,
+  "visited": false,
+  "rating": 4,
+  "price_usd": "",
+  "review": "Not the nightclub you expect, probably the nightclub you need if you want to listen to and learn how to dance Samba or Forró. It has live music, bites and drinks at a very casual space.",
+  "category": "Nightclubs",
+  "categories": [
+   "Nightclubs"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/BJeh23JbcniupYHN8"
+ },
+ {
+  "name": "The Blue Pub",
+  "address": "Alameda Ribeirão Preto, 384 - Bela Vista, São Paulo - SP",
+  "lat": -23.5630499,
+  "lng": -46.650331,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Likely the closest you'll get in São Paulo to a Londoner pub, this place is known for its pints and football broadcasts, although it can be a bit expensive and upscale.",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/FAZQaVzacjjA4Vaf8",
+  "bar_level": 2
+ },
+ {
+  "name": "Blue Note",
+  "address": "Avenida Paulista, 2073, 2nd floor - Conjunto Nacional, São Paulo - SP",
+  "lat": -23.5585763,
+  "lng": -46.6599924,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This is more of a jazz club. It sits atop the terrace on the Conjunto Nacional building, so you get a nice view of Paulista while sipping on a fancy drink and listening to great music.",
+  "category": "Bars",
+  "categories": [
+   "Bars"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/NTf646WqpeZf8jQ66",
+  "bar_level": 3
+ },
+ {
+  "name": "Rancho MG74",
+  "address": "Rua Cardeal Arcoverde, 2500 - Pinheiros, São Paulo - SP",
+  "lat": -23.5654878,
+  "lng": -46.6938471,
+  "visited": true,
+  "rating": 3,
+  "price_usd": "",
+  "review": "I came to a happy hour, left not so happy. Service was terrible, food was ok, price was terrible, thus, the house was empty. Come at your own \"peril\".",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants",
+   "Bars"
+  ],
+  "cuisine": [
+   "Barbecue"
+  ],
+  "dishes": [
+   "Meat",
+   "Sides"
+  ],
+  "url": "https://maps.app.goo.gl/sRvqVaKGGMjTryVf8",
+  "bar_level": 2
+ },
+ {
+  "name": "Madame",
+  "address": "Rua Conselheiro Ramalho, 873 - Bela Vista, São Paulo - SP, 01325-001",
+  "lat": -23.5596142,
+  "lng": -46.6440644,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "Likely the only gothic nightclub in São Paulo, or at least the most well known. It has multiple ambients with themed decoration, a nice bar, seating area (goths are not young nowadays). A greek friend came and loved it.",
+  "category": "Nightclubs",
+  "categories": [
+   "Nightclubs"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/YiTdgQJMDxCJLMqVA"
+ },
+ {
+  "name": "Paladar Nordestino",
+  "address": "Rua Conselheiro Carrão, 475 - Bela Vista, São Paulo - SP, 01328-000",
+  "lat": -23.5580468,
+  "lng": -46.6468166,
+  "visited": true,
+  "rating": 4,
+  "price_usd": "US$ 10–20",
+  "review": "",
+  "category": "Restaurants",
+  "categories": [
+   "Restaurants"
+  ],
+  "cuisine": [
+   "Brazilian",
+   "Northeastern"
+  ],
+  "dishes": [
+   "Rice & Beans"
+  ],
+  "url": "https://maps.app.goo.gl/NFi8ynRNBdNdCUoc7"
  }
 ]
