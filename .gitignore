@@ -1,1 +1,20 @@
 __pycache__/
+
+# Built by tools/build_pages.py when publishing
+/about.html
+/sitemap.xml
+/places/
+/restaurants.html
+/bars.html
+/nightclubs.html
+/museums.html
+/parks.html
+/landmarks.html
+/shopping.html
+/malls.html
+/bookstores.html
+/stadiums.html
+/samba-schools.html
+/hikes.html
+/day-trips.html
+/seasonals.html
