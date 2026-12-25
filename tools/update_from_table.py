@@ -12,6 +12,7 @@ Anything that isn't ready is held back and listed, with its row number, and the 
 - a value the map can't use: other stars than 1 to 5, an unknown category, a review that isn't in English
 - a place whose row is gone from the table: it stays on the map until you name it with --remove
 - the ticks of "Gian's pick": they wait for --picks, given once the owner has finished picking
+- the tick of a place without a review: it becomes a pick once it has one (the owner's choice)
 
 A new row without a position gets the one its link points to (needs the network). The end of the report lists what to
 write back into the table, because this script only reads it.
@@ -229,6 +230,9 @@ def merge(rows, places, picks=False, remove=(), locate=position_of):
         if not old and len(free.get(text(row["Place"]), [])) == 1:
             old, moved = free.pop(text(row["Place"]))[0], True
         new, held = read_row(row, known, known_types)
+        if new.get("pick") and not new.get("review", (old or {}).get("review")):
+            new["pick"] = None
+            report["Held back"].append(f"{label}: ticked as Gian's pick, but it has no review yet")
         if (new.get("pick") or None) != ((old or {}).get("pick") or None) and not picks:
             waiting += 1
         if not picks:

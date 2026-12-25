@@ -83,11 +83,16 @@ class Merge(unittest.TestCase):
         self.assertEqual((merged, len(report["Held back"])), ([place()], 1))
 
     def test_picks_wait_for_the_option(self):
-        ticked = [row(**{"Gian's pick": True})]
-        self.assertEqual(merge(ticked, [place()])[0], [place()])
-        self.assertEqual(merge(ticked, [place()], picks=True)[0], [place(pick=True)])
+        ticked, before = [row(Review="Great.", **{"Gian's pick": True})], place(review="Great.")
+        self.assertEqual(merge(ticked, [before])[0], [before])
+        self.assertEqual(merge(ticked, [before], picks=True)[0], [{**before, "pick": True}])
         self.assertEqual(merge([row()], [place(pick=True)])[0], [place(pick=True)])
         self.assertEqual(merge([row()], [place(pick=True)], picks=True)[0], [place()])
+
+    def test_a_pick_needs_a_review(self):
+        merged, report = merge([row(**{"Gian's pick": True})], [place()], picks=True)
+        self.assertEqual((merged, len(report["Held back"])), ([place()], 1))
+        self.assertEqual(merge([row(**{"Gian's pick": True})], [place(pick=True)], picks=True)[0], [place()])
 
     def test_words_the_owner_types(self):
         merged, _ = merge([row(Categories="Restaurant", **{"Restaurant type": "Desserts"})], [place(cuisine=["Dessert"])])
