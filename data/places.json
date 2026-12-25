@@ -361,7 +361,8 @@
   "dishes": [
    "Phö"
   ],
-  "url": "https://www.google.com/maps/place/Bahn+Mi/@-23.5632077,-46.6497507,17z/data=!4m5!3m4!1s0x94ce59b7868d1eb3:0xf871d1fcb7471d69!8m2!3d-23.5632077!4d-46.6497507"
+  "url": "https://www.google.com/maps/place/Bahn+Mi/@-23.5632077,-46.6497507,17z/data=!4m5!3m4!1s0x94ce59b7868d1eb3:0xf871d1fcb7471d69!8m2!3d-23.5632077!4d-46.6497507",
+  "pick": true
  },
  {
   "name": "Bar Centenário do Belém",
@@ -985,7 +986,8 @@
    "Chicken",
    "Polenta"
   ],
-  "url": "https://www.google.com/maps/place/Brazeiro/@-23.6041965,-46.6357574,17z/data=!4m5!3m4!1s0x94ce5a35c8ab1d85:0x6a2ab79c2cd9cc!8m2!3d-23.6041965!4d-46.6357574"
+  "url": "https://www.google.com/maps/place/Brazeiro/@-23.6041965,-46.6357574,17z/data=!4m5!3m4!1s0x94ce5a35c8ab1d85:0x6a2ab79c2cd9cc!8m2!3d-23.6041965!4d-46.6357574",
+  "pick": true
  },
  {
   "name": "Browneria To Go",
@@ -1048,7 +1050,8 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://maps.app.goo.gl/7R2hWeFnXG3Jsd4N7"
+  "url": "https://maps.app.goo.gl/7R2hWeFnXG3Jsd4N7",
+  "pick": true
  },
  {
   "name": "Burger Happens",
@@ -1866,7 +1869,8 @@
   "dishes": [
    "Pasta"
   ],
-  "url": "https://www.google.com/maps/place/Cozinha+dos+Ferrari/@-23.5465044,-46.5848967,17z/data=!4m5!3m4!1s0x94ce5f0480b6c9d9:0x61c3c559ac3aaa4e!8m2!3d-23.5465044!4d-46.5848967"
+  "url": "https://www.google.com/maps/place/Cozinha+dos+Ferrari/@-23.5465044,-46.5848967,17z/data=!4m5!3m4!1s0x94ce5f0480b6c9d9:0x61c3c559ac3aaa4e!8m2!3d-23.5465044!4d-46.5848967",
+  "pick": true
  },
  {
   "name": "CTN",
@@ -1890,7 +1894,8 @@
    "Meat",
    "Sides"
   ],
-  "url": "https://www.google.com/maps/place/CTN/@-23.5102199,-46.6788141,17z/data=!4m5!3m4!1s0x94cef8198d18a321:0x296eee613d7664c1!8m2!3d-23.5102199!4d-46.6788141"
+  "url": "https://www.google.com/maps/place/CTN/@-23.5102199,-46.6788141,17z/data=!4m5!3m4!1s0x94cef8198d18a321:0x296eee613d7664c1!8m2!3d-23.5102199!4d-46.6788141",
+  "pick": true
  },
  {
   "name": "Curry’s Culinária Indiana",
@@ -2213,7 +2218,8 @@
    "Rice & Beans",
    "Pasta"
   ],
-  "url": "https://maps.app.goo.gl/43G1vXXJs9rusYGSA"
+  "url": "https://maps.app.goo.gl/43G1vXXJs9rusYGSA",
+  "pick": true
  },
  {
   "name": "Divino Fogão Market Place",
@@ -2344,7 +2350,8 @@
   "dishes": [
    "Esfiha"
   ],
-  "url": "https://www.google.com/maps/place/Effendi/@-23.534116,-46.630837,17z/data=!4m5!3m4!1s0x94ce58f638d4e6c7:0x95ed0d5e5f6d4f0e!8m2!3d-23.534116!4d-46.630837"
+  "url": "https://www.google.com/maps/place/Effendi/@-23.534116,-46.630837,17z/data=!4m5!3m4!1s0x94ce58f638d4e6c7:0x95ed0d5e5f6d4f0e!8m2!3d-23.534116!4d-46.630837",
+  "pick": true
  },
  {
   "name": "El Mercado Ibérico",
@@ -2384,7 +2391,8 @@
   "dishes": [
    "Pasta"
   ],
-  "url": "https://www.google.com/maps/place/ELEA/@-23.4848701,-46.6197436,17z/data=!4m5!3m4!1s0x94cef7e8c4ef9661:0x3ace56a98b7b2950!8m2!3d-23.4848701!4d-46.6197436"
+  "url": "https://www.google.com/maps/place/ELEA/@-23.4848701,-46.6197436,17z/data=!4m5!3m4!1s0x94cef7e8c4ef9661:0x3ace56a98b7b2950!8m2!3d-23.4848701!4d-46.6197436",
+  "pick": true
  },
  {
   "name": "Embaixada Mineira",
@@ -3034,7 +3042,8 @@
    "Skewers",
    "Noodles"
   ],
-  "url": "https://www.google.com/maps/place/Hir%C3%A1/@-23.5567178,-46.6907671,17z/data=!4m5!3m4!1s0x94ce57bd6a347ea3:0x23d442e9a1528a2c!8m2!3d-23.5567178!4d-46.6907671"
+  "url": "https://www.google.com/maps/place/Hir%C3%A1/@-23.5567178,-46.6907671,17z/data=!4m5!3m4!1s0x94ce57bd6a347ea3:0x23d442e9a1528a2c!8m2!3d-23.5567178!4d-46.6907671",
+  "pick": true
  },
  {
   "name": "Holy Burger",
@@ -3078,7 +3087,8 @@
    "Sides",
    "Parmegiana Fillet"
   ],
-  "url": "https://www.google.com/maps/place/Hospedaria/@-23.5555238,-46.6078044,17z/data=!4m5!3m4!1s0x94ce5946f3127de3:0x40dcd814318943d5!8m2!3d-23.5555238!4d-46.6078044"
+  "url": "https://www.google.com/maps/place/Hospedaria/@-23.5555238,-46.6078044,17z/data=!4m5!3m4!1s0x94ce5946f3127de3:0x40dcd814318943d5!8m2!3d-23.5555238!4d-46.6078044",
+  "pick": true
  },
  {
   "name": "Hot Pot",
@@ -3307,7 +3317,8 @@
    "Sides",
    "Dips"
   ],
-  "url": "https://www.google.com/maps/place/Jaffa/@-23.5411624,-46.6518849,17z/data=!4m5!3m4!1s0x94ce59fdfea1744d:0x5178c7a8bba6c7d5!8m2!3d-23.5411624!4d-46.6518849"
+  "url": "https://www.google.com/maps/place/Jaffa/@-23.5411624,-46.6518849,17z/data=!4m5!3m4!1s0x94ce59fdfea1744d:0x5178c7a8bba6c7d5!8m2!3d-23.5411624!4d-46.6518849",
+  "pick": true
  },
  {
   "name": "Jazz",
@@ -3674,7 +3685,8 @@
    "Skewers"
   ],
   "url": "https://www.google.com/maps/place/Kuromoon/@-23.5727411,-46.6495486,17z/data=!4m5!3m4!1s0x94ce59074e06905d:0xa7d8fc8fdf4189b8!8m2!3d-23.5727411!4d-46.6495486",
-  "bar_level": 3
+  "bar_level": 3,
+  "pick": true
  },
  {
   "name": "La Boulange - A Padoca Francesa",
@@ -3954,7 +3966,8 @@
    "Rice & Beans",
    "Feijoada"
   ],
-  "url": "https://maps.app.goo.gl/B7fR6pLpL8Yos4xq9"
+  "url": "https://maps.app.goo.gl/B7fR6pLpL8Yos4xq9",
+  "pick": true
  },
  {
   "name": "Lolla Osteria",
@@ -4018,7 +4031,8 @@
   "dishes": [
    "Fish"
   ],
-  "url": "https://www.google.com/maps/place/Mad%C3%AA+Cozinha+Autoral+%28Santos%29/@-23.9880372,-46.3057012,17z/data=!4m5!3m4!1s0x94ce0306b86f0757:0x82b83c40d44d5fbc!8m2!3d-23.9880372!4d-46.3057012"
+  "url": "https://www.google.com/maps/place/Mad%C3%AA+Cozinha+Autoral+%28Santos%29/@-23.9880372,-46.3057012,17z/data=!4m5!3m4!1s0x94ce0306b86f0757:0x82b83c40d44d5fbc!8m2!3d-23.9880372!4d-46.3057012",
+  "pick": true
  },
  {
   "name": "Madero (Paulista 1230)",
@@ -4104,7 +4118,8 @@
   "dishes": [
    "Curry"
   ],
-  "url": "https://www.google.com/maps/place/Master+Curry/@-23.6203951,-46.6368769,17z/data=!4m5!3m4!1s0x94ce5bffc06649db:0xc23801fc48ec1e86!8m2!3d-23.6203951!4d-46.6368769"
+  "url": "https://www.google.com/maps/place/Master+Curry/@-23.6203951,-46.6368769,17z/data=!4m5!3m4!1s0x94ce5bffc06649db:0xc23801fc48ec1e86!8m2!3d-23.6203951!4d-46.6368769",
+  "pick": true
  },
  {
   "name": "Mata Città",
@@ -4339,7 +4354,8 @@
    "Sides"
   ],
   "url": "https://www.google.com/maps/place/Moocaires/@-23.558182,-46.5906609,17z/data=!4m5!3m4!1s0x94ce5eb3a1a1849f:0x3d5cab170547a8ed!8m2!3d-23.558182!4d-46.5906609",
-  "bar_level": 2
+  "bar_level": 2,
+  "pick": true
  },
  {
   "name": "Moscatel Osteria",
@@ -4423,7 +4439,8 @@
   "dishes": [
    "Noodles"
   ],
-  "url": "https://www.google.com/maps/place/Mugui/@-23.5541355,-46.6340841,17z/data=!4m5!3m4!1s0x94ce59a9a0686f65:0xcb7594add6bf4da4!8m2!3d-23.5541355!4d-46.6340841"
+  "url": "https://www.google.com/maps/place/Mugui/@-23.5541355,-46.6340841,17z/data=!4m5!3m4!1s0x94ce59a9a0686f65:0xcb7594add6bf4da4!8m2!3d-23.5541355!4d-46.6340841",
+  "pick": true
  },
  {
   "name": "Nara",
@@ -4444,7 +4461,8 @@
   "dishes": [
    "Noodles"
   ],
-  "url": "https://www.google.com/maps/place/Nara/@-23.6148864,-46.6376491,17z/data=!4m5!3m4!1s0x94ce5a4e133f5d3d:0x977b024f7341591a!8m2!3d-23.6148864!4d-46.6376491"
+  "url": "https://www.google.com/maps/place/Nara/@-23.6148864,-46.6376491,17z/data=!4m5!3m4!1s0x94ce5a4e133f5d3d:0x977b024f7341591a!8m2!3d-23.6148864!4d-46.6376491",
+  "pick": true
  },
  {
   "name": "Naus (Santos)",
@@ -5003,7 +5021,8 @@
   "dishes": [
    "Pizza"
   ],
-  "url": "https://www.google.com/maps/place/Pizza+da+Mooca/@-23.5546061,-46.6082067,17z/data=!4m5!3m4!1s0x94ce5eae5c2ff3e1:0xdf99015d4aebe608!8m2!3d-23.5546061!4d-46.6082067"
+  "url": "https://www.google.com/maps/place/Pizza+da+Mooca/@-23.5546061,-46.6082067,17z/data=!4m5!3m4!1s0x94ce5eae5c2ff3e1:0xdf99015d4aebe608!8m2!3d-23.5546061!4d-46.6082067",
+  "pick": true
  },
  {
   "name": "Pizza di Casabona (Santos)",
@@ -5216,7 +5235,8 @@
    "Greek"
   ],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Prato+Grego/@-23.531329,-46.6373012,17z/data=!4m5!3m4!1s0x94ce59118284b4cd:0xeb8396ca8e9d93a5!8m2!3d-23.531329!4d-46.6373012"
+  "url": "https://www.google.com/maps/place/Prato+Grego/@-23.531329,-46.6373012,17z/data=!4m5!3m4!1s0x94ce59118284b4cd:0xeb8396ca8e9d93a5!8m2!3d-23.531329!4d-46.6373012",
+  "pick": true
  },
  {
   "name": "Prime Dog (Ana Rosa)",
@@ -6050,7 +6070,8 @@
   "dishes": [
    "Pad Thai"
   ],
-  "url": "https://maps.app.goo.gl/CsTM1tb4YXwrycCd7"
+  "url": "https://maps.app.goo.gl/CsTM1tb4YXwrycCd7",
+  "pick": true
  },
  {
   "name": "Thaitai (Jardins)",
@@ -6219,7 +6240,8 @@
   "dishes": [
    "Noodles"
   ],
-  "url": "https://maps.app.goo.gl/Z8JQyKKp9mxF8CsAA"
+  "url": "https://maps.app.goo.gl/Z8JQyKKp9mxF8CsAA",
+  "pick": true
  },
  {
   "name": "Varal Bar",
@@ -6428,7 +6450,8 @@
   "dishes": [
    "Burger"
   ],
-  "url": "https://maps.app.goo.gl/t2LZhyRQNjnjBmUs9"
+  "url": "https://maps.app.goo.gl/t2LZhyRQNjnjBmUs9",
+  "pick": true
  },
  {
   "name": "Zaytun",
@@ -6661,7 +6684,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/MASP+-+S%C3%A3o+Paulo+Art+Museum/@-23.561414,-46.6558819,17z/data=!4m5!3m4!1s0x94ce59ceb1eb771f:0xe904f6a669744da1!8m2!3d-23.561414!4d-46.6558819"
+  "url": "https://www.google.com/maps/place/MASP+-+S%C3%A3o+Paulo+Art+Museum/@-23.561414,-46.6558819,17z/data=!4m5!3m4!1s0x94ce59ceb1eb771f:0xe904f6a669744da1!8m2!3d-23.561414!4d-46.6558819",
+  "pick": true
  },
  {
   "name": "Japanese Immigration Historical Museum",
@@ -6678,7 +6702,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Japanese+Immigration+Historical+Museum/@-23.5612483,-46.6351323,17z/data=!4m5!3m4!1s0x94ce59a6e912a3b9:0xa96235dbe91b9fd5!8m2!3d-23.5612483!4d-46.6351323"
+  "url": "https://www.google.com/maps/place/Japanese+Immigration+Historical+Museum/@-23.5612483,-46.6351323,17z/data=!4m5!3m4!1s0x94ce59a6e912a3b9:0xa96235dbe91b9fd5!8m2!3d-23.5612483!4d-46.6351323",
+  "pick": true
  },
  {
   "name": "Aclimação Park",
@@ -6695,7 +6720,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Aclima%C3%A7%C3%A3o+Park/@-23.5745295,-46.6282928,17z/data=!4m5!3m4!1s0x94ce597826337fe3:0xb694e44849fc52b9!8m2!3d-23.5745295!4d-46.6282928"
+  "url": "https://www.google.com/maps/place/Aclima%C3%A7%C3%A3o+Park/@-23.5745295,-46.6282928,17z/data=!4m5!3m4!1s0x94ce597826337fe3:0xb694e44849fc52b9!8m2!3d-23.5745295!4d-46.6282928",
+  "pick": true
  },
  {
   "name": "Juventude Park",
@@ -6798,7 +6824,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Jaragu%C3%A1+State+Park/@-23.4590231,-46.7553369,17z/data=!4m5!3m4!1s0x94cefdc721288d3d:0xcbdd678dbff96883!8m2!3d-23.4590231!4d-46.7553369"
+  "url": "https://www.google.com/maps/place/Jaragu%C3%A1+State+Park/@-23.4590231,-46.7553369,17z/data=!4m5!3m4!1s0x94cefdc721288d3d:0xcbdd678dbff96883!8m2!3d-23.4590231!4d-46.7553369",
+  "pick": true
  },
  {
   "name": "Ibirapuera Park",
@@ -6816,7 +6843,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/yR2xarwnmJz1YLnH8"
+  "url": "https://maps.app.goo.gl/yR2xarwnmJz1YLnH8",
+  "pick": true
  },
  {
   "name": "Independence Park",
@@ -6833,7 +6861,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Independence+Park/@-23.5841629,-46.6098273,17z/data=!4m5!3m4!1s0x94ce5b944452677b:0xd8cac2fbf200334a!8m2!3d-23.5841629!4d-46.6098273"
+  "url": "https://www.google.com/maps/place/Independence+Park/@-23.5841629,-46.6098273,17z/data=!4m5!3m4!1s0x94ce5b944452677b:0xd8cac2fbf200334a!8m2!3d-23.5841629!4d-46.6098273",
+  "pick": true
  },
  {
   "name": "Trianon Park",
@@ -7292,7 +7321,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/HLAZFuudMx17iTwq7"
+  "url": "https://maps.app.goo.gl/HLAZFuudMx17iTwq7",
+  "pick": true
  },
  {
   "name": "Pateo do Collegio",
@@ -7327,7 +7357,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/gy1Kt59TVve5BeX96"
+  "url": "https://maps.app.goo.gl/gy1Kt59TVve5BeX96",
+  "pick": true
  },
  {
   "name": "Tomie Ohtake Museum",
@@ -7362,7 +7393,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/NaAXgJSb29XXSNYB7"
+  "url": "https://maps.app.goo.gl/NaAXgJSb29XXSNYB7",
+  "pick": true
  },
  {
   "name": "Sala Tiradentes - São Paulo Sacred Art Museum",
@@ -7602,7 +7634,8 @@
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/g1uSsEArL1fFVmBT9"
+  "url": "https://maps.app.goo.gl/g1uSsEArL1fFVmBT9",
+  "pick": true
  },
  {
   "name": "Lina and Paulo Raia Park",
@@ -7870,7 +7903,8 @@
   "dishes": [
    "Rice & Beans"
   ],
-  "url": "https://maps.app.goo.gl/azh9TwhrfWL7uZ7L8"
+  "url": "https://maps.app.goo.gl/azh9TwhrfWL7uZ7L8",
+  "pick": true
  },
  {
   "name": "Cuscuz da Irina",

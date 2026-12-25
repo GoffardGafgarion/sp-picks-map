@@ -225,7 +225,7 @@ def page(home, topic, places):
     listed = places_of(topic, places)
     if not listed:
         raise SystemExit(f'{topic["slug"]}: no places')
-    listed.sort(key=lambda p: (-(p["rating"] or 0), not p["visited"], p["name"]))
+    listed.sort(key=lambda p: (not p.get("pick"), -(p["rating"] or 0), not p["visited"], p["name"]))
     text = {k: escape(topic[k].format(n=len(listed))) for k in ("title", "description", "heading", "intro")}
     others = "".join(f'<a href="{t["slug"]}">{t["link"]}</a>' for t in TOPICS if t is not topic)
     items = "\n".join(map(item, listed))

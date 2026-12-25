@@ -9,6 +9,7 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 - `data/places.json`: São Paulo places from Google Maps reviews, saved lists and the cuisine tagging doc. Coordinates come from Google reviews or OpenStreetMap lookups.
   A bar that also serves meals has the categories `Restaurants` and `Bars`, in that order: it is found under both, and gets the restaurant pin unless the search is for bars and not restaurants.
   `bar_level` is how posh a bar is: 1 boteco, 2 bar, 3 upscale. The slider that asks for it shows only once some bars have one. The names are in `LEVELS` in `app.js`.
+  `pick: true` marks one of Gian's picks (column "Gian's pick" of the Sheet). A ticked place without a review isn't one until it has a text. Among the places that match a search, picks come first, on the map and on the list pages. The "Gian's picks" filter shows only once there are some.
   `rating` is the stars given after a visit, or the expected stars when `visited` is false.
 - `data/transit.json`: metro and train lines (real tracks, colours) and stations, from OpenStreetMap (ODbL), December 2026. Drawn on the map, and used to rank places that are easy to reach without a car. Built by `tools/build_transit.py`, which also holds the station order: add new stations there when they open.
 - `transit.js`: draws those lines and the station symbols on the map, and runs the "Metro and train" switch, on by default.
