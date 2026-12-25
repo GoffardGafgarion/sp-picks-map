@@ -70,7 +70,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 20–40",
-  "review": "",
+  "review": "This is the comfort place where me and my mom come whenever possible. It has got great lebanese food, we always order the kibe nayye, some hummus and other dips, and leave with our bellies full.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -83,7 +83,8 @@
    "Meat",
    "Bread"
   ],
-  "url": "https://www.google.com/maps/place/Al+Kabir+%28Santos%29/@-23.968076,-46.330199,17z/data=!4m5!3m4!1s0x94ce03043f62ea0b:0x19026a746f762bd7!8m2!3d-23.968076!4d-46.330199"
+  "url": "https://www.google.com/maps/place/Al+Kabir+%28Santos%29/@-23.968076,-46.330199,17z/data=!4m5!3m4!1s0x94ce03043f62ea0b:0x19026a746f762bd7!8m2!3d-23.968076!4d-46.330199",
+  "pick": true
  },
  {
   "name": "Al Kaseeem Gelato",
@@ -507,7 +508,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 60+",
-  "review": "",
+  "review": "Arguably the best place to eat meat in town. Is it expensive? Extremely. Is it worthy? Sure. Anyways, when I came here, someone paid for me. Sometimes it's great to be a client. The meat here is super well prepared, all cuts available, even secret ones that are out of the menu and need to be requested separately (but still within the base fee). Getting a table is a challenge, so make your reservation ahead or don't come.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -519,7 +520,8 @@
   "dishes": [
    "Meat"
   ],
-  "url": "https://www.google.com/maps/place/Barbacoa/@-23.5791539,-46.67502,17z/data=!4m5!3m4!1s0x94ce5760c8e10785:0x5b93c4960eac75d9!8m2!3d-23.5791539!4d-46.67502"
+  "url": "https://www.google.com/maps/place/Barbacoa/@-23.5791539,-46.67502,17z/data=!4m5!3m4!1s0x94ce5760c8e10785:0x5b93c4960eac75d9!8m2!3d-23.5791539!4d-46.67502",
+  "pick": true
  },
  {
   "name": "Barikote",
@@ -1728,7 +1730,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 10–20",
-  "review": "",
+  "review": "Food with heart is what defines this place. The cook is right there, accessible in the counter, flipping the pans full of rice and juice. You feel the taste of home in it. The desserts are also top notch, although of little variety. You may also shop for vinyls here, mostly Brazilian music. The curation of what's played is top notch.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -1739,7 +1741,8 @@
   "dishes": [
    "Risotto"
   ],
-  "url": "https://www.google.com/maps/place/Concei%C3%A7%C3%A3o+Discos+%26+Comes/@-23.538586,-46.653648,17z/data=!4m5!3m4!1s0x94ce583efd8b48f1:0x99e61c8e9488e44e!8m2!3d-23.538586!4d-46.653648"
+  "url": "https://www.google.com/maps/place/Concei%C3%A7%C3%A3o+Discos+%26+Comes/@-23.538586,-46.653648,17z/data=!4m5!3m4!1s0x94ce583efd8b48f1:0x99e61c8e9488e44e!8m2!3d-23.538586!4d-46.653648",
+  "pick": true
  },
  {
   "name": "Consulado Mineiro",
@@ -4064,7 +4067,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 10–20",
-  "review": "",
+  "review": "This place has a very inventive cuisine: they combine many things with hummus. All of the ones I ate were good. My favourite stuff here are their cauliflower hummus and some of their bread. Definitely one of the most solid options around for vegetarians.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4076,7 +4079,8 @@
    "Dips",
    "Bread"
   ],
-  "url": "https://www.google.com/maps/place/Make+Hommus.+Not+war/@-23.5530313,-46.6770447,17z/data=!4m5!3m4!1s0x94ce5713e2f8450b:0x62637b4d12788acb!8m2!3d-23.5530313!4d-46.6770447"
+  "url": "https://www.google.com/maps/place/Make+Hommus.+Not+war/@-23.5530313,-46.6770447,17z/data=!4m5!3m4!1s0x94ce5713e2f8450b:0x62637b4d12788acb!8m2!3d-23.5530313!4d-46.6770447",
+  "pick": true
  },
  {
   "name": "Mansão da Pizza",
@@ -4107,7 +4111,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 10–20",
-  "review": "Very nice restaurant with great curry. The rice is free to repeat, as well as the salad. The workers are very friendly. No negative points at all.",
+  "review": "Very nice restaurant with great, flavourful curry. The rice is free to repeat, as well as the salad. Prices are very affordable. The workers are very friendly. No negative points at all. My recommendation here is the curry + hamburger (yes, and I won't give up on this hill).",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4644,7 +4648,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 20–40",
-  "review": "",
+  "review": "An authentic italian cantina, I feel like the waiters have more time working here than I have of age. The food here is quite good if you stick to the pastas - I usually order the carbonara, which comes at a huge portion, enough for 3 people, yielding great benefit for its cost. Also mandatory to try the garlic toasts. This is a must, really.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4655,7 +4659,8 @@
   "dishes": [
    "Pasta"
   ],
-  "url": "https://www.google.com/maps/place/Osteria+Generale/@-23.5658722,-46.6466764,17z/data=!4m5!3m4!1s0x94ce59b95ede31cf:0x7e8bee202df5bd3b!8m2!3d-23.5658722!4d-46.6466764"
+  "url": "https://www.google.com/maps/place/Osteria+Generale/@-23.5658722,-46.6466764,17z/data=!4m5!3m4!1s0x94ce59b95ede31cf:0x7e8bee202df5bd3b!8m2!3d-23.5658722!4d-46.6466764",
+  "pick": true
  },
  {
   "name": "Outback",
@@ -4681,14 +4686,14 @@
   "url": "https://maps.app.goo.gl/9mq38fp5hgW2d7yk9"
  },
  {
-  "name": "Padaria italianinha",
+  "name": "Padaria Italianinha",
   "address": "",
   "lat": -23.5564376,
   "lng": -46.6453383,
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 10–20",
-  "review": "",
+  "review": "This is a great place in Bixiga to buy your bread and butter, some charcuterie if you feel like so, and some great dessert. They also have some quite hard to find ingredients such as guanciale. Definitely come and sit for half an hour.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -4700,7 +4705,8 @@
    "Bread",
    "Charcuterie"
   ],
-  "url": "https://www.google.com/maps/place/Padaria+italianinha/@-23.5564638,-46.6453024,17z/data=!4m5!3m4!1s0x94ce59b3e12e6661:0xf009d50be1ef24c7!8m2!3d-23.5564638!4d-46.6453024"
+  "url": "https://www.google.com/maps/place/Padaria+italianinha/@-23.5564638,-46.6453024,17z/data=!4m5!3m4!1s0x94ce59b3e12e6661:0xf009d50be1ef24c7!8m2!3d-23.5564638!4d-46.6453024",
+  "pick": true
  },
  {
   "name": "Padaria Porta do Sol",
@@ -6554,14 +6560,15 @@
   "visited": true,
   "rating": 5,
   "price_usd": "",
-  "review": "",
+  "review": "The home stadium of Juventus Athletic Club (or CAJU, for the intimates), this is one of the few places in São Paulo where you can have a taste for grassroots football. This is a very \"friends and family\" stadium and ambient, animosity levels as low as the football quality. You may also taste the best cannoli in town, although I suggest you leave for the queue before the half time kicks in. Let's see how it goes after the stadium gets renovated (expected early 2027).",
   "category": "Stadiums",
   "categories": [
    "Stadiums"
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://www.google.com/maps/place/Rua+Javari+-+Est%C3%A1dio+Conde+Rodolfo+Crespi/@-23.5532921,-46.6048538,17z/data=!4m5!3m4!1s0x94ce5939a37babcb:0x4a8b281744572e3c!8m2!3d-23.5532921!4d-46.6048538"
+  "url": "https://www.google.com/maps/place/Rua+Javari+-+Est%C3%A1dio+Conde+Rodolfo+Crespi/@-23.5532921,-46.6048538,17z/data=!4m5!3m4!1s0x94ce5939a37babcb:0x4a8b281744572e3c!8m2!3d-23.5532921!4d-46.6048538",
+  "pick": true
  },
  {
   "name": "Galeria do Rock",
@@ -7120,14 +7127,15 @@
   "visited": true,
   "rating": 5,
   "price_usd": "",
-  "review": "",
+  "review": "This is, for me, the best big bookshop in São Paulo. It will have everything one needs + options in other languages as well. Its 3rd floor also got great discount opportunities if you feel like digging. 2nd floor has a café with great brownies. Spend half an hour here if you like books.",
   "category": "Bookstore",
   "categories": [
    "Bookstore"
   ],
   "cuisine": [],
   "dishes": [],
-  "url": "https://maps.app.goo.gl/Jdwf5MMJi8AAkers9"
+  "url": "https://maps.app.goo.gl/Jdwf5MMJi8AAkers9",
+  "pick": true
  },
  {
   "name": "Pacaembu - Mercado Livre Arena",
@@ -7385,7 +7393,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "",
-  "review": "Built as a monument for the Brazilian Independence foundation, this building has art and memorabilia depicting and showcasing key moments and figures from the colony, empire and early republican eras. At the othe end of the park, you can visit the mausoleum where Dom Pedro I and  his wife, Maria Leopoldina of Austria - the mausoleum entry is free.",
+  "review": "Built as a monument for the Brazilian Independence foundation, this building has art and memorabilia depicting and showcasing key moments and figures from the colony, empire and early republican eras. At the other end of the park, you can visit the mausoleum where Dom Pedro I and his wife, Maria Leopoldina of Austria - the mausoleum entry is free.",
   "category": "Museums",
   "categories": [
    "Museums",
@@ -8211,7 +8219,7 @@
   "visited": true,
   "rating": 5,
   "price_usd": "US$ 1–10",
-  "review": "",
+  "review": "The best coffee close to my home, so this has become a comfort place. The espresso here is lighter-acidic in comparison to the standard strong Brazilian roast.",
   "category": "Restaurants",
   "categories": [
    "Restaurants"
@@ -8222,7 +8230,8 @@
   "dishes": [
    "Coffee"
   ],
-  "url": "https://www.google.com/maps/place/The+Coffee/@-23.5673971,-46.6497431,17z/data=!4m6!3m5!1s0x94ce59b42ba4a933:0xc9f35b581d123b19!8m2!3d-23.5673971!4d-46.6497431!16s%2Fg%2F11s10nq446"
+  "url": "https://www.google.com/maps/place/The+Coffee/@-23.5673971,-46.6497431,17z/data=!4m6!3m5!1s0x94ce59b42ba4a933:0xc9f35b581d123b19!8m2!3d-23.5673971!4d-46.6497431!16s%2Fg%2F11s10nq446",
+  "pick": true
  },
  {
   "name": "Vera’s Grill",
