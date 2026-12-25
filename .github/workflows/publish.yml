@@ -1,0 +1,60 @@
+# Builds the list and place pages, tests the map, and publishes main when the tests pass.
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Build the pages
+        run: python3 tools/build_pages.py
+      - name: Test the table's rules, the data and the pages
+        run: |
+          pip install --quiet openpyxl
+          python3 -m unittest discover tests
+      - name: Use the map in a browser
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/browser" playwright@1.63.0
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium-headless-shell
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node --test tests/browser.test.cjs
+      - name: Gather the site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: rsync -a --exclude=/.git --exclude=/.github --exclude=/tools --exclude=/tests --exclude=/README.md --exclude=__pycache__ ./ "$RUNNER_TEMP/site/"
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: ${{ runner.temp }}/site
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5
