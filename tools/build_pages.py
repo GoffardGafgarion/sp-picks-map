@@ -4,7 +4,8 @@
 Each page is index.html with its own title and address, plus a panel that lists the places of one topic.
 The list is written into the page, because Google reads it there and doesn't open pins.
 
-Run it from the repository's root after every change to index.html or data/places.json:
+The result is not in the repository: .github/workflows/publish.yml runs this script each time the map is published.
+To see the pages on your computer, run it from the repository's root:
     python3 tools/build_pages.py
 """
 import json

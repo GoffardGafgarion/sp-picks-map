@@ -64,6 +64,14 @@ const FOOD=(()=>{
     "Argentinian":dish(g("translate(-1 0)",steak("#a5432c"))+p("#ffe0c2","M12.5 16c1.5-3.5 6-4.5 9.5-3l-.5 1.6c-3-1-6.5 0-7.7 2.6z")+c(25.5,24.3,3,"#fff")+c(25.5,24.3,2.3,"#5d9c35")+c(25,23.8,.6,RED)+c(26.3,25,.5,RED)),
     // Cuscuz with coalho cheese
     "Northeastern":dish(p("#f7bb2a","M13 23.5c0-7 2.5-10.5 7-10.5s7 3.5 7 10.5q-7 3-14 0z")+many([[16.5,18],[20,16],[23,19],[18.5,21.5],[22,23]],(x,y)=>c(x,y,.7,"#db9510"))+many([[12.5,23.5,-10],[22.5,24,12]],(x,y,a)=>r(x,y,5.5,3.3,.7,CREAM,a)+r(x+.8,y+1,3.9,1,.4,"#dba050",a))),
+    // Kraken
+    "Seafood":dish((()=>{
+      const K="#8b4fa8",DARK="#6d3a88",dots=a=>many(a,(x,y)=>c(x,y,.5,"#f0c9ef"));
+      const half=l(K,2.5,"M17 23c-2 2.5-6 2-6.5-1.2-.3-1.9 2.2-2.5 2.8-.8M18.5 24c-.5 3-3 4.5-5 3.5")+dots([[12.6,23.5],[14.9,23.7]]);
+      const face=c(-3.3,1.2,2.2,"#fff")+l(DARK,1.1,"M-5.7-2.3L-1.6-.7");
+      return half+g("translate(40 0) scale(-1 1)",half)+g("translate(20 18.7) scale(.74)",p(K,"M0-13C6-12 9-7 8.5-1.5 8.2 2 6.5 4 6.5 8h-13C-6.5 4-8.2 2-8.5-1.5-9-7-6-12 0-13z")+p("#a96fc4","M-1-11.3c-4 .8-6 4-6 7.5 1.5-3.5 3-5.5 6-7.5z")
+        +face+g("scale(-1 1)",face)+c(-3,1.5,1.15,"#3a2147")+c(3.6,1.5,1.15,"#3a2147"));
+    })(),BLUE),
     // A bit of everything
     "Other":dish(many([[16.5,16.8,"#f26b3f"],[24,17.5,GOLD],[19.7,24,LEAF]],(x,y,f)=>c(x,y,3.5,f))),
     // Table grill
@@ -114,9 +122,6 @@ const FOOD=(()=>{
     "Izakaya":alone(e(21,33.7,14,1.3,"#eeb57e")+g("translate(10.5 6.8) scale(.8)",l("#f7f0e6",2.8,"M26 17h3.5a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5H26")+p("#f5a81c","M11 13h16v18.5a1.5 1.5 0 0 1-1.5 1.5h-13a1.5 1.5 0 0 1-1.5-1.5z")+l("#ffd066",1.8,"M15.5 19v9M19 19v9M22.5 19v9")+p("#fff","M9.5 14a3.5 3.5 0 0 1 3-5 4.5 4.5 0 0 1 8-1.5 4 4 0 0 1 6.5 3 2.8 2.8 0 0 1 .5 5z"))+g("rotate(-14 12 20)",l("#c58a4e",1.6,"M12 4V36")+many([[7,1],[13.5,0],[17.7,1]],(q,m)=>m?r(8,q,8,6.2,2.2,"#b5562c")+l("#7a3216",1.2,`M10 ${q+2}l4 2`):r(8.8,q,6.4,3.8,1.2,"#5fae4a")+r(8.8,q,6.4,1.3,.6,"#a8d878"))+r(8.8,24.2,6.4,3.8,1.2,"#5fae4a")+r(8.8,24.2,6.4,1.3,.6,"#a8d878")))
   };
 })();
-
-// Seafood has no drawing of its own yet, so it borrows the one of "Other".
-FOOD["Seafood"]=FOOD["Other"];
 
 // The drawing a restaurant gets, in the owner's order: with several types, the first one in this list wins.
 // It only decides the pin: the filters still find a restaurant by any of its types.

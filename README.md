@@ -16,13 +16,37 @@ Prototype of a mobile-first map of curated places to go in São Paulo.
 
 - `bikes.js`, `data/bikes.json`: the "Bike paths" switch, off by default. Solid lines are ciclovias, dashed lines are ciclofaixas; ciclorrotas (streets shared with cars) are left out. From the layer "Rede cicloviária" of GeoSampa, the city's official map. Built by `tools/build_bikes.py`: run it again when the city updates the layer.
 
-- `restaurants.html`, `museums.html` and the other pages at the root, `sitemap.xml`: one list page per category, for Google. `places/`: one page per place, named after it. Places without a review get a page that Google is asked to skip. Built by `python3 tools/build_pages.py` from `index.html` and `data/places.json`. Run it after every change to either, and commit the result. New topics are added in that script.
+- `restaurants.html`, `museums.html` and the other pages at the root, `sitemap.xml`: one list page per category, for Google. `places/`: one page per place, named after it. Places without a review get a page that Google is asked to skip. Built by `python3 tools/build_pages.py` from `index.html` and `data/places.json`. They are not in the repository: publishing builds them, so run it only to see them on your computer. New topics are added in that script.
 
 - `quiz.html`, `quiz.css`, `quiz-page.js`, `quiz.js`: draft of the "What should I do?" quiz, not linked from the map yet. Five questions, one suggestion, up to three more. `quiz.js` does the choosing. `quiz-art.js` holds the drawings of the personality types. `data/quiz.json` holds each place's traits, hours and tickets, built by `tools/build_quiz.py`, where the traits are edited. It takes the hours from the trip engine's `visits.json`, given as its argument: without it, most hours and tickets go missing. `tools/bundle_quiz.py` puts it all in one file for a private test page.
 
 - `about.html`: the info page, with the tip button. Built by `tools/build_pages.py` from `tools/about.html`. `TIP_LINK` in that script is the public address of a Stripe payment link. While it is empty, the page doesn't mention tips. Never put a Stripe key in this repository.
 
 - `track.js`: visit statistics with Umami Cloud, on every page: page views, places opened, and the types, cuisines and budgets searched. Never the stay or anything typed. `WEBSITE` is the public website id; while it is empty, nothing is sent. Open the map once with `#ignore-me` at the end of its address to leave a browser out.
+
+## Updating places from the table
+
+The owner edits the "All places" table. To bring the edits to the map, download the table as .xlsx and run:
+
+```
+pip install openpyxl
+python3 tools/update_from_table.py table.xlsx           # says what would change
+python3 tools/update_from_table.py table.xlsx --write   # changes data/places.json
+```
+
+Rows that aren't ready, removed rows and the "Gian's pick" ticks are held back and listed: the top of the script says why. New columns are added in its `COLUMNS`.
+
+## Publishing and tests
+
+`.github/workflows/publish.yml` runs on every pull request and on every change to main: it builds the pages, tests the table's rules, the data and the pages (`tests/*.py`), then uses the map in a real browser (`tests/browser.test.cjs`). On main it publishes only when every test passes, so a broken version never replaces the live one. It needs Settings > Pages > Source set to "GitHub Actions". To run the tests by hand:
+
+```
+python3 tools/build_pages.py
+python3 -m unittest discover tests
+node --test tests/browser.test.cjs   # needs Playwright with Chromium
+```
+
+## Other notes
 
 When `app.css`, `app.js`, `transit.js`, `bikes.js`, `track.js` or `pins.js` changes, raise its `?v=` number in `index.html`, so browsers and hosting caches don't serve the old file.
 
