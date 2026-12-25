@@ -58,6 +58,9 @@ TRAITS = {
     "São Paulo Zoo": "t m | K",
     "Sambodromo do Anhembi": "n2 g2 b c | F",
     "Zu Lai Temple": "v2 h c | S D K",
+    "USP's Geosciences Museum": "h2 t | S K",
+    "SESC Pompéia": "c2 a h v | S D F K",
+    "SESC Belenzinho": "a v c | S D F K",
     "Arts Plaza": "s2 g2 a v | D K",
     # Shops
     "Conjunto Nacional": "s h v c2 | S",
@@ -72,6 +75,7 @@ TRAITS = {
     "Shopping Light": "s2 h c2 | S",
     "Cidade Matarazzo": "s2 f2 h c2 | D",
     "Pinheiros City Market": "s2 v c | S D F",
+    "Anália Franco Shopping": "s2 f | F K",
     # Parks and trails
     "São Paulo Botanical Garden": "t2 v2 m | D K",
     "Aclimação Park": "t v2 m2 | S",
@@ -92,6 +96,10 @@ TRAITS = {
     "Lina and Paulo Raia Park": "t v m | S",
     "Bicycles Park": "p m2 | S K",
     "Augusta Park": "v2 g2 t | S D F",
+    "Butantã Institute Park": "t2 v2 h m | S D K",
+    "USP's Clock Square": "v2 t2 m | S D F K",
+    "Burle Marx Park": "t2 c2 v m | S D K",
+    "Sunset Square": "w2 v2 g | S D F",
     # Football and sports
     "Rua Javari - Estádio Conde Rodolfo Crespi": "p2 g2 h o2 | F",
     "Pacaembu - Mercado Livre Arena": "p2 h c o2 | F K",
@@ -143,6 +151,12 @@ TRAITS = {
     "Huevos de Oro": "b2 f n | D",
     "Santana Bar": "b2 f2 n | D",
     "Bardega": "b2 f2 n | D F",
+    "Casa das Caldeiras": "b2 n h c v | F",
+    "The Blue Pub": "b2 n p f | S F",
+    "Blue Note": "f2 n2 a b w | D",
+    # Nightclubs
+    "Villa Country": "n2 b2 g | F",
+    "Madame": "n2 b2 v | D F",
 }
 
 LEFT_OUT = {
@@ -162,6 +176,7 @@ LEFT_OUT = {
     "Ipiranga Market": "only on some days, and the quiz does not ask the day",
     "Eastern European Fair": "only on some days, and the quiz does not ask the day",
     "Feira Estranha": "only on some days, and the quiz does not ask the day",
+    "USP's Museum of Archeology and Ethnology": "the exhibition may be closed: USP's own pages disagree",
 }
 # Bars that are in neither list are places for a cheap lunch or a snack. They are only used as food stops.
 
@@ -178,7 +193,19 @@ WARNING = {
 
 # Researched on 2026-12-23. They replace what visits.json says. `check` = the source is old.
 S = "https://turismosantos.com.br/en/"
+TABLE = "the owner's table, column Opening hours"
 FACTS = {
+    "Butantã Institute Park": {"hours": "Tu-Su 07:00-17:00", "ticket": "Park free, museums R$ 10", "check": "the table says it opens every day", "source": "https://saopauloparacriancas.com.br/parque-da-ciencia-butantan/"},
+    "USP's Clock Square": {"hours": "Mo-Fr 05:00-20:00; Sa 05:00-14:00", "source": TABLE},
+    "USP's Geosciences Museum": {"hours": "Tu-Fr 09:00-18:00; Sa 10:00-16:00", "ticket": "Free", "check": "a page from June 2025 says Mo-Fr 10:00-18:00: https://catracalivre.com.br/gira/museu-de-geociencias-usp-sp/", "source": TABLE},
+    "Burle Marx Park": {"hours": "Mo-Su 07:00-19:00", "ticket": "Free", "source": "https://catracalivre.com.br/gira/parque-burle-marx-sp/"},
+    "Sunset Square": {"hours": "Mo-Su 06:00-20:00", "check": "another source says it closes at 19:00", "source": TABLE},
+    "SESC Pompéia": {"hours": "Tu-Sa 10:00-22:00; Su 10:00-19:00", "ticket": "Free to visit", "source": TABLE},
+    "SESC Belenzinho": {"hours": "Tu-Sa 09:00-21:00; Su 09:00-18:00", "ticket": "Free to visit", "source": TABLE},
+    "Anália Franco Shopping": {"hours": "Mo-Sa 10:00-22:00; Su 14:00-20:00", "source": TABLE},
+    "Blue Note": {"hours": "Tu-Fr 12:00-01:30; Sa 19:00-02:00; Su 19:00-24:00", "source": TABLE},
+    "Villa Country": {"hours": "Fr 18:00-24:00; Sa 14:00-24:00; Su 16:00-24:00", "check": "source from 2024", "source": TABLE},
+    "Madame": {"hours": "Fr,Sa 23:30-06:00; Su 19:00-24:00", "check": "source from 2021", "source": TABLE},
     "Pinheiros City Market": {"hours": "Mo-Sa 08:00-18:00", "source": "https://prefeitura.sp.gov.br/web/sesana/w/mercados-municipais-de-s%C3%A3o-paulo"},
     "MAM - Modern Art Museum": {"hours": "Tu-Su 10:00-18:00", "check": None, "source": "https://mam.org.br/wp-content/uploads/2026/09/release-en-reabertura-mam-sao-paulo.pdf"},
     "Pinacoteca de São Paulo": {"ticket": "R$ 40, free on Saturdays", "source": "https://blog.blablacar.com.br/?p=21419"},
@@ -245,7 +272,7 @@ FREE_GUESS = ["Aclimação Park", "Juventude Park", "Carmo Park", "Povo Park –
     "Belém Park – Manoel Pitta", "Ibirapuera Park", "Independence Park", "Trianon Park", "Villa-Lobos Park",
     "Jardim da Luz Park", "Mooca Park", "Toronto City Park", "Lina and Paulo Raia Park", "Bicycles Park", "Augusta Park",
     "Sé Cathedral", "São Paulo Cultural Center", "Santos Beach Promenade", "Tomie Ohtake Sculpture", "Niemeyer Viewpoint",
-    "Galeria do Rock", "Conjunto Nacional"]
+    "Galeria do Rock", "Conjunto Nacional", "USP's Clock Square", "Sunset Square"]
 
 
 def km(a, b):
