@@ -1085,7 +1085,7 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Other"
+   "Seafood"
   ],
   "dishes": [
    "Seafood"
@@ -4504,7 +4504,7 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Other"
+   "Seafood"
   ],
   "dishes": [
    "Fish"
@@ -4807,7 +4807,8 @@
    "Bars"
   ],
   "cuisine": [
-   "Brazilian"
+   "Brazilian",
+   "Seafood"
   ],
   "dishes": [
    "Fish",
@@ -5401,7 +5402,8 @@
    "Restaurants"
   ],
   "cuisine": [
-   "Brazilian"
+   "Brazilian",
+   "Seafood"
   ],
   "dishes": [
    "Seafood",
