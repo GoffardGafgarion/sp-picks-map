@@ -10077,5 +10077,40 @@
    "Rice & Beans"
   ],
   "url": "https://maps.app.goo.gl/NFi8ynRNBdNdCUoc7"
+ },
+ {
+  "name": "Sala São Paulo",
+  "address": "Praça Júlio Prestes, 16 - Campos Elíseos, São Paulo - SP, 01218-020",
+  "lat": -23.5342039,
+  "lng": -46.6397684,
+  "visited": true,
+  "rating": 5,
+  "price_usd": "",
+  "review": "This is one of the main places to listen to orchestra music in São Paulo. The São Paulo Symphonic Orchestra (OSESP) plays here often. The prices can be quite affordable if you're good on timing. The place is great and the acoustics work very well given the place's age. It is located right beside one of the most beautiful train stations in São Paulo, but also close to the more dangerous central area. Stick to the station and the theater and you should be good.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/rfVZh7ctkcYm5DrK7"
+ },
+ {
+  "name": "Cultura Artística",
+  "address": "Rua Nestor Pestana, 196 - Consolação, São Paulo - SP, 01303-010",
+  "lat": -23.5492581,
+  "lng": -46.6456923,
+  "visited": false,
+  "rating": 5,
+  "price_usd": "",
+  "review": "A theater from the 1950s that was renovated to receive the public for musical presentations. I'd like to go there, but I couldn't yet due to the high ticket prices.",
+  "category": "Landmarks",
+  "categories": [
+   "Landmarks",
+   "Theaters"
+  ],
+  "cuisine": [],
+  "dishes": [],
+  "url": "https://maps.app.goo.gl/TS2h71pLjNPkUiDh8"
  }
 ]
